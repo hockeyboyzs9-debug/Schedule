@@ -1,0 +1,73 @@
+{
+  "id": "sample-family-mixed",
+  "title": "Sample: Family Mixed Pack",
+  "game": "sample",
+  "audience": "family",
+  "theme": "General knowledge + party",
+  "createdAt": "2026-12-04",
+  "notes": "Shows one of every item type. Not a real round: real rounds use one or two types.",
+  "items": [
+    {
+      "id": "q1", "type": "qa", "round": 1, "difficulty": "easy", "points": 1, "category": "Space",
+      "prompt": "Giant storms and a Great Red Spot: which is the largest planet in our solar system?",
+      "answer": "Jupiter",
+      "funFact": "Jupiter's Great Red Spot is a storm wider than Earth.",
+      "source": "https://en.wikipedia.org/wiki/Jupiter", "verified": true
+    },
+    {
+      "id": "q2", "type": "multipleChoice", "round": 1, "difficulty": "easy", "points": 1, "category": "Animals",
+      "prompt": "How many legs does a spider have?",
+      "options": ["Six", "Eight", "Ten", "Twelve"], "correct": 1,
+      "funFact": "Spiders aren't insects: insects have six legs, spiders are arachnids.",
+      "source": "https://en.wikipedia.org/wiki/Spider", "verified": true
+    },
+    {
+      "id": "q3", "type": "qa", "round": 1, "difficulty": "medium", "points": 1, "category": "Landmarks",
+      "prompt": "Standing in New York Harbor since 1886, the Statue of Liberty was a gift from which country?",
+      "answer": "France",
+      "funFact": "Gustave Eiffel, of Eiffel Tower fame, designed its internal frame.",
+      "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty", "verified": true
+    },
+    {
+      "id": "q4", "type": "picture", "round": 2, "difficulty": "medium", "points": 1, "category": "Animals",
+      "prompt": "Name this smiley amphibian.",
+      "answer": "Axolotl", "accept": ["Mexican walking fish"],
+      "imageBrief": "A pink axolotl with feathery external gills, front view, plain aquarium background. No text or labels.",
+      "imageSource": { "kind": "generate" },
+      "source": "https://en.wikipedia.org/wiki/Axolotl", "verified": true
+    },
+    {
+      "id": "q5", "type": "wager", "round": 3, "difficulty": "hard", "category": "Space Race",
+      "prompt": "Launched in 1957, what was the name of the first artificial satellite to orbit Earth?",
+      "answer": "Sputnik 1", "accept": ["Sputnik"], "maxWager": "all",
+      "funFact": "It was about the size of a beach ball and beeped a radio signal anyone could hear.",
+      "source": "https://en.wikipedia.org/wiki/Sputnik_1", "verified": true
+    },
+    {
+      "id": "b1", "type": "revealBoard", "round": 4, "category": "Food",
+      "prompt": "Name a popular pizza topping",
+      "basis": "writer-estimate",
+      "answers": [
+        { "text": "Pepperoni", "points": 35 },
+        { "text": "Cheese", "points": 20, "accept": ["Extra cheese", "Mozzarella"] },
+        { "text": "Mushrooms", "points": 15 },
+        { "text": "Sausage", "points": 12 },
+        { "text": "Pineapple", "points": 10 },
+        { "text": "Olives", "points": 8 }
+      ]
+    },
+    {
+      "id": "p1", "type": "prompt", "round": 5, "difficulty": "easy",
+      "text": "Brushing your teeth", "modes": ["act", "describe"],
+      "forbidden": ["teeth", "brush", "toothpaste"]
+    },
+    {
+      "id": "c1", "type": "challenge", "round": 5, "difficulty": "medium", "points": 2,
+      "title": "Cup Tower",
+      "instructions": "Using only one hand each, your team builds the tallest free-standing tower of plastic cups.",
+      "seconds": 60, "props": ["20 plastic cups per team"],
+      "judging": "Tallest tower still standing when the timer ends wins 2 points.",
+      "safety": "Plastic cups only, never glassware."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/game-studio/content-pack.schema.json",
+  "title": "Game content pack",
+  "type": "object",
+  "required": ["id", "title", "game", "audience", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "game": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "game id under src/games/" },
+    "audience": { "enum": ["bar", "family"] },
+    "spicy": { "type": "boolean", "default": false, "description": "adult humor/innuendo; bar only" },
+    "theme": { "type": "string" },
+    "createdAt": { "type": "string" },
+    "notes": { "type": "string" },
+    "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/item" } }
+  },
+  "$defs": {
+    "difficulty": { "enum": ["easy", "medium", "hard"] },
+    "base": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "round": { "type": "integer", "minimum": 1 },
+        "difficulty": { "$ref": "#/$defs/difficulty" },
+        "points": { "type": "number" },
+        "category": { "type": "string" },
+        "funFact": { "type": "string" },
+        "hostNote": { "type": "string" },
+        "source": { "type": "string", "format": "uri" },
+        "verified": { "type": "boolean" },
+        "spicy": { "type": "boolean" }
+      }
+    },
+    "item": {
+      "oneOf": [
+        { "$ref": "#/$defs/qa" },
+        { "$ref": "#/$defs/multipleChoice" },
+        { "$ref": "#/$defs/picture" },
+        { "$ref": "#/$defs/wager" },
+        { "$ref": "#/$defs/revealBoard" },
+        { "$ref": "#/$defs/prompt" },
+        { "$ref": "#/$defs/challenge" }
+      ]
+    },
+    "qa": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "required": ["prompt", "answer", "source"],
+      "properties": {
+        "type": { "const": "qa" },
+        "prompt": { "type": "string", "maxLength": 160 },
+        "answer": { "type": "string" },
+        "accept": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "multipleChoice": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "required": ["prompt", "options", "correct", "source"],
+      "properties": {
+        "type": { "const": "multipleChoice" },
+        "prompt": { "type": "string", "maxLength": 160 },
+        "options": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string", "maxLength": 40 } },
+        "correct": { "type": "integer", "minimum": 0, "maximum": 3 }
+      }
+    },
+    "picture": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "required": ["prompt", "answer", "imageBrief", "imageSource"],
+      "properties": {
+        "type": { "const": "picture" },
+        "prompt": { "type": "string" },
+        "answer": { "type": "string" },
+        "accept": { "type": "array", "items": { "type": "string" } },
+        "imageBrief": { "type": "string" },
+        "imageSource": {
+          "oneOf": [
+            {
+              "type": "object", "required": ["kind"], "additionalProperties": false,
+              "properties": { "kind": { "const": "generate" }, "file": { "type": "string" } }
+            },
+            {
+              "type": "object", "required": ["kind", "url", "license", "attribution"], "additionalProperties": false,
+              "properties": {
+                "kind": { "const": "commons" },
+                "url": { "type": "string", "format": "uri" },
+                "license": { "type": "string" },
+                "attribution": { "type": "string" },
+                "file": { "type": "string" }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "wager": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "required": ["category", "prompt", "answer", "source"],
+      "properties": {
+        "type": { "const": "wager" },
+        "prompt": { "type": "string", "maxLength": 200 },
+        "answer": { "type": "string" },
+        "accept": { "type": "array", "items": { "type": "string" } },
+        "maxWager": { "enum": ["all", "half"] }
+      }
+    },
+    "revealBoard": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "required": ["prompt", "answers", "basis"],
+      "properties": {
+        "type": { "const": "revealBoard" },
+        "prompt": { "type": "string", "maxLength": 120 },
+        "basis": { "enum": ["writer-estimate", "source"] },
+        "answers": {
+          "type": "array", "minItems": 3, "maxItems": 8,
+          "items": {
+            "type": "object", "required": ["text", "points"], "additionalProperties": false,
+            "properties": {
+              "text": { "type": "string", "maxLength": 30 },
+              "points": { "type": "integer", "minimum": 1 },
+              "accept": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "prompt": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "required": ["text", "modes"],
+      "properties": {
+        "type": { "const": "prompt" },
+        "text": { "type": "string", "maxLength": 60, "description": "the word/phrase to act, draw or describe" },
+        "modes": { "type": "array", "minItems": 1, "items": { "enum": ["act", "draw", "describe"] } },
+        "forbidden": { "type": "array", "items": { "type": "string" }, "description": "words not allowed when describing" }
+      }
+    },
+    "challenge": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "required": ["title", "instructions", "seconds"],
+      "properties": {
+        "type": { "const": "challenge" },
+        "title": { "type": "string", "maxLength": 40 },
+        "instructions": { "type": "string", "maxLength": 200 },
+        "seconds": { "type": "integer", "minimum": 5, "maximum": 600 },
+        "props": { "type": "array", "items": { "type": "string" } },
+        "judging": { "type": "string" },
+        "safety": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+.env.local
+playtest-output/
+*-workspace/
+.DS_Store
