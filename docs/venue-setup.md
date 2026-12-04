@@ -13,6 +13,8 @@
 ## ⚠️ Until Supabase is connected
 The phone and TV only sync when they're **in the same browser on the same device** (e.g. two windows on a laptop: one as the host, one full-screen on the TV over HDMI). Phone ↔ Fire TV across devices needs the Supabase step (see `docs/architecture.md`).
 
+**Test mode:** `npm run build:demo` builds a version with the phone controls and TV screen on one page (synced in memory), for trying the game from a Claude artifact link on a laptop or phone. Sound plays after tapping "Press OK to start" in the TV pane.
+
 ## Before guests arrive (10 min)
 1. On the iPhone, open the app → pick a game, theme and content pack → **Create room**.
 2. On the TV, open the app → **This is the TV** → type the room code → **Press OK to start** (turns on sound). The TV shows the game's lobby.

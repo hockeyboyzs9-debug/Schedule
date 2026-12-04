@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { createRoom, lastRoom } from '../engine/hostStore';
 import { createScoreboard } from '../games/scoreboard/rules';
+import { DEMO } from '../engine/sync';
 
 export function Home() {
   const nav = useNavigate();
@@ -28,9 +29,9 @@ export function Home() {
         <span className="d">Get new Crowd Says questions from Claude and paste them in.</span>
       </Link>
       <div className="spacer" />
-      <Link to="/display" className="btn ghost" style={{ display: 'grid', placeItems: 'center', textDecoration: 'none' }}>
+      {!DEMO && <Link to="/display" className="btn ghost" style={{ display: 'grid', placeItems: 'center', textDecoration: 'none' }}>
         📺 This is the TV — open the display
-      </Link>
+      </Link>}
     </div>
   );
 }

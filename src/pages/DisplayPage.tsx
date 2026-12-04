@@ -4,6 +4,7 @@ import { Stage } from '../ui/Stage';
 import { useDisplay } from '../engine/useDisplay';
 import { cleanRoomCode, isRoomCode } from '../engine/room';
 import { unlockAudio } from '../engine/sound';
+import { DEMO } from '../engine/sync';
 import { CrowdDisplay } from '../games/crowd-says/Display';
 import { ScoreboardDisplay } from '../games/scoreboard/Display';
 import type { DisplayView } from '../games/crowd-says/rules';
@@ -15,7 +16,7 @@ export function CodeEntry() {
   const [code, setCode] = useState('');
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    input.current?.focus();
+    if (!DEMO) input.current?.focus();
   }, []);
   useEffect(() => {
     if (isRoomCode(code)) nav(`/display/${code}`);
@@ -49,7 +50,7 @@ export function DisplayPage() {
   const [started, setStarted] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    btn.current?.focus();
+    if (!DEMO) btn.current?.focus();
   }, []);
 
   if (!started) {
@@ -64,7 +65,7 @@ export function DisplayPage() {
             data-testid="start-display"
             onClick={() => {
               unlockAudio();
-              document.documentElement.requestFullscreen?.().catch(() => {});
+              if (!DEMO) document.documentElement.requestFullscreen?.().catch(() => {});
               setStarted(true);
             }}
           >
@@ -84,7 +85,7 @@ function LiveDisplay({ room }: { room: string }) {
     // Keep the TV awake where supported (Fire TV: also set screensaver to Never).
     let lock: { release: () => Promise<void> } | null = null;
     const nav = navigator as Navigator & { wakeLock?: { request: (t: 'screen') => Promise<{ release: () => Promise<void> }> } };
-    nav.wakeLock?.request('screen').then((l) => (lock = l)).catch(() => {});
+    if (!DEMO) nav.wakeLock?.request('screen').then((l) => (lock = l)).catch(() => {});
     return () => void lock?.release();
   }, []);
 

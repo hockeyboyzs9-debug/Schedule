@@ -1,22 +1,13 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { Home } from './pages/Home';
-import { HostPage } from './pages/HostPage';
-import { CodeEntry, DisplayPage } from './pages/DisplayPage';
-import { CrowdSetup } from './games/crowd-says/Setup';
-import { BoardsPage } from './games/crowd-says/Boards';
+import { BrowserRouter } from 'react-router-dom';
+import { AppRoutes } from './AppRoutes';
+import { DEMO } from './engine/sync';
+import { DemoShell } from './pages/DemoShell';
 
 export function App() {
+  if (DEMO) return <DemoShell />;
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/crowd-says/new" element={<CrowdSetup />} />
-        <Route path="/boards" element={<BoardsPage />} />
-        <Route path="/host/:room" element={<HostPage />} />
-        <Route path="/display" element={<CodeEntry />} />
-        <Route path="/display/:room" element={<DisplayPage />} />
-        <Route path="*" element={<Home />} />
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

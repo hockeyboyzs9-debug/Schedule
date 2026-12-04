@@ -230,3 +230,26 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 700;
   .big-x, .callout, .finale-row.shown, .fade-in { animation: none; }
   .confetti { display: none; }
 }
+
+/* ---------- Test build (npm run build:demo): phone + TV on one page ---------- */
+.demo { height: 100%; display: flex; flex-direction: column; }
+.demo-bar { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: #020617; border-bottom: 1px solid #ffffff22; font-size: 14px; }
+.demo-bar b { color: var(--gold); letter-spacing: 1px; }
+.demo-note { color: var(--muted); flex: 1; }
+.demo-tabs { display: none; }
+.demo-panes { flex: 1; min-height: 0; display: flex; gap: 16px; padding: 16px; align-items: stretch; }
+/* transform makes position:fixed children (toasts, TV root) stay inside their pane */
+.demo-pane { position: relative; transform: translateZ(0); overflow: hidden; border-radius: 18px; border: 2px solid #ffffff22; }
+.demo-phone { width: 390px; flex: none; max-height: 844px; }
+.demo-scroll { position: absolute; inset: 0; overflow-y: auto; }
+.demo-tv { flex: 1; align-self: center; aspect-ratio: 16 / 9; max-height: 100%; }
+.demo-tv .tv-root { position: absolute; cursor: auto; }
+@media (max-width: 900px) {
+  .demo-note { display: none; }
+  .demo-tabs { display: flex; flex: 1; }
+  .demo-panes { padding: 0; }
+  .demo-pane { border: 0; border-radius: 0; }
+  .demo-phone { width: 100%; max-height: none; }
+  .demo-tv { align-self: stretch; aspect-ratio: auto; }
+  .demo.show-phone .demo-tv, .demo.show-tv .demo-phone { display: none; }
+}

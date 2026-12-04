@@ -1,4 +1,5 @@
 import type { Board } from './rules';
+import { getJson, setItem } from '../../engine/storage';
 import family1 from './content/family-1.json';
 import bar1 from './content/bar-1.json';
 
@@ -29,11 +30,7 @@ const KEY = 'gs:crowd-says:packs';
 const PLAYED = 'gs:crowd-says:played';
 
 export function userPacks(): Pack[] {
-  try {
-    return (JSON.parse(localStorage.getItem(KEY) ?? '[]') as Pack[]).map((p) => ({ ...p, builtIn: false }));
-  } catch {
-    return [];
-  }
+  return getJson<Pack[]>(KEY, []).map((p) => ({ ...p, builtIn: false }));
 }
 
 export function allPacks(): Pack[] {
@@ -43,12 +40,12 @@ export function allPacks(): Pack[] {
 export function saveUserPack(title: string, audience: 'bar' | 'family', boards: Board[]): Pack {
   const id = `my-${Date.now().toString(36)}`;
   const pack: Pack = { id, title, audience, builtIn: false, boards: boards.map((b, i) => ({ ...b, id: `${id}:${i + 1}` })) };
-  localStorage.setItem(KEY, JSON.stringify([...userPacks(), pack]));
+  setItem(KEY, JSON.stringify([...userPacks(), pack]));
   return pack;
 }
 
 export function deleteUserPack(id: string): void {
-  localStorage.setItem(KEY, JSON.stringify(userPacks().filter((p) => p.id !== id)));
+  setItem(KEY, JSON.stringify(userPacks().filter((p) => p.id !== id)));
 }
 
 /** Download a pack as a content-pack JSON file (backup, or to move to another phone). */
@@ -70,7 +67,7 @@ export function exportPack(p: Pack): void {
 
 /** Boards from the chosen packs, shuffled, with boards this phone hasn't played yet first. */
 export function dealBoards(packIds: string[], rand: () => number = Math.random): Board[] {
-  const played = new Set<string>(JSON.parse(localStorage.getItem(PLAYED) ?? '[]') as string[]);
+  const played = new Set<string>(getJson<string[]>(PLAYED, []));
   const boards = allPacks()
     .filter((p) => packIds.includes(p.id))
     .flatMap((p) => p.boards);
@@ -86,7 +83,7 @@ export function dealBoards(packIds: string[], rand: () => number = Math.random):
 }
 
 export function markPlayed(ids: string[]): void {
-  const played = new Set<string>(JSON.parse(localStorage.getItem(PLAYED) ?? '[]') as string[]);
+  const played = new Set<string>(getJson<string[]>(PLAYED, []));
   ids.forEach((id) => played.add(id));
-  localStorage.setItem(PLAYED, JSON.stringify([...played].slice(-2000)));
+  setItem(PLAYED, JSON.stringify([...played].slice(-2000)));
 }
