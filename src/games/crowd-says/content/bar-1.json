@@ -1,0 +1,2221 @@
+{
+  "id": "bar-1",
+  "title": "Last Call Classics",
+  "game": "crowd-says",
+  "audience": "bar",
+  "createdAt": "2026-12-04",
+  "notes": "Answers and points are Claude estimates, not real survey data.",
+  "items": [
+    {
+      "id": "b1",
+      "type": "revealBoard",
+      "prompt": "Name something people do when they've had too much to drink",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Dance",
+          "points": 25,
+          "accept": [
+            "dancing"
+          ]
+        },
+        {
+          "text": "Sing",
+          "points": 18,
+          "accept": [
+            "karaoke",
+            "singing"
+          ]
+        },
+        {
+          "text": "Text their ex",
+          "points": 16,
+          "accept": [
+            "call their ex",
+            "drunk text",
+            "ex"
+          ]
+        },
+        {
+          "text": "Fall down",
+          "points": 12,
+          "accept": [
+            "trip",
+            "stumble"
+          ]
+        },
+        {
+          "text": "Cry",
+          "points": 10,
+          "accept": [
+            "crying"
+          ]
+        },
+        {
+          "text": "Throw up",
+          "points": 9,
+          "accept": [
+            "puke",
+            "vomit",
+            "get sick"
+          ]
+        },
+        {
+          "text": "Fall asleep",
+          "points": 6,
+          "accept": [
+            "pass out",
+            "sleep"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "type": "revealBoard",
+      "prompt": "Name a reason you'd leave a bar early",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Too crowded",
+          "points": 24,
+          "accept": [
+            "crowded",
+            "packed"
+          ]
+        },
+        {
+          "text": "Tired",
+          "points": 20,
+          "accept": [
+            "sleepy",
+            "exhausted"
+          ]
+        },
+        {
+          "text": "Work in the morning",
+          "points": 18,
+          "accept": [
+            "work",
+            "early morning",
+            "job"
+          ]
+        },
+        {
+          "text": "Too expensive",
+          "points": 12,
+          "accept": [
+            "money",
+            "broke",
+            "pricey"
+          ]
+        },
+        {
+          "text": "Bad music",
+          "points": 9,
+          "accept": [
+            "music"
+          ]
+        },
+        {
+          "text": "Saw your ex",
+          "points": 8,
+          "accept": [
+            "ex",
+            "someone you know"
+          ]
+        },
+        {
+          "text": "Fight",
+          "points": 5,
+          "accept": [
+            "drama",
+            "argument"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "type": "revealBoard",
+      "prompt": "Name a popular cocktail",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Margarita",
+          "points": 28,
+          "accept": [
+            "margaritas",
+            "marg"
+          ]
+        },
+        {
+          "text": "Martini",
+          "points": 18,
+          "accept": [
+            "martinis"
+          ]
+        },
+        {
+          "text": "Mojito",
+          "points": 14,
+          "accept": [
+            "mojitos"
+          ]
+        },
+        {
+          "text": "Long Island Iced Tea",
+          "points": 10,
+          "accept": [
+            "long island",
+            "tea"
+          ]
+        },
+        {
+          "text": "Old Fashioned",
+          "points": 9
+        },
+        {
+          "text": "Cosmopolitan",
+          "points": 8,
+          "accept": [
+            "cosmo"
+          ]
+        },
+        {
+          "text": "Pina colada",
+          "points": 6,
+          "accept": [
+            "piña colada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "type": "revealBoard",
+      "prompt": "Name something you'd find in a messy guy's apartment",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Dirty dishes",
+          "points": 30,
+          "accept": [
+            "dishes"
+          ]
+        },
+        {
+          "text": "Dirty laundry",
+          "points": 25,
+          "accept": [
+            "laundry",
+            "clothes",
+            "socks"
+          ]
+        },
+        {
+          "text": "Pizza boxes",
+          "points": 15,
+          "accept": [
+            "pizza box",
+            "takeout",
+            "takeout containers"
+          ]
+        },
+        {
+          "text": "Beer cans",
+          "points": 12,
+          "accept": [
+            "beer",
+            "empty cans",
+            "bottles"
+          ]
+        },
+        {
+          "text": "Video games",
+          "points": 8,
+          "accept": [
+            "gaming console",
+            "playstation",
+            "xbox"
+          ]
+        },
+        {
+          "text": "Trash",
+          "points": 6,
+          "accept": [
+            "garbage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "type": "revealBoard",
+      "prompt": "Name something people order at a bar besides alcohol",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Water",
+          "points": 30,
+          "accept": [
+            "glass of water",
+            "ice water"
+          ]
+        },
+        {
+          "text": "Soda",
+          "points": 24,
+          "accept": [
+            "coke",
+            "pop",
+            "soft drink",
+            "diet coke"
+          ]
+        },
+        {
+          "text": "Food",
+          "points": 18,
+          "accept": [
+            "wings",
+            "appetizer",
+            "nachos"
+          ]
+        },
+        {
+          "text": "Coffee",
+          "points": 10,
+          "accept": [
+            "espresso"
+          ]
+        },
+        {
+          "text": "Mocktail",
+          "points": 8,
+          "accept": [
+            "virgin drink",
+            "virgin margarita"
+          ]
+        },
+        {
+          "text": "Juice",
+          "points": 6,
+          "accept": [
+            "orange juice",
+            "cranberry juice"
+          ]
+        },
+        {
+          "text": "Red Bull",
+          "points": 4,
+          "accept": [
+            "energy drink"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "type": "revealBoard",
+      "prompt": "Name something people lie about on dating apps",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Age",
+          "points": 30,
+          "accept": [
+            "how old"
+          ]
+        },
+        {
+          "text": "Height",
+          "points": 26,
+          "accept": [
+            "how tall",
+            "tall"
+          ]
+        },
+        {
+          "text": "Weight",
+          "points": 16,
+          "accept": [
+            "body"
+          ]
+        },
+        {
+          "text": "Job",
+          "points": 10,
+          "accept": [
+            "career",
+            "work"
+          ]
+        },
+        {
+          "text": "Photos",
+          "points": 8,
+          "accept": [
+            "pictures",
+            "filters",
+            "old photos"
+          ]
+        },
+        {
+          "text": "Relationship status",
+          "points": 5,
+          "accept": [
+            "married",
+            "single"
+          ]
+        },
+        {
+          "text": "Hobbies",
+          "points": 3,
+          "accept": [
+            "interests",
+            "likes hiking"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "type": "revealBoard",
+      "prompt": "Name a food you crave after a night out",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Pizza",
+          "points": 40
+        },
+        {
+          "text": "Tacos",
+          "points": 16,
+          "accept": [
+            "taco",
+            "burrito"
+          ]
+        },
+        {
+          "text": "Burgers",
+          "points": 14,
+          "accept": [
+            "burger",
+            "cheeseburger"
+          ]
+        },
+        {
+          "text": "French fries",
+          "points": 10,
+          "accept": [
+            "fries",
+            "chips"
+          ]
+        },
+        {
+          "text": "Wings",
+          "points": 7,
+          "accept": [
+            "chicken wings",
+            "chicken"
+          ]
+        },
+        {
+          "text": "Hot dog",
+          "points": 5,
+          "accept": [
+            "hot dogs"
+          ]
+        },
+        {
+          "text": "Breakfast",
+          "points": 4,
+          "accept": [
+            "eggs",
+            "bacon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b8",
+      "type": "revealBoard",
+      "prompt": "Name something you do the morning after a big night",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Drink water",
+          "points": 26,
+          "accept": [
+            "water",
+            "hydrate"
+          ]
+        },
+        {
+          "text": "Sleep in",
+          "points": 22,
+          "accept": [
+            "sleep",
+            "nap"
+          ]
+        },
+        {
+          "text": "Take aspirin",
+          "points": 16,
+          "accept": [
+            "painkillers",
+            "ibuprofen",
+            "advil",
+            "tylenol",
+            "medicine"
+          ]
+        },
+        {
+          "text": "Eat greasy food",
+          "points": 12,
+          "accept": [
+            "greasy breakfast",
+            "breakfast",
+            "eat"
+          ]
+        },
+        {
+          "text": "Check your phone",
+          "points": 10,
+          "accept": [
+            "phone",
+            "check texts"
+          ]
+        },
+        {
+          "text": "Regret everything",
+          "points": 7,
+          "accept": [
+            "regret",
+            "apologize"
+          ]
+        },
+        {
+          "text": "Shower",
+          "points": 4
+        }
+      ]
+    },
+    {
+      "id": "b9",
+      "type": "revealBoard",
+      "prompt": "Name a karaoke song everybody knows",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Don't Stop Believin'",
+          "points": 30,
+          "accept": [
+            "dont stop believing",
+            "journey"
+          ]
+        },
+        {
+          "text": "Bohemian Rhapsody",
+          "points": 22,
+          "accept": [
+            "queen"
+          ]
+        },
+        {
+          "text": "Sweet Caroline",
+          "points": 16,
+          "accept": [
+            "sweet caroline",
+            "neil diamond"
+          ]
+        },
+        {
+          "text": "I Will Survive",
+          "points": 10
+        },
+        {
+          "text": "Livin' on a Prayer",
+          "points": 9,
+          "accept": [
+            "living on a prayer",
+            "bon jovi"
+          ]
+        },
+        {
+          "text": "Friends in Low Places",
+          "points": 6
+        },
+        {
+          "text": "Wonderwall",
+          "points": 4
+        }
+      ]
+    },
+    {
+      "id": "b10",
+      "type": "revealBoard",
+      "prompt": "Name something you shouldn't say on a first date",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Talk about your ex",
+          "points": 34,
+          "accept": [
+            "ex",
+            "exes"
+          ]
+        },
+        {
+          "text": "I love you",
+          "points": 16,
+          "accept": [
+            "love"
+          ]
+        },
+        {
+          "text": "Money talk",
+          "points": 12,
+          "accept": [
+            "salary",
+            "debt",
+            "how much you make"
+          ]
+        },
+        {
+          "text": "Marriage",
+          "points": 12,
+          "accept": [
+            "wedding",
+            "kids",
+            "babies"
+          ]
+        },
+        {
+          "text": "Politics",
+          "points": 10
+        },
+        {
+          "text": "Medical problems",
+          "points": 6,
+          "accept": [
+            "health",
+            "illness"
+          ]
+        },
+        {
+          "text": "Your mom",
+          "points": 4,
+          "accept": [
+            "mother",
+            "living with parents"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b11",
+      "type": "revealBoard",
+      "prompt": "Name a reason someone might get kicked out of a bar",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Fighting",
+          "points": 38,
+          "accept": [
+            "fight",
+            "fights"
+          ]
+        },
+        {
+          "text": "Too drunk",
+          "points": 26,
+          "accept": [
+            "drunk",
+            "wasted",
+            "intoxicated"
+          ]
+        },
+        {
+          "text": "Fake ID",
+          "points": 12,
+          "accept": [
+            "underage",
+            "no id"
+          ]
+        },
+        {
+          "text": "Being rude to staff",
+          "points": 10,
+          "accept": [
+            "rude",
+            "harassing"
+          ]
+        },
+        {
+          "text": "Not paying",
+          "points": 6,
+          "accept": [
+            "tab",
+            "skipped tab"
+          ]
+        },
+        {
+          "text": "Breaking things",
+          "points": 4,
+          "accept": [
+            "breaking glasses"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b12",
+      "type": "revealBoard",
+      "prompt": "Name something people do on their phone at the bar",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Text",
+          "points": 32,
+          "accept": [
+            "texting",
+            "messaging"
+          ]
+        },
+        {
+          "text": "Social media",
+          "points": 26,
+          "accept": [
+            "instagram",
+            "facebook",
+            "tiktok",
+            "scroll"
+          ]
+        },
+        {
+          "text": "Take pictures",
+          "points": 16,
+          "accept": [
+            "selfies",
+            "photos",
+            "pics"
+          ]
+        },
+        {
+          "text": "Dating apps",
+          "points": 10,
+          "accept": [
+            "tinder",
+            "bumble",
+            "swipe"
+          ]
+        },
+        {
+          "text": "Check sports scores",
+          "points": 7,
+          "accept": [
+            "scores",
+            "sports"
+          ]
+        },
+        {
+          "text": "Call an Uber",
+          "points": 5,
+          "accept": [
+            "uber",
+            "lyft",
+            "rideshare",
+            "taxi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b13",
+      "type": "revealBoard",
+      "prompt": "Name a thing that's always sticky",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Bar floor",
+          "points": 28,
+          "accept": [
+            "floor",
+            "floors"
+          ]
+        },
+        {
+          "text": "Honey",
+          "points": 22
+        },
+        {
+          "text": "Syrup",
+          "points": 15,
+          "accept": [
+            "maple syrup"
+          ]
+        },
+        {
+          "text": "Tape",
+          "points": 12,
+          "accept": [
+            "duct tape",
+            "scotch tape"
+          ]
+        },
+        {
+          "text": "Glue",
+          "points": 10
+        },
+        {
+          "text": "Movie theater floor",
+          "points": 7,
+          "accept": [
+            "theater floor",
+            "cinema floor"
+          ]
+        },
+        {
+          "text": "Candy",
+          "points": 4,
+          "accept": [
+            "gum",
+            "chewing gum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b14",
+      "type": "revealBoard",
+      "prompt": "Name something you'd hate to find in your hotel room",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Bed bugs",
+          "points": 40,
+          "accept": [
+            "bedbugs",
+            "bugs"
+          ]
+        },
+        {
+          "text": "Hair",
+          "points": 18,
+          "accept": [
+            "hairs"
+          ]
+        },
+        {
+          "text": "Cockroach",
+          "points": 13,
+          "accept": [
+            "roaches",
+            "roach"
+          ]
+        },
+        {
+          "text": "Stains",
+          "points": 11,
+          "accept": [
+            "stained sheets",
+            "blood"
+          ]
+        },
+        {
+          "text": "Previous guest",
+          "points": 7,
+          "accept": [
+            "person",
+            "someone"
+          ]
+        },
+        {
+          "text": "Mold",
+          "points": 5
+        },
+        {
+          "text": "Hidden camera",
+          "points": 4,
+          "accept": [
+            "camera"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b15",
+      "type": "revealBoard",
+      "prompt": "Name a job that would be fun for a day",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Bartender",
+          "points": 22,
+          "accept": [
+            "bartending"
+          ]
+        },
+        {
+          "text": "Pilot",
+          "points": 15
+        },
+        {
+          "text": "Movie star",
+          "points": 15,
+          "accept": [
+            "actor",
+            "actress",
+            "celebrity"
+          ]
+        },
+        {
+          "text": "Chef",
+          "points": 12,
+          "accept": [
+            "cook"
+          ]
+        },
+        {
+          "text": "Zookeeper",
+          "points": 10,
+          "accept": [
+            "zoo"
+          ]
+        },
+        {
+          "text": "Pro athlete",
+          "points": 10,
+          "accept": [
+            "athlete",
+            "football player"
+          ]
+        },
+        {
+          "text": "Rock star",
+          "points": 8,
+          "accept": [
+            "musician",
+            "singer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b16",
+      "type": "revealBoard",
+      "prompt": "Name something you'd find in a bachelor party survival kit",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Aspirin",
+          "points": 26,
+          "accept": [
+            "painkillers",
+            "advil",
+            "tylenol"
+          ]
+        },
+        {
+          "text": "Condoms",
+          "points": 20,
+          "accept": [
+            "condom",
+            "protection"
+          ]
+        },
+        {
+          "text": "Cash",
+          "points": 18,
+          "accept": [
+            "money",
+            "dollar bills",
+            "singles"
+          ]
+        },
+        {
+          "text": "Water",
+          "points": 12,
+          "accept": [
+            "electrolytes",
+            "gatorade"
+          ]
+        },
+        {
+          "text": "Mints",
+          "points": 9,
+          "accept": [
+            "gum",
+            "breath mints"
+          ]
+        },
+        {
+          "text": "Phone charger",
+          "points": 7,
+          "accept": [
+            "charger"
+          ]
+        },
+        {
+          "text": "Sunglasses",
+          "points": 4,
+          "accept": [
+            "shades"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b17",
+      "type": "revealBoard",
+      "prompt": "Name a reason you'd text someone at 2 a.m.",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Booty call",
+          "points": 30,
+          "accept": [
+            "hook up",
+            "sex"
+          ]
+        },
+        {
+          "text": "Emergency",
+          "points": 20
+        },
+        {
+          "text": "Can't sleep",
+          "points": 15,
+          "accept": [
+            "insomnia",
+            "bored"
+          ]
+        },
+        {
+          "text": "Drunk",
+          "points": 14,
+          "accept": [
+            "drunk text"
+          ]
+        },
+        {
+          "text": "Need a ride",
+          "points": 10,
+          "accept": [
+            "ride",
+            "pick me up"
+          ]
+        },
+        {
+          "text": "Miss them",
+          "points": 7,
+          "accept": [
+            "love",
+            "lonely"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b18",
+      "type": "revealBoard",
+      "prompt": "Name something associated with St. Patrick's Day",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Green",
+          "points": 30,
+          "accept": [
+            "wearing green"
+          ]
+        },
+        {
+          "text": "Beer",
+          "points": 25,
+          "accept": [
+            "green beer",
+            "guinness"
+          ]
+        },
+        {
+          "text": "Leprechaun",
+          "points": 15,
+          "accept": [
+            "leprechauns"
+          ]
+        },
+        {
+          "text": "Shamrock",
+          "points": 13,
+          "accept": [
+            "clover",
+            "four leaf clover"
+          ]
+        },
+        {
+          "text": "Parade",
+          "points": 7
+        },
+        {
+          "text": "Ireland",
+          "points": 6,
+          "accept": [
+            "irish"
+          ]
+        },
+        {
+          "text": "Pot of gold",
+          "points": 4,
+          "accept": [
+            "gold",
+            "rainbow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b19",
+      "type": "revealBoard",
+      "prompt": "Name a drinking game",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Beer pong",
+          "points": 40,
+          "accept": [
+            "beirut"
+          ]
+        },
+        {
+          "text": "Flip cup",
+          "points": 18
+        },
+        {
+          "text": "Quarters",
+          "points": 10
+        },
+        {
+          "text": "Kings",
+          "points": 10,
+          "accept": [
+            "kings cup",
+            "circle of death"
+          ]
+        },
+        {
+          "text": "Never Have I Ever",
+          "points": 9
+        },
+        {
+          "text": "Power hour",
+          "points": 5
+        },
+        {
+          "text": "Drunk Jenga",
+          "points": 4,
+          "accept": [
+            "jenga"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b20",
+      "type": "revealBoard",
+      "prompt": "Name a word you'd use to describe a bad hangover",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Pounding",
+          "points": 25,
+          "accept": [
+            "pounding headache",
+            "headache"
+          ]
+        },
+        {
+          "text": "Brutal",
+          "points": 20
+        },
+        {
+          "text": "Miserable",
+          "points": 15
+        },
+        {
+          "text": "Dying",
+          "points": 15,
+          "accept": [
+            "death",
+            "deadly"
+          ]
+        },
+        {
+          "text": "Nauseous",
+          "points": 12,
+          "accept": [
+            "sick",
+            "queasy"
+          ]
+        },
+        {
+          "text": "Foggy",
+          "points": 7,
+          "accept": [
+            "cloudy"
+          ]
+        },
+        {
+          "text": "Regret",
+          "points": 5,
+          "accept": [
+            "regrets"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b21",
+      "type": "revealBoard",
+      "prompt": "Name something a bartender is tired of hearing",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Make it strong",
+          "points": 26,
+          "accept": [
+            "make it stronger",
+            "heavy pour"
+          ]
+        },
+        {
+          "text": "Surprise me",
+          "points": 20,
+          "accept": [
+            "whatever you like",
+            "dealer's choice"
+          ]
+        },
+        {
+          "text": "What's good here",
+          "points": 16,
+          "accept": [
+            "what do you recommend",
+            "what's good"
+          ]
+        },
+        {
+          "text": "Can I get a tab",
+          "points": 12,
+          "accept": [
+            "start a tab"
+          ]
+        },
+        {
+          "text": "Hey",
+          "points": 10,
+          "accept": [
+            "excuse me",
+            "yo"
+          ]
+        },
+        {
+          "text": "Last call already",
+          "points": 8,
+          "accept": [
+            "last call"
+          ]
+        },
+        {
+          "text": "Do you know who I am",
+          "points": 4
+        }
+      ]
+    },
+    {
+      "id": "b22",
+      "type": "revealBoard",
+      "prompt": "Name something people get tattoos of",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Name",
+          "points": 25,
+          "accept": [
+            "someone's name",
+            "kids names"
+          ]
+        },
+        {
+          "text": "Heart",
+          "points": 16,
+          "accept": [
+            "hearts"
+          ]
+        },
+        {
+          "text": "Rose",
+          "points": 14,
+          "accept": [
+            "flower",
+            "flowers"
+          ]
+        },
+        {
+          "text": "Skull",
+          "points": 12,
+          "accept": [
+            "skulls"
+          ]
+        },
+        {
+          "text": "Butterfly",
+          "points": 10
+        },
+        {
+          "text": "Anchor",
+          "points": 8
+        },
+        {
+          "text": "Dragon",
+          "points": 7
+        }
+      ]
+    },
+    {
+      "id": "b23",
+      "type": "revealBoard",
+      "prompt": "Name something you'd find at a tailgate party",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Beer",
+          "points": 34,
+          "accept": [
+            "drinks"
+          ]
+        },
+        {
+          "text": "Grill",
+          "points": 24,
+          "accept": [
+            "bbq",
+            "barbecue"
+          ]
+        },
+        {
+          "text": "Burgers",
+          "points": 15,
+          "accept": [
+            "burger",
+            "hot dogs",
+            "brats"
+          ]
+        },
+        {
+          "text": "Cornhole",
+          "points": 12,
+          "accept": [
+            "bean bag toss"
+          ]
+        },
+        {
+          "text": "Lawn chairs",
+          "points": 7,
+          "accept": [
+            "chairs"
+          ]
+        },
+        {
+          "text": "Team jerseys",
+          "points": 5,
+          "accept": [
+            "jersey",
+            "team colors"
+          ]
+        },
+        {
+          "text": "Cooler",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "b24",
+      "type": "revealBoard",
+      "prompt": "Name something couples argue about",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Money",
+          "points": 32,
+          "accept": [
+            "finances",
+            "bills"
+          ]
+        },
+        {
+          "text": "Chores",
+          "points": 22,
+          "accept": [
+            "housework",
+            "dishes",
+            "cleaning"
+          ]
+        },
+        {
+          "text": "In-laws",
+          "points": 14,
+          "accept": [
+            "family",
+            "mother in law"
+          ]
+        },
+        {
+          "text": "Kids",
+          "points": 10,
+          "accept": [
+            "parenting"
+          ]
+        },
+        {
+          "text": "Phone use",
+          "points": 8,
+          "accept": [
+            "phone",
+            "screen time"
+          ]
+        },
+        {
+          "text": "Where to eat",
+          "points": 8,
+          "accept": [
+            "dinner",
+            "food"
+          ]
+        },
+        {
+          "text": "Thermostat",
+          "points": 4,
+          "accept": [
+            "temperature"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b25",
+      "type": "revealBoard",
+      "prompt": "Name a famous person you'd want to buy a drink for",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "The Rock",
+          "points": 22,
+          "accept": [
+            "dwayne johnson"
+          ]
+        },
+        {
+          "text": "Taylor Swift",
+          "points": 16
+        },
+        {
+          "text": "Ryan Reynolds",
+          "points": 14
+        },
+        {
+          "text": "Keanu Reeves",
+          "points": 12
+        },
+        {
+          "text": "Oprah",
+          "points": 10
+        },
+        {
+          "text": "Brad Pitt",
+          "points": 8
+        },
+        {
+          "text": "Beyonce",
+          "points": 7,
+          "accept": [
+            "beyoncé"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b26",
+      "type": "revealBoard",
+      "prompt": "Name an excuse for being late to work",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Traffic",
+          "points": 42
+        },
+        {
+          "text": "Overslept",
+          "points": 22,
+          "accept": [
+            "alarm",
+            "slept in",
+            "alarm didn't go off"
+          ]
+        },
+        {
+          "text": "Car trouble",
+          "points": 14,
+          "accept": [
+            "car broke down",
+            "flat tire"
+          ]
+        },
+        {
+          "text": "Kids",
+          "points": 8,
+          "accept": [
+            "school drop off",
+            "child"
+          ]
+        },
+        {
+          "text": "Sick",
+          "points": 6,
+          "accept": [
+            "doctor appointment"
+          ]
+        },
+        {
+          "text": "Weather",
+          "points": 5,
+          "accept": [
+            "snow",
+            "rain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b27",
+      "type": "revealBoard",
+      "prompt": "Name something you might lose on a night out",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Phone",
+          "points": 34,
+          "accept": [
+            "cell phone"
+          ]
+        },
+        {
+          "text": "Keys",
+          "points": 22,
+          "accept": [
+            "car keys",
+            "house keys"
+          ]
+        },
+        {
+          "text": "Wallet",
+          "points": 16,
+          "accept": [
+            "purse"
+          ]
+        },
+        {
+          "text": "Dignity",
+          "points": 10,
+          "accept": [
+            "self respect",
+            "pride"
+          ]
+        },
+        {
+          "text": "Credit card",
+          "points": 9,
+          "accept": [
+            "card",
+            "debit card"
+          ]
+        },
+        {
+          "text": "Jacket",
+          "points": 6,
+          "accept": [
+            "coat"
+          ]
+        },
+        {
+          "text": "Shoes",
+          "points": 3,
+          "accept": [
+            "shoe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b28",
+      "type": "revealBoard",
+      "prompt": "Name a type of beer",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Lager",
+          "points": 22
+        },
+        {
+          "text": "IPA",
+          "points": 22,
+          "accept": [
+            "india pale ale"
+          ]
+        },
+        {
+          "text": "Light beer",
+          "points": 16,
+          "accept": [
+            "lite",
+            "light"
+          ]
+        },
+        {
+          "text": "Stout",
+          "points": 14,
+          "accept": [
+            "guinness"
+          ]
+        },
+        {
+          "text": "Ale",
+          "points": 12,
+          "accept": [
+            "pale ale"
+          ]
+        },
+        {
+          "text": "Pilsner",
+          "points": 8
+        },
+        {
+          "text": "Wheat beer",
+          "points": 6,
+          "accept": [
+            "hefeweizen",
+            "wheat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b29",
+      "type": "revealBoard",
+      "prompt": "Name something you do when your date is boring",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Check your phone",
+          "points": 30,
+          "accept": [
+            "phone",
+            "scroll"
+          ]
+        },
+        {
+          "text": "Fake an emergency",
+          "points": 22,
+          "accept": [
+            "emergency call",
+            "fake call"
+          ]
+        },
+        {
+          "text": "Drink more",
+          "points": 16,
+          "accept": [
+            "drink",
+            "order another drink"
+          ]
+        },
+        {
+          "text": "Go to the bathroom",
+          "points": 12,
+          "accept": [
+            "bathroom",
+            "restroom"
+          ]
+        },
+        {
+          "text": "Yawn",
+          "points": 8
+        },
+        {
+          "text": "Leave early",
+          "points": 8,
+          "accept": [
+            "leave",
+            "go home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b30",
+      "type": "revealBoard",
+      "prompt": "Name a word that rhymes with \"beer\"",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Cheer",
+          "points": 28,
+          "accept": [
+            "cheers"
+          ]
+        },
+        {
+          "text": "Deer",
+          "points": 20
+        },
+        {
+          "text": "Near",
+          "points": 14
+        },
+        {
+          "text": "Fear",
+          "points": 12
+        },
+        {
+          "text": "Year",
+          "points": 10
+        },
+        {
+          "text": "Clear",
+          "points": 8
+        },
+        {
+          "text": "Ear",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "b31",
+      "type": "revealBoard",
+      "prompt": "Name something on a bar menu",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Wings",
+          "points": 30,
+          "accept": [
+            "chicken wings",
+            "buffalo wings"
+          ]
+        },
+        {
+          "text": "Burgers",
+          "points": 22,
+          "accept": [
+            "burger"
+          ]
+        },
+        {
+          "text": "Nachos",
+          "points": 16
+        },
+        {
+          "text": "Fries",
+          "points": 12,
+          "accept": [
+            "french fries",
+            "cheese fries"
+          ]
+        },
+        {
+          "text": "Sliders",
+          "points": 8
+        },
+        {
+          "text": "Mozzarella sticks",
+          "points": 7,
+          "accept": [
+            "mozz sticks",
+            "cheese sticks"
+          ]
+        },
+        {
+          "text": "Quesadilla",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "b32",
+      "type": "revealBoard",
+      "prompt": "Name a sign your friend is about to start a fight",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Yelling",
+          "points": 28,
+          "accept": [
+            "shouting",
+            "loud"
+          ]
+        },
+        {
+          "text": "Taking off their shirt",
+          "points": 20,
+          "accept": [
+            "shirt off",
+            "jacket off"
+          ]
+        },
+        {
+          "text": "Clenched fists",
+          "points": 16,
+          "accept": [
+            "fists"
+          ]
+        },
+        {
+          "text": "Getting in someone's face",
+          "points": 14,
+          "accept": [
+            "in your face"
+          ]
+        },
+        {
+          "text": "Red face",
+          "points": 10,
+          "accept": [
+            "turning red"
+          ]
+        },
+        {
+          "text": "Saying \"hold my beer\"",
+          "points": 8,
+          "accept": [
+            "hold my beer",
+            "hold my drink"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b33",
+      "type": "revealBoard",
+      "prompt": "Name something people do at a wedding reception",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Dance",
+          "points": 38,
+          "accept": [
+            "dancing"
+          ]
+        },
+        {
+          "text": "Drink",
+          "points": 22,
+          "accept": [
+            "drinking",
+            "open bar"
+          ]
+        },
+        {
+          "text": "Eat",
+          "points": 16,
+          "accept": [
+            "dinner",
+            "cake"
+          ]
+        },
+        {
+          "text": "Give toasts",
+          "points": 10,
+          "accept": [
+            "toast",
+            "speeches"
+          ]
+        },
+        {
+          "text": "Throw the bouquet",
+          "points": 8,
+          "accept": [
+            "bouquet",
+            "catch the bouquet"
+          ]
+        },
+        {
+          "text": "Take pictures",
+          "points": 6,
+          "accept": [
+            "photos",
+            "photo booth"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b34",
+      "type": "revealBoard",
+      "prompt": "Name a famous duo",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Batman and Robin",
+          "points": 25
+        },
+        {
+          "text": "Peanut butter and jelly",
+          "points": 20,
+          "accept": [
+            "pb and j"
+          ]
+        },
+        {
+          "text": "Bonnie and Clyde",
+          "points": 15
+        },
+        {
+          "text": "Laurel and Hardy",
+          "points": 12
+        },
+        {
+          "text": "Simon and Garfunkel",
+          "points": 10
+        },
+        {
+          "text": "Tom and Jerry",
+          "points": 10
+        },
+        {
+          "text": "Romeo and Juliet",
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "b35",
+      "type": "revealBoard",
+      "prompt": "Name a reason you'd fake being sick at work",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Hangover",
+          "points": 30,
+          "accept": [
+            "hungover"
+          ]
+        },
+        {
+          "text": "Day off",
+          "points": 24,
+          "accept": [
+            "need a break",
+            "mental health day"
+          ]
+        },
+        {
+          "text": "Sports game",
+          "points": 14,
+          "accept": [
+            "game",
+            "playoffs",
+            "big game"
+          ]
+        },
+        {
+          "text": "Concert",
+          "points": 10,
+          "accept": [
+            "show"
+          ]
+        },
+        {
+          "text": "Job interview",
+          "points": 10,
+          "accept": [
+            "interview"
+          ]
+        },
+        {
+          "text": "Vacation",
+          "points": 7,
+          "accept": [
+            "trip"
+          ]
+        },
+        {
+          "text": "Kid's event",
+          "points": 5,
+          "accept": [
+            "kids"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b36",
+      "type": "revealBoard",
+      "prompt": "Name something that gets better with age",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Wine",
+          "points": 52
+        },
+        {
+          "text": "Cheese",
+          "points": 22
+        },
+        {
+          "text": "Whiskey",
+          "points": 14,
+          "accept": [
+            "scotch",
+            "bourbon"
+          ]
+        },
+        {
+          "text": "Wisdom",
+          "points": 6,
+          "accept": [
+            "knowledge"
+          ]
+        },
+        {
+          "text": "Jeans",
+          "points": 3,
+          "accept": [
+            "leather"
+          ]
+        },
+        {
+          "text": "Friendship",
+          "points": 3,
+          "accept": [
+            "friends"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b37",
+      "type": "revealBoard",
+      "prompt": "Name a thing you'd never want your boss to see",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Your browser history",
+          "points": 24,
+          "accept": [
+            "browser history",
+            "history",
+            "internet history"
+          ]
+        },
+        {
+          "text": "Social media",
+          "points": 24,
+          "accept": [
+            "instagram",
+            "facebook posts",
+            "photos"
+          ]
+        },
+        {
+          "text": "You drunk",
+          "points": 18,
+          "accept": [
+            "drunk",
+            "partying"
+          ]
+        },
+        {
+          "text": "Your texts",
+          "points": 14,
+          "accept": [
+            "texts",
+            "messages"
+          ]
+        },
+        {
+          "text": "Your resume on job sites",
+          "points": 10,
+          "accept": [
+            "job search",
+            "resume"
+          ]
+        },
+        {
+          "text": "You sleeping at your desk",
+          "points": 6,
+          "accept": [
+            "sleeping",
+            "asleep"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b38",
+      "type": "revealBoard",
+      "prompt": "Name a bar game",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Darts",
+          "points": 34
+        },
+        {
+          "text": "Pool",
+          "points": 30,
+          "accept": [
+            "billiards"
+          ]
+        },
+        {
+          "text": "Trivia",
+          "points": 12,
+          "accept": [
+            "quiz",
+            "pub quiz"
+          ]
+        },
+        {
+          "text": "Shuffleboard",
+          "points": 8
+        },
+        {
+          "text": "Cornhole",
+          "points": 6
+        },
+        {
+          "text": "Jukebox",
+          "points": 5,
+          "accept": [
+            "karaoke"
+          ]
+        },
+        {
+          "text": "Ping pong",
+          "points": 5,
+          "accept": [
+            "table tennis",
+            "beer pong"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b39",
+      "type": "revealBoard",
+      "prompt": "Name something people do on New Year's Eve",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Kiss",
+          "points": 28,
+          "accept": [
+            "kissing"
+          ]
+        },
+        {
+          "text": "Count down",
+          "points": 24,
+          "accept": [
+            "countdown"
+          ]
+        },
+        {
+          "text": "Drink champagne",
+          "points": 22,
+          "accept": [
+            "champagne",
+            "drink",
+            "toast"
+          ]
+        },
+        {
+          "text": "Party",
+          "points": 10,
+          "accept": [
+            "go out"
+          ]
+        },
+        {
+          "text": "Watch the ball drop",
+          "points": 8,
+          "accept": [
+            "ball drop"
+          ]
+        },
+        {
+          "text": "Make resolutions",
+          "points": 5,
+          "accept": [
+            "resolutions"
+          ]
+        },
+        {
+          "text": "Fireworks",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "b40",
+      "type": "revealBoard",
+      "prompt": "Name a reason to celebrate with a drink",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Birthday",
+          "points": 30
+        },
+        {
+          "text": "New job",
+          "points": 20,
+          "accept": [
+            "promotion",
+            "raise"
+          ]
+        },
+        {
+          "text": "Wedding",
+          "points": 16,
+          "accept": [
+            "engagement"
+          ]
+        },
+        {
+          "text": "Graduation",
+          "points": 12
+        },
+        {
+          "text": "Friday",
+          "points": 10,
+          "accept": [
+            "weekend"
+          ]
+        },
+        {
+          "text": "Your team won",
+          "points": 8,
+          "accept": [
+            "sports win",
+            "win"
+          ]
+        },
+        {
+          "text": "Divorce",
+          "points": 4
+        }
+      ]
+    }
+  ]
+}

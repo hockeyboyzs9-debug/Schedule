@@ -1,0 +1,2212 @@
+{
+  "id": "family-1",
+  "title": "Family Favorites",
+  "game": "crowd-says",
+  "audience": "family",
+  "createdAt": "2026-12-04",
+  "notes": "Answers and points are Claude estimates, not real survey data.",
+  "items": [
+    {
+      "id": "b1",
+      "type": "revealBoard",
+      "prompt": "Name something people bring to a birthday party",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Gift",
+          "points": 42,
+          "accept": [
+            "present",
+            "presents",
+            "gifts",
+            "gift card"
+          ]
+        },
+        {
+          "text": "Cake",
+          "points": 22,
+          "accept": [
+            "birthday cake",
+            "cupcakes",
+            "cupcake"
+          ]
+        },
+        {
+          "text": "Balloons",
+          "points": 11,
+          "accept": [
+            "balloon"
+          ]
+        },
+        {
+          "text": "Card",
+          "points": 9,
+          "accept": [
+            "birthday card",
+            "greeting card"
+          ]
+        },
+        {
+          "text": "Party hats",
+          "points": 6,
+          "accept": [
+            "hat",
+            "hats",
+            "party hat"
+          ]
+        },
+        {
+          "text": "Candles",
+          "points": 5,
+          "accept": [
+            "candle",
+            "birthday candles"
+          ]
+        },
+        {
+          "text": "Snacks",
+          "points": 3,
+          "accept": [
+            "food",
+            "chips",
+            "treats"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "type": "revealBoard",
+      "prompt": "Name an animal you might see on a farm",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Cow",
+          "points": 34,
+          "accept": [
+            "cows",
+            "cattle",
+            "bull",
+            "calf"
+          ]
+        },
+        {
+          "text": "Pig",
+          "points": 20,
+          "accept": [
+            "pigs",
+            "piglet",
+            "hog"
+          ]
+        },
+        {
+          "text": "Horse",
+          "points": 15,
+          "accept": [
+            "horses",
+            "pony"
+          ]
+        },
+        {
+          "text": "Chicken",
+          "points": 13,
+          "accept": [
+            "chickens",
+            "hen",
+            "rooster"
+          ]
+        },
+        {
+          "text": "Sheep",
+          "points": 9,
+          "accept": [
+            "lamb",
+            "lambs"
+          ]
+        },
+        {
+          "text": "Goat",
+          "points": 5,
+          "accept": [
+            "goats"
+          ]
+        },
+        {
+          "text": "Duck",
+          "points": 4,
+          "accept": [
+            "ducks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "type": "revealBoard",
+      "prompt": "Name something you take to the beach",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Towel",
+          "points": 32,
+          "accept": [
+            "beach towel",
+            "towels"
+          ]
+        },
+        {
+          "text": "Sunscreen",
+          "points": 24,
+          "accept": [
+            "sunblock",
+            "sun cream",
+            "suntan lotion",
+            "lotion"
+          ]
+        },
+        {
+          "text": "Umbrella",
+          "points": 12,
+          "accept": [
+            "beach umbrella",
+            "parasol"
+          ]
+        },
+        {
+          "text": "Sunglasses",
+          "points": 9,
+          "accept": [
+            "shades"
+          ]
+        },
+        {
+          "text": "Chair",
+          "points": 8,
+          "accept": [
+            "beach chair",
+            "chairs"
+          ]
+        },
+        {
+          "text": "Cooler",
+          "points": 6,
+          "accept": [
+            "ice chest",
+            "drinks"
+          ]
+        },
+        {
+          "text": "Bucket and shovel",
+          "points": 5,
+          "accept": [
+            "bucket",
+            "shovel",
+            "pail",
+            "spade",
+            "sand toys"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "type": "revealBoard",
+      "prompt": "Name a breakfast food",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Eggs",
+          "points": 30,
+          "accept": [
+            "egg",
+            "scrambled eggs",
+            "fried eggs",
+            "omelet",
+            "omelette"
+          ]
+        },
+        {
+          "text": "Pancakes",
+          "points": 20,
+          "accept": [
+            "pancake",
+            "flapjacks",
+            "hotcakes"
+          ]
+        },
+        {
+          "text": "Cereal",
+          "points": 16,
+          "accept": [
+            "cornflakes",
+            "oatmeal",
+            "porridge"
+          ]
+        },
+        {
+          "text": "Bacon",
+          "points": 12
+        },
+        {
+          "text": "Toast",
+          "points": 9,
+          "accept": [
+            "bread"
+          ]
+        },
+        {
+          "text": "Waffles",
+          "points": 7,
+          "accept": [
+            "waffle"
+          ]
+        },
+        {
+          "text": "Sausage",
+          "points": 4,
+          "accept": [
+            "sausages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "type": "revealBoard",
+      "prompt": "Name something that has wheels",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Car",
+          "points": 38,
+          "accept": [
+            "cars",
+            "automobile"
+          ]
+        },
+        {
+          "text": "Bike",
+          "points": 20,
+          "accept": [
+            "bicycle",
+            "bikes"
+          ]
+        },
+        {
+          "text": "Truck",
+          "points": 12,
+          "accept": [
+            "trucks",
+            "pickup"
+          ]
+        },
+        {
+          "text": "Skateboard",
+          "points": 9,
+          "accept": [
+            "skateboards"
+          ]
+        },
+        {
+          "text": "Bus",
+          "points": 7,
+          "accept": [
+            "school bus"
+          ]
+        },
+        {
+          "text": "Wagon",
+          "points": 6,
+          "accept": [
+            "cart",
+            "shopping cart"
+          ]
+        },
+        {
+          "text": "Stroller",
+          "points": 4,
+          "accept": [
+            "baby stroller",
+            "pram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "type": "revealBoard",
+      "prompt": "Name something kids do on a snow day",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Build a snowman",
+          "points": 32,
+          "accept": [
+            "snowman",
+            "snowmen"
+          ]
+        },
+        {
+          "text": "Sledding",
+          "points": 25,
+          "accept": [
+            "sled",
+            "sledge",
+            "sleigh"
+          ]
+        },
+        {
+          "text": "Snowball fight",
+          "points": 18,
+          "accept": [
+            "snowballs",
+            "snowball"
+          ]
+        },
+        {
+          "text": "Watch TV",
+          "points": 8,
+          "accept": [
+            "tv",
+            "television",
+            "movies"
+          ]
+        },
+        {
+          "text": "Drink hot chocolate",
+          "points": 6,
+          "accept": [
+            "hot chocolate",
+            "cocoa"
+          ]
+        },
+        {
+          "text": "Make snow angels",
+          "points": 5,
+          "accept": [
+            "snow angel",
+            "snow angels"
+          ]
+        },
+        {
+          "text": "Sleep in",
+          "points": 3,
+          "accept": [
+            "sleep",
+            "nap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "type": "revealBoard",
+      "prompt": "Name a fruit that is yellow",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Banana",
+          "points": 58,
+          "accept": [
+            "bananas"
+          ]
+        },
+        {
+          "text": "Lemon",
+          "points": 22,
+          "accept": [
+            "lemons"
+          ]
+        },
+        {
+          "text": "Pineapple",
+          "points": 8,
+          "accept": [
+            "pineapples"
+          ]
+        },
+        {
+          "text": "Mango",
+          "points": 5,
+          "accept": [
+            "mangoes",
+            "mangos"
+          ]
+        },
+        {
+          "text": "Yellow apple",
+          "points": 3,
+          "accept": [
+            "golden delicious",
+            "apple"
+          ]
+        },
+        {
+          "text": "Pear",
+          "points": 2,
+          "accept": [
+            "pears"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b8",
+      "type": "revealBoard",
+      "prompt": "Name something you find in a school backpack",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Books",
+          "points": 30,
+          "accept": [
+            "book",
+            "textbook",
+            "textbooks"
+          ]
+        },
+        {
+          "text": "Pencils",
+          "points": 20,
+          "accept": [
+            "pencil",
+            "pen",
+            "pens"
+          ]
+        },
+        {
+          "text": "Lunch",
+          "points": 15,
+          "accept": [
+            "lunchbox",
+            "lunch box",
+            "snack"
+          ]
+        },
+        {
+          "text": "Notebook",
+          "points": 14,
+          "accept": [
+            "notebooks",
+            "paper",
+            "binder"
+          ]
+        },
+        {
+          "text": "Homework",
+          "points": 8,
+          "accept": [
+            "worksheets"
+          ]
+        },
+        {
+          "text": "Water bottle",
+          "points": 5,
+          "accept": [
+            "water",
+            "bottle"
+          ]
+        },
+        {
+          "text": "Calculator",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "b9",
+      "type": "revealBoard",
+      "prompt": "Name a sport played with a ball",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Soccer",
+          "points": 30,
+          "accept": [
+            "futbol"
+          ]
+        },
+        {
+          "text": "Basketball",
+          "points": 24
+        },
+        {
+          "text": "Baseball",
+          "points": 16,
+          "accept": [
+            "softball"
+          ]
+        },
+        {
+          "text": "Football",
+          "points": 12,
+          "accept": [
+            "american football"
+          ]
+        },
+        {
+          "text": "Tennis",
+          "points": 8
+        },
+        {
+          "text": "Volleyball",
+          "points": 5
+        },
+        {
+          "text": "Golf",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "b10",
+      "type": "revealBoard",
+      "prompt": "Name something that is cold",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Ice",
+          "points": 33,
+          "accept": [
+            "ice cube",
+            "ice cubes"
+          ]
+        },
+        {
+          "text": "Snow",
+          "points": 22
+        },
+        {
+          "text": "Ice cream",
+          "points": 18,
+          "accept": [
+            "icecream",
+            "popsicle"
+          ]
+        },
+        {
+          "text": "Freezer",
+          "points": 12,
+          "accept": [
+            "fridge",
+            "refrigerator"
+          ]
+        },
+        {
+          "text": "Winter",
+          "points": 7
+        },
+        {
+          "text": "Cold drink",
+          "points": 4,
+          "accept": [
+            "soda",
+            "water"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b11",
+      "type": "revealBoard",
+      "prompt": "Name something you see at a zoo",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Lion",
+          "points": 26,
+          "accept": [
+            "lions"
+          ]
+        },
+        {
+          "text": "Elephant",
+          "points": 22,
+          "accept": [
+            "elephants"
+          ]
+        },
+        {
+          "text": "Giraffe",
+          "points": 15,
+          "accept": [
+            "giraffes"
+          ]
+        },
+        {
+          "text": "Monkey",
+          "points": 14,
+          "accept": [
+            "monkeys",
+            "ape",
+            "apes",
+            "gorilla"
+          ]
+        },
+        {
+          "text": "Zebra",
+          "points": 8,
+          "accept": [
+            "zebras"
+          ]
+        },
+        {
+          "text": "Tiger",
+          "points": 7,
+          "accept": [
+            "tigers"
+          ]
+        },
+        {
+          "text": "Penguin",
+          "points": 4,
+          "accept": [
+            "penguins"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b12",
+      "type": "revealBoard",
+      "prompt": "Name something you do before bed",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Brush teeth",
+          "points": 40,
+          "accept": [
+            "brush your teeth",
+            "teeth",
+            "toothbrush"
+          ]
+        },
+        {
+          "text": "Take a bath",
+          "points": 17,
+          "accept": [
+            "bath",
+            "shower"
+          ]
+        },
+        {
+          "text": "Put on pajamas",
+          "points": 14,
+          "accept": [
+            "pajamas",
+            "pyjamas",
+            "pjs",
+            "change clothes"
+          ]
+        },
+        {
+          "text": "Read a book",
+          "points": 12,
+          "accept": [
+            "read",
+            "bedtime story",
+            "story"
+          ]
+        },
+        {
+          "text": "Say prayers",
+          "points": 6,
+          "accept": [
+            "pray",
+            "prayers"
+          ]
+        },
+        {
+          "text": "Use the bathroom",
+          "points": 5,
+          "accept": [
+            "pee",
+            "potty",
+            "toilet"
+          ]
+        },
+        {
+          "text": "Turn off the lights",
+          "points": 3,
+          "accept": [
+            "lights off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b13",
+      "type": "revealBoard",
+      "prompt": "Name a color in the rainbow",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Red",
+          "points": 30
+        },
+        {
+          "text": "Blue",
+          "points": 20
+        },
+        {
+          "text": "Yellow",
+          "points": 14
+        },
+        {
+          "text": "Green",
+          "points": 12
+        },
+        {
+          "text": "Orange",
+          "points": 10
+        },
+        {
+          "text": "Purple",
+          "points": 9,
+          "accept": [
+            "violet"
+          ]
+        },
+        {
+          "text": "Indigo",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "b14",
+      "type": "revealBoard",
+      "prompt": "Name something with a lot of buttons",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Remote control",
+          "points": 34,
+          "accept": [
+            "remote",
+            "tv remote",
+            "controller"
+          ]
+        },
+        {
+          "text": "Phone",
+          "points": 18,
+          "accept": [
+            "cell phone",
+            "telephone"
+          ]
+        },
+        {
+          "text": "Keyboard",
+          "points": 15,
+          "accept": [
+            "computer keyboard"
+          ]
+        },
+        {
+          "text": "Shirt",
+          "points": 12,
+          "accept": [
+            "coat",
+            "jacket",
+            "clothes"
+          ]
+        },
+        {
+          "text": "Calculator",
+          "points": 9
+        },
+        {
+          "text": "Game controller",
+          "points": 6,
+          "accept": [
+            "video game controller",
+            "gamepad"
+          ]
+        },
+        {
+          "text": "Elevator",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "b15",
+      "type": "revealBoard",
+      "prompt": "Name a pizza topping",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Pepperoni",
+          "points": 40
+        },
+        {
+          "text": "Cheese",
+          "points": 18,
+          "accept": [
+            "extra cheese",
+            "mozzarella"
+          ]
+        },
+        {
+          "text": "Sausage",
+          "points": 12
+        },
+        {
+          "text": "Mushrooms",
+          "points": 10,
+          "accept": [
+            "mushroom"
+          ]
+        },
+        {
+          "text": "Pineapple",
+          "points": 7
+        },
+        {
+          "text": "Peppers",
+          "points": 5,
+          "accept": [
+            "green peppers",
+            "bell peppers"
+          ]
+        },
+        {
+          "text": "Olives",
+          "points": 4,
+          "accept": [
+            "olive",
+            "black olives"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b16",
+      "type": "revealBoard",
+      "prompt": "Name something that has a tail",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Dog",
+          "points": 35,
+          "accept": [
+            "dogs",
+            "puppy"
+          ]
+        },
+        {
+          "text": "Cat",
+          "points": 25,
+          "accept": [
+            "cats",
+            "kitten"
+          ]
+        },
+        {
+          "text": "Monkey",
+          "points": 10,
+          "accept": [
+            "monkeys"
+          ]
+        },
+        {
+          "text": "Horse",
+          "points": 9,
+          "accept": [
+            "horses"
+          ]
+        },
+        {
+          "text": "Fish",
+          "points": 7
+        },
+        {
+          "text": "Kite",
+          "points": 5
+        },
+        {
+          "text": "Comet",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "b17",
+      "type": "revealBoard",
+      "prompt": "Name something you might find in a toy box",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Ball",
+          "points": 24,
+          "accept": [
+            "balls"
+          ]
+        },
+        {
+          "text": "Doll",
+          "points": 20,
+          "accept": [
+            "dolls",
+            "barbie"
+          ]
+        },
+        {
+          "text": "Blocks",
+          "points": 18,
+          "accept": [
+            "lego",
+            "legos",
+            "building blocks"
+          ]
+        },
+        {
+          "text": "Stuffed animal",
+          "points": 15,
+          "accept": [
+            "teddy bear",
+            "teddy",
+            "plush"
+          ]
+        },
+        {
+          "text": "Toy car",
+          "points": 12,
+          "accept": [
+            "cars",
+            "truck",
+            "toy truck"
+          ]
+        },
+        {
+          "text": "Puzzle",
+          "points": 5,
+          "accept": [
+            "puzzles"
+          ]
+        },
+        {
+          "text": "Action figure",
+          "points": 4,
+          "accept": [
+            "action figures",
+            "figures"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b18",
+      "type": "revealBoard",
+      "prompt": "Name a reason a kid might get sent to their room",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Talking back",
+          "points": 28,
+          "accept": [
+            "backtalk",
+            "being rude",
+            "sass",
+            "mouthing off"
+          ]
+        },
+        {
+          "text": "Fighting",
+          "points": 24,
+          "accept": [
+            "hitting",
+            "fighting with siblings"
+          ]
+        },
+        {
+          "text": "Not listening",
+          "points": 18,
+          "accept": [
+            "disobeying",
+            "disobedience"
+          ]
+        },
+        {
+          "text": "Lying",
+          "points": 10,
+          "accept": [
+            "lie",
+            "lies"
+          ]
+        },
+        {
+          "text": "Bad grades",
+          "points": 7,
+          "accept": [
+            "grades"
+          ]
+        },
+        {
+          "text": "Messy room",
+          "points": 6,
+          "accept": [
+            "not cleaning",
+            "chores"
+          ]
+        },
+        {
+          "text": "Bedtime",
+          "points": 4,
+          "accept": [
+            "time for bed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b19",
+      "type": "revealBoard",
+      "prompt": "Name a vegetable kids don't like",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Broccoli",
+          "points": 40
+        },
+        {
+          "text": "Brussels sprouts",
+          "points": 20,
+          "accept": [
+            "brussel sprouts",
+            "sprouts"
+          ]
+        },
+        {
+          "text": "Spinach",
+          "points": 11
+        },
+        {
+          "text": "Peas",
+          "points": 9,
+          "accept": [
+            "pea"
+          ]
+        },
+        {
+          "text": "Cauliflower",
+          "points": 7
+        },
+        {
+          "text": "Asparagus",
+          "points": 6
+        },
+        {
+          "text": "Carrots",
+          "points": 4,
+          "accept": [
+            "carrot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b20",
+      "type": "revealBoard",
+      "prompt": "Name something you put on a hot dog",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Ketchup",
+          "points": 38,
+          "accept": [
+            "catsup"
+          ]
+        },
+        {
+          "text": "Mustard",
+          "points": 30
+        },
+        {
+          "text": "Relish",
+          "points": 12
+        },
+        {
+          "text": "Onions",
+          "points": 9,
+          "accept": [
+            "onion"
+          ]
+        },
+        {
+          "text": "Chili",
+          "points": 5
+        },
+        {
+          "text": "Cheese",
+          "points": 4
+        }
+      ]
+    },
+    {
+      "id": "b21",
+      "type": "revealBoard",
+      "prompt": "Name something you see in the sky",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Clouds",
+          "points": 30,
+          "accept": [
+            "cloud"
+          ]
+        },
+        {
+          "text": "Sun",
+          "points": 25
+        },
+        {
+          "text": "Stars",
+          "points": 14,
+          "accept": [
+            "star"
+          ]
+        },
+        {
+          "text": "Moon",
+          "points": 12
+        },
+        {
+          "text": "Birds",
+          "points": 9,
+          "accept": [
+            "bird"
+          ]
+        },
+        {
+          "text": "Airplane",
+          "points": 7,
+          "accept": [
+            "plane",
+            "airplanes",
+            "jet"
+          ]
+        },
+        {
+          "text": "Rainbow",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "b22",
+      "type": "revealBoard",
+      "prompt": "Name something you need to bake a cake",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Flour",
+          "points": 30
+        },
+        {
+          "text": "Eggs",
+          "points": 25,
+          "accept": [
+            "egg"
+          ]
+        },
+        {
+          "text": "Sugar",
+          "points": 20
+        },
+        {
+          "text": "Butter",
+          "points": 9,
+          "accept": [
+            "oil"
+          ]
+        },
+        {
+          "text": "Oven",
+          "points": 7
+        },
+        {
+          "text": "Milk",
+          "points": 5
+        },
+        {
+          "text": "Baking powder",
+          "points": 4,
+          "accept": [
+            "baking soda"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b23",
+      "type": "revealBoard",
+      "prompt": "Name a famous fairy tale character",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Cinderella",
+          "points": 28
+        },
+        {
+          "text": "Snow White",
+          "points": 20
+        },
+        {
+          "text": "Little Red Riding Hood",
+          "points": 15,
+          "accept": [
+            "red riding hood"
+          ]
+        },
+        {
+          "text": "Goldilocks",
+          "points": 11
+        },
+        {
+          "text": "Sleeping Beauty",
+          "points": 10,
+          "accept": [
+            "aurora"
+          ]
+        },
+        {
+          "text": "Rapunzel",
+          "points": 9
+        },
+        {
+          "text": "Jack",
+          "points": 5,
+          "accept": [
+            "jack and the beanstalk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b24",
+      "type": "revealBoard",
+      "prompt": "Name something people do at the park",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Walk",
+          "points": 26,
+          "accept": [
+            "walking",
+            "go for a walk",
+            "hike"
+          ]
+        },
+        {
+          "text": "Have a picnic",
+          "points": 20,
+          "accept": [
+            "picnic"
+          ]
+        },
+        {
+          "text": "Play on the swings",
+          "points": 18,
+          "accept": [
+            "swings",
+            "swing",
+            "playground",
+            "slide"
+          ]
+        },
+        {
+          "text": "Play sports",
+          "points": 14,
+          "accept": [
+            "play ball",
+            "soccer",
+            "baseball",
+            "frisbee"
+          ]
+        },
+        {
+          "text": "Walk the dog",
+          "points": 10,
+          "accept": [
+            "dog walking",
+            "dog"
+          ]
+        },
+        {
+          "text": "Feed the ducks",
+          "points": 6,
+          "accept": [
+            "ducks",
+            "feed birds"
+          ]
+        },
+        {
+          "text": "Jog",
+          "points": 4,
+          "accept": [
+            "run",
+            "running",
+            "jogging"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b25",
+      "type": "revealBoard",
+      "prompt": "Name something you wear in winter",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Coat",
+          "points": 35,
+          "accept": [
+            "jacket",
+            "parka"
+          ]
+        },
+        {
+          "text": "Gloves",
+          "points": 20,
+          "accept": [
+            "mittens",
+            "mitten",
+            "glove"
+          ]
+        },
+        {
+          "text": "Hat",
+          "points": 17,
+          "accept": [
+            "beanie",
+            "toboggan"
+          ]
+        },
+        {
+          "text": "Scarf",
+          "points": 14,
+          "accept": [
+            "scarves"
+          ]
+        },
+        {
+          "text": "Boots",
+          "points": 10,
+          "accept": [
+            "snow boots"
+          ]
+        },
+        {
+          "text": "Sweater",
+          "points": 4,
+          "accept": [
+            "hoodie",
+            "jumper"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b26",
+      "type": "revealBoard",
+      "prompt": "Name a fast animal",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Cheetah",
+          "points": 52,
+          "accept": [
+            "cheetahs"
+          ]
+        },
+        {
+          "text": "Horse",
+          "points": 12,
+          "accept": [
+            "horses"
+          ]
+        },
+        {
+          "text": "Rabbit",
+          "points": 9,
+          "accept": [
+            "bunny",
+            "hare"
+          ]
+        },
+        {
+          "text": "Lion",
+          "points": 7,
+          "accept": [
+            "lions"
+          ]
+        },
+        {
+          "text": "Gazelle",
+          "points": 6,
+          "accept": [
+            "antelope"
+          ]
+        },
+        {
+          "text": "Dog",
+          "points": 5,
+          "accept": [
+            "greyhound"
+          ]
+        },
+        {
+          "text": "Ostrich",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "b27",
+      "type": "revealBoard",
+      "prompt": "Name something you find in a bathroom",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Toilet",
+          "points": 34,
+          "accept": [
+            "potty"
+          ]
+        },
+        {
+          "text": "Toothbrush",
+          "points": 18,
+          "accept": [
+            "toothpaste",
+            "toothbrushes"
+          ]
+        },
+        {
+          "text": "Shower",
+          "points": 16,
+          "accept": [
+            "bathtub",
+            "tub",
+            "bath"
+          ]
+        },
+        {
+          "text": "Sink",
+          "points": 12
+        },
+        {
+          "text": "Towel",
+          "points": 9,
+          "accept": [
+            "towels"
+          ]
+        },
+        {
+          "text": "Mirror",
+          "points": 7
+        },
+        {
+          "text": "Soap",
+          "points": 4
+        }
+      ]
+    },
+    {
+      "id": "b28",
+      "type": "revealBoard",
+      "prompt": "Name a job where you wear a uniform",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Police officer",
+          "points": 32,
+          "accept": [
+            "police",
+            "cop",
+            "policeman"
+          ]
+        },
+        {
+          "text": "Nurse",
+          "points": 18,
+          "accept": [
+            "doctor",
+            "nurses"
+          ]
+        },
+        {
+          "text": "Firefighter",
+          "points": 16,
+          "accept": [
+            "fireman",
+            "firemen"
+          ]
+        },
+        {
+          "text": "Soldier",
+          "points": 13,
+          "accept": [
+            "military",
+            "army"
+          ]
+        },
+        {
+          "text": "Pilot",
+          "points": 7
+        },
+        {
+          "text": "Mail carrier",
+          "points": 6,
+          "accept": [
+            "mailman",
+            "postman"
+          ]
+        },
+        {
+          "text": "Chef",
+          "points": 4,
+          "accept": [
+            "cook"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b29",
+      "type": "revealBoard",
+      "prompt": "Name something you find in the kitchen",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Refrigerator",
+          "points": 30,
+          "accept": [
+            "fridge"
+          ]
+        },
+        {
+          "text": "Stove",
+          "points": 22,
+          "accept": [
+            "oven",
+            "range"
+          ]
+        },
+        {
+          "text": "Sink",
+          "points": 13
+        },
+        {
+          "text": "Microwave",
+          "points": 11
+        },
+        {
+          "text": "Table",
+          "points": 9,
+          "accept": [
+            "kitchen table",
+            "chairs"
+          ]
+        },
+        {
+          "text": "Dishes",
+          "points": 8,
+          "accept": [
+            "plates",
+            "cups"
+          ]
+        },
+        {
+          "text": "Toaster",
+          "points": 4
+        }
+      ]
+    },
+    {
+      "id": "b30",
+      "type": "revealBoard",
+      "prompt": "Name a type of weather",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Rain",
+          "points": 32,
+          "accept": [
+            "rainy",
+            "raining"
+          ]
+        },
+        {
+          "text": "Sunny",
+          "points": 25,
+          "accept": [
+            "sun",
+            "sunshine"
+          ]
+        },
+        {
+          "text": "Snow",
+          "points": 18,
+          "accept": [
+            "snowy",
+            "snowing"
+          ]
+        },
+        {
+          "text": "Windy",
+          "points": 9,
+          "accept": [
+            "wind"
+          ]
+        },
+        {
+          "text": "Cloudy",
+          "points": 7,
+          "accept": [
+            "clouds"
+          ]
+        },
+        {
+          "text": "Storm",
+          "points": 6,
+          "accept": [
+            "thunderstorm",
+            "thunder",
+            "lightning"
+          ]
+        },
+        {
+          "text": "Hail",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "b31",
+      "type": "revealBoard",
+      "prompt": "Name a bug you don't want in your house",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Cockroach",
+          "points": 34,
+          "accept": [
+            "roach",
+            "roaches",
+            "cockroaches"
+          ]
+        },
+        {
+          "text": "Spider",
+          "points": 25,
+          "accept": [
+            "spiders"
+          ]
+        },
+        {
+          "text": "Ant",
+          "points": 15,
+          "accept": [
+            "ants"
+          ]
+        },
+        {
+          "text": "Fly",
+          "points": 10,
+          "accept": [
+            "flies",
+            "house fly"
+          ]
+        },
+        {
+          "text": "Mosquito",
+          "points": 7,
+          "accept": [
+            "mosquitoes"
+          ]
+        },
+        {
+          "text": "Bed bugs",
+          "points": 5,
+          "accept": [
+            "bedbug",
+            "bed bug"
+          ]
+        },
+        {
+          "text": "Termites",
+          "points": 4,
+          "accept": [
+            "termite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b32",
+      "type": "revealBoard",
+      "prompt": "Name something you do at the movie theater",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Watch a movie",
+          "points": 34,
+          "accept": [
+            "watch",
+            "watch the movie"
+          ]
+        },
+        {
+          "text": "Eat popcorn",
+          "points": 32,
+          "accept": [
+            "popcorn"
+          ]
+        },
+        {
+          "text": "Eat candy",
+          "points": 12,
+          "accept": [
+            "candy",
+            "snacks"
+          ]
+        },
+        {
+          "text": "Drink soda",
+          "points": 10,
+          "accept": [
+            "soda",
+            "pop",
+            "drink"
+          ]
+        },
+        {
+          "text": "Sleep",
+          "points": 6,
+          "accept": [
+            "nap",
+            "fall asleep"
+          ]
+        },
+        {
+          "text": "Talk",
+          "points": 4,
+          "accept": [
+            "whisper"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b33",
+      "type": "revealBoard",
+      "prompt": "Name something you plant in a garden",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Tomatoes",
+          "points": 30,
+          "accept": [
+            "tomato"
+          ]
+        },
+        {
+          "text": "Flowers",
+          "points": 24,
+          "accept": [
+            "flower",
+            "roses",
+            "rose"
+          ]
+        },
+        {
+          "text": "Carrots",
+          "points": 12,
+          "accept": [
+            "carrot"
+          ]
+        },
+        {
+          "text": "Seeds",
+          "points": 10,
+          "accept": [
+            "seed"
+          ]
+        },
+        {
+          "text": "Lettuce",
+          "points": 8,
+          "accept": [
+            "salad"
+          ]
+        },
+        {
+          "text": "Potatoes",
+          "points": 6,
+          "accept": [
+            "potato"
+          ]
+        },
+        {
+          "text": "Peppers",
+          "points": 5,
+          "accept": [
+            "pepper"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b34",
+      "type": "revealBoard",
+      "prompt": "Name a superhero",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Superman",
+          "points": 35
+        },
+        {
+          "text": "Spider-Man",
+          "points": 25,
+          "accept": [
+            "spiderman",
+            "spidey"
+          ]
+        },
+        {
+          "text": "Batman",
+          "points": 22
+        },
+        {
+          "text": "Wonder Woman",
+          "points": 8
+        },
+        {
+          "text": "Hulk",
+          "points": 5,
+          "accept": [
+            "the hulk",
+            "incredible hulk"
+          ]
+        },
+        {
+          "text": "Iron Man",
+          "points": 3,
+          "accept": [
+            "ironman"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b35",
+      "type": "revealBoard",
+      "prompt": "Name a place you go on a field trip",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Zoo",
+          "points": 30
+        },
+        {
+          "text": "Museum",
+          "points": 26,
+          "accept": [
+            "art museum",
+            "history museum"
+          ]
+        },
+        {
+          "text": "Aquarium",
+          "points": 12
+        },
+        {
+          "text": "Farm",
+          "points": 10,
+          "accept": [
+            "pumpkin patch"
+          ]
+        },
+        {
+          "text": "Science center",
+          "points": 8,
+          "accept": [
+            "planetarium"
+          ]
+        },
+        {
+          "text": "Fire station",
+          "points": 6,
+          "accept": [
+            "firehouse"
+          ]
+        },
+        {
+          "text": "Park",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "b36",
+      "type": "revealBoard",
+      "prompt": "Name something you see on a birthday cake",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Candles",
+          "points": 45,
+          "accept": [
+            "candle"
+          ]
+        },
+        {
+          "text": "Frosting",
+          "points": 22,
+          "accept": [
+            "icing"
+          ]
+        },
+        {
+          "text": "Name",
+          "points": 13,
+          "accept": [
+            "writing",
+            "happy birthday"
+          ]
+        },
+        {
+          "text": "Sprinkles",
+          "points": 10,
+          "accept": [
+            "sprinkle"
+          ]
+        },
+        {
+          "text": "Flowers",
+          "points": 5,
+          "accept": [
+            "frosting flowers"
+          ]
+        },
+        {
+          "text": "Fruit",
+          "points": 3,
+          "accept": [
+            "strawberries"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b37",
+      "type": "revealBoard",
+      "prompt": "Name something you do at a sleepover",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Watch movies",
+          "points": 30,
+          "accept": [
+            "movies",
+            "movie",
+            "watch tv"
+          ]
+        },
+        {
+          "text": "Stay up late",
+          "points": 18,
+          "accept": [
+            "stay up",
+            "don't sleep"
+          ]
+        },
+        {
+          "text": "Eat snacks",
+          "points": 16,
+          "accept": [
+            "snacks",
+            "popcorn",
+            "pizza"
+          ]
+        },
+        {
+          "text": "Play games",
+          "points": 14,
+          "accept": [
+            "games",
+            "video games",
+            "board games"
+          ]
+        },
+        {
+          "text": "Tell scary stories",
+          "points": 9,
+          "accept": [
+            "ghost stories",
+            "stories"
+          ]
+        },
+        {
+          "text": "Pillow fight",
+          "points": 8,
+          "accept": [
+            "pillow fights"
+          ]
+        },
+        {
+          "text": "Talk",
+          "points": 5,
+          "accept": [
+            "gossip",
+            "chat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b38",
+      "type": "revealBoard",
+      "prompt": "Name an animal that lives in the ocean",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Shark",
+          "points": 30,
+          "accept": [
+            "sharks"
+          ]
+        },
+        {
+          "text": "Whale",
+          "points": 24,
+          "accept": [
+            "whales"
+          ]
+        },
+        {
+          "text": "Fish",
+          "points": 14
+        },
+        {
+          "text": "Dolphin",
+          "points": 13,
+          "accept": [
+            "dolphins"
+          ]
+        },
+        {
+          "text": "Octopus",
+          "points": 8
+        },
+        {
+          "text": "Jellyfish",
+          "points": 5
+        },
+        {
+          "text": "Sea turtle",
+          "points": 4,
+          "accept": [
+            "turtle",
+            "turtles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b39",
+      "type": "revealBoard",
+      "prompt": "Name something that is round",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Ball",
+          "points": 40,
+          "accept": [
+            "balls",
+            "basketball"
+          ]
+        },
+        {
+          "text": "Circle",
+          "points": 14
+        },
+        {
+          "text": "Wheel",
+          "points": 12,
+          "accept": [
+            "tire",
+            "tires"
+          ]
+        },
+        {
+          "text": "Plate",
+          "points": 9
+        },
+        {
+          "text": "Orange",
+          "points": 8
+        },
+        {
+          "text": "Clock",
+          "points": 6
+        },
+        {
+          "text": "Coin",
+          "points": 5,
+          "accept": [
+            "penny",
+            "quarter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b40",
+      "type": "revealBoard",
+      "prompt": "Name a holiday when people decorate their homes",
+      "basis": "writer-estimate",
+      "answers": [
+        {
+          "text": "Christmas",
+          "points": 55,
+          "accept": [
+            "xmas"
+          ]
+        },
+        {
+          "text": "Halloween",
+          "points": 22
+        },
+        {
+          "text": "Thanksgiving",
+          "points": 7
+        },
+        {
+          "text": "Easter",
+          "points": 6
+        },
+        {
+          "text": "Fourth of July",
+          "points": 4,
+          "accept": [
+            "4th of july",
+            "independence day",
+            "july 4th"
+          ]
+        },
+        {
+          "text": "Valentine's Day",
+          "points": 3,
+          "accept": [
+            "valentines"
+          ]
+        }
+      ]
+    }
+  ]
+}

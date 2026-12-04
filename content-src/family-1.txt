@@ -1,0 +1,352 @@
+PACK: Family Favorites | family
+Q: Name something people bring to a birthday party
+- Gift (present, presents, gifts, gift card) = 42
+- Cake (birthday cake, cupcakes, cupcake) = 22
+- Balloons (balloon) = 11
+- Card (birthday card, greeting card) = 9
+- Party hats (hat, hats, party hat) = 6
+- Candles (candle, birthday candles) = 5
+- Snacks (food, chips, treats) = 3
+
+Q: Name an animal you might see on a farm
+- Cow (cows, cattle, bull, calf) = 34
+- Pig (pigs, piglet, hog) = 20
+- Horse (horses, pony) = 15
+- Chicken (chickens, hen, rooster) = 13
+- Sheep (lamb, lambs) = 9
+- Goat (goats) = 5
+- Duck (ducks) = 4
+
+Q: Name something you take to the beach
+- Towel (beach towel, towels) = 32
+- Sunscreen (sunblock, sun cream, suntan lotion, lotion) = 24
+- Umbrella (beach umbrella, parasol) = 12
+- Sunglasses (shades) = 9
+- Chair (beach chair, chairs) = 8
+- Cooler (ice chest, drinks) = 6
+- Bucket and shovel (bucket, shovel, pail, spade, sand toys) = 5
+
+Q: Name a breakfast food
+- Eggs (egg, scrambled eggs, fried eggs, omelet, omelette) = 30
+- Pancakes (pancake, flapjacks, hotcakes) = 20
+- Cereal (cornflakes, oatmeal, porridge) = 16
+- Bacon = 12
+- Toast (bread) = 9
+- Waffles (waffle) = 7
+- Sausage (sausages) = 4
+
+Q: Name something that has wheels
+- Car (cars, automobile) = 38
+- Bike (bicycle, bikes) = 20
+- Truck (trucks, pickup) = 12
+- Skateboard (skateboards) = 9
+- Bus (school bus) = 7
+- Wagon (cart, shopping cart) = 6
+- Stroller (baby stroller, pram) = 4
+
+Q: Name something kids do on a snow day
+- Build a snowman (snowman, snowmen) = 32
+- Sledding (sled, sledge, sleigh) = 25
+- Snowball fight (snowballs, snowball) = 18
+- Watch TV (tv, television, movies) = 8
+- Drink hot chocolate (hot chocolate, cocoa) = 6
+- Make snow angels (snow angel, snow angels) = 5
+- Sleep in (sleep, nap) = 3
+
+Q: Name a fruit that is yellow
+- Banana (bananas) = 58
+- Lemon (lemons) = 22
+- Pineapple (pineapples) = 8
+- Mango (mangoes, mangos) = 5
+- Yellow apple (golden delicious, apple) = 3
+- Pear (pears) = 2
+
+Q: Name something you find in a school backpack
+- Books (book, textbook, textbooks) = 30
+- Pencils (pencil, pen, pens) = 20
+- Lunch (lunchbox, lunch box, snack) = 15
+- Notebook (notebooks, paper, binder) = 14
+- Homework (worksheets) = 8
+- Water bottle (water, bottle) = 5
+- Calculator = 3
+
+Q: Name a sport played with a ball
+- Soccer (futbol) = 30
+- Basketball = 24
+- Baseball (softball) = 16
+- Football (american football) = 12
+- Tennis = 8
+- Volleyball = 5
+- Golf = 3
+
+Q: Name something that is cold
+- Ice (ice cube, ice cubes) = 33
+- Snow = 22
+- Ice cream (icecream, popsicle) = 18
+- Freezer (fridge, refrigerator) = 12
+- Winter = 7
+- Cold drink (soda, water) = 4
+
+Q: Name something you see at a zoo
+- Lion (lions) = 26
+- Elephant (elephants) = 22
+- Giraffe (giraffes) = 15
+- Monkey (monkeys, ape, apes, gorilla) = 14
+- Zebra (zebras) = 8
+- Tiger (tigers) = 7
+- Penguin (penguins) = 4
+
+Q: Name something you do before bed
+- Brush teeth (brush your teeth, teeth, toothbrush) = 40
+- Take a bath (bath, shower) = 17
+- Put on pajamas (pajamas, pyjamas, pjs, change clothes) = 14
+- Read a book (read, bedtime story, story) = 12
+- Say prayers (pray, prayers) = 6
+- Use the bathroom (pee, potty, toilet) = 5
+- Turn off the lights (lights off) = 3
+
+Q: Name a color in the rainbow
+- Red = 30
+- Blue = 20
+- Yellow = 14
+- Green = 12
+- Orange = 10
+- Purple (violet) = 9
+- Indigo = 3
+
+Q: Name something with a lot of buttons
+- Remote control (remote, tv remote, controller) = 34
+- Phone (cell phone, telephone) = 18
+- Keyboard (computer keyboard) = 15
+- Shirt (coat, jacket, clothes) = 12
+- Calculator = 9
+- Game controller (video game controller, gamepad) = 6
+- Elevator = 3
+
+Q: Name a pizza topping
+- Pepperoni = 40
+- Cheese (extra cheese, mozzarella) = 18
+- Sausage = 12
+- Mushrooms (mushroom) = 10
+- Pineapple = 7
+- Peppers (green peppers, bell peppers) = 5
+- Olives (olive, black olives) = 4
+
+Q: Name something that has a tail
+- Dog (dogs, puppy) = 35
+- Cat (cats, kitten) = 25
+- Monkey (monkeys) = 10
+- Horse (horses) = 9
+- Fish = 7
+- Kite = 5
+- Comet = 3
+
+Q: Name something you might find in a toy box
+- Ball (balls) = 24
+- Doll (dolls, barbie) = 20
+- Blocks (lego, legos, building blocks) = 18
+- Stuffed animal (teddy bear, teddy, plush) = 15
+- Toy car (cars, truck, toy truck) = 12
+- Puzzle (puzzles) = 5
+- Action figure (action figures, figures) = 4
+
+Q: Name a reason a kid might get sent to their room
+- Talking back (backtalk, being rude, sass, mouthing off) = 28
+- Fighting (hitting, fighting with siblings) = 24
+- Not listening (disobeying, disobedience) = 18
+- Lying (lie, lies) = 10
+- Bad grades (grades) = 7
+- Messy room (not cleaning, chores) = 6
+- Bedtime (time for bed) = 4
+
+Q: Name a vegetable kids don't like
+- Broccoli = 40
+- Brussels sprouts (brussel sprouts, sprouts) = 20
+- Spinach = 11
+- Peas (pea) = 9
+- Cauliflower = 7
+- Asparagus = 6
+- Carrots (carrot) = 4
+
+Q: Name something you put on a hot dog
+- Ketchup (catsup) = 38
+- Mustard = 30
+- Relish = 12
+- Onions (onion) = 9
+- Chili = 5
+- Cheese = 4
+
+Q: Name something you see in the sky
+- Clouds (cloud) = 30
+- Sun = 25
+- Stars (star) = 14
+- Moon = 12
+- Birds (bird) = 9
+- Airplane (plane, airplanes, jet) = 7
+- Rainbow = 3
+
+Q: Name something you need to bake a cake
+- Flour = 30
+- Eggs (egg) = 25
+- Sugar = 20
+- Butter (oil) = 9
+- Oven = 7
+- Milk = 5
+- Baking powder (baking soda) = 4
+
+Q: Name a famous fairy tale character
+- Cinderella = 28
+- Snow White = 20
+- Little Red Riding Hood (red riding hood) = 15
+- Goldilocks = 11
+- Sleeping Beauty (aurora) = 10
+- Rapunzel = 9
+- Jack (jack and the beanstalk) = 5
+
+Q: Name something people do at the park
+- Walk (walking, go for a walk, hike) = 26
+- Have a picnic (picnic) = 20
+- Play on the swings (swings, swing, playground, slide) = 18
+- Play sports (play ball, soccer, baseball, frisbee) = 14
+- Walk the dog (dog walking, dog) = 10
+- Feed the ducks (ducks, feed birds) = 6
+- Jog (run, running, jogging) = 4
+
+Q: Name something you wear in winter
+- Coat (jacket, parka) = 35
+- Gloves (mittens, mitten, glove) = 20
+- Hat (beanie, toboggan) = 17
+- Scarf (scarves) = 14
+- Boots (snow boots) = 10
+- Sweater (hoodie, jumper) = 4
+
+Q: Name a fast animal
+- Cheetah (cheetahs) = 52
+- Horse (horses) = 12
+- Rabbit (bunny, hare) = 9
+- Lion (lions) = 7
+- Gazelle (antelope) = 6
+- Dog (greyhound) = 5
+- Ostrich = 3
+
+Q: Name something you find in a bathroom
+- Toilet (potty) = 34
+- Toothbrush (toothpaste, toothbrushes) = 18
+- Shower (bathtub, tub, bath) = 16
+- Sink = 12
+- Towel (towels) = 9
+- Mirror = 7
+- Soap = 4
+
+Q: Name a job where you wear a uniform
+- Police officer (police, cop, policeman) = 32
+- Nurse (doctor, nurses) = 18
+- Firefighter (fireman, firemen) = 16
+- Soldier (military, army) = 13
+- Pilot = 7
+- Mail carrier (mailman, postman) = 6
+- Chef (cook) = 4
+
+Q: Name something you find in the kitchen
+- Refrigerator (fridge) = 30
+- Stove (oven, range) = 22
+- Sink = 13
+- Microwave = 11
+- Table (kitchen table, chairs) = 9
+- Dishes (plates, cups) = 8
+- Toaster = 4
+
+Q: Name a type of weather
+- Rain (rainy, raining) = 32
+- Sunny (sun, sunshine) = 25
+- Snow (snowy, snowing) = 18
+- Windy (wind) = 9
+- Cloudy (clouds) = 7
+- Storm (thunderstorm, thunder, lightning) = 6
+- Hail = 2
+
+Q: Name a bug you don't want in your house
+- Cockroach (roach, roaches, cockroaches) = 34
+- Spider (spiders) = 25
+- Ant (ants) = 15
+- Fly (flies, house fly) = 10
+- Mosquito (mosquitoes) = 7
+- Bed bugs (bedbug, bed bug) = 5
+- Termites (termite) = 4
+
+Q: Name something you do at the movie theater
+- Watch a movie (watch, watch the movie) = 34
+- Eat popcorn (popcorn) = 32
+- Eat candy (candy, snacks) = 12
+- Drink soda (soda, pop, drink) = 10
+- Sleep (nap, fall asleep) = 6
+- Talk (whisper) = 4
+
+Q: Name something you plant in a garden
+- Tomatoes (tomato) = 30
+- Flowers (flower, roses, rose) = 24
+- Carrots (carrot) = 12
+- Seeds (seed) = 10
+- Lettuce (salad) = 8
+- Potatoes (potato) = 6
+- Peppers (pepper) = 5
+
+Q: Name a superhero
+- Superman = 35
+- Spider-Man (spiderman, spidey) = 25
+- Batman = 22
+- Wonder Woman = 8
+- Hulk (the hulk, incredible hulk) = 5
+- Iron Man (ironman) = 3
+
+Q: Name a place you go on a field trip
+- Zoo = 30
+- Museum (art museum, history museum) = 26
+- Aquarium = 12
+- Farm (pumpkin patch) = 10
+- Science center (planetarium) = 8
+- Fire station (firehouse) = 6
+- Park = 5
+
+Q: Name something you see on a birthday cake
+- Candles (candle) = 45
+- Frosting (icing) = 22
+- Name (writing, happy birthday) = 13
+- Sprinkles (sprinkle) = 10
+- Flowers (frosting flowers) = 5
+- Fruit (strawberries) = 3
+
+Q: Name something you do at a sleepover
+- Watch movies (movies, movie, watch tv) = 30
+- Stay up late (stay up, don't sleep) = 18
+- Eat snacks (snacks, popcorn, pizza) = 16
+- Play games (games, video games, board games) = 14
+- Tell scary stories (ghost stories, stories) = 9
+- Pillow fight (pillow fights) = 8
+- Talk (gossip, chat) = 5
+
+Q: Name an animal that lives in the ocean
+- Shark (sharks) = 30
+- Whale (whales) = 24
+- Fish = 14
+- Dolphin (dolphins) = 13
+- Octopus = 8
+- Jellyfish = 5
+- Sea turtle (turtle, turtles) = 4
+
+Q: Name something that is round
+- Ball (balls, basketball) = 40
+- Circle = 14
+- Wheel (tire, tires) = 12
+- Plate = 9
+- Orange = 8
+- Clock = 6
+- Coin (penny, quarter) = 5
+
+Q: Name a holiday when people decorate their homes
+- Christmas (xmas) = 55
+- Halloween = 22
+- Thanksgiving = 7
+- Easter = 6
+- Fourth of July (4th of july, independence day, july 4th) = 4
+- Valentine's Day (valentines) = 3

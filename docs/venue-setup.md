@@ -10,10 +10,13 @@
 2. Settings → Display & Sounds → Screensaver → **Start time: Never** (otherwise the TV dims mid-game).
 3. Bookmark the display link.
 
+## ⚠️ Until Supabase is connected
+The phone and TV only sync when they're **in the same browser on the same device** (e.g. two windows on a laptop: one as the host, one full-screen on the TV over HDMI). Phone ↔ Fire TV across devices needs the Supabase step (see `docs/architecture.md`).
+
 ## Before guests arrive (10 min)
 1. On the iPhone, open the app → pick a game, theme and content pack → **Create room**.
-2. On the TV, open the display link and enter the room code (or scan from the host screen). Check that it says **Connected**.
-3. Press **Test** on the host: the TV should play the sound cue and show the test card.
+2. On the TV, open the app → **This is the TV** → type the room code → **Press OK to start** (turns on sound). The TV shows the game's lobby.
+3. Start the game and listen for the first sound on the TV.
 4. Check the TV volume and that the text is readable from the back of the room.
 5. Enter the team names.
 

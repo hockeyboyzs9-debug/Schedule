@@ -1,0 +1,350 @@
+PACK: Last Call Classics | bar
+Q: Name something people do when they've had too much to drink
+- Dance (dancing) = 25
+- Sing (karaoke, singing) = 18
+- Text their ex (call their ex, drunk text, ex) = 16
+- Fall down (trip, stumble) = 12
+- Cry (crying) = 10
+- Throw up (puke, vomit, get sick) = 9
+- Fall asleep (pass out, sleep) = 6
+
+Q: Name a reason you'd leave a bar early
+- Too crowded (crowded, packed) = 24
+- Tired (sleepy, exhausted) = 20
+- Work in the morning (work, early morning, job) = 18
+- Too expensive (money, broke, pricey) = 12
+- Bad music (music) = 9
+- Saw your ex (ex, someone you know) = 8
+- Fight (drama, argument) = 5
+
+Q: Name a popular cocktail
+- Margarita (margaritas, marg) = 28
+- Martini (martinis) = 18
+- Mojito (mojitos) = 14
+- Long Island Iced Tea (long island, tea) = 10
+- Old Fashioned = 9
+- Cosmopolitan (cosmo) = 8
+- Pina colada (piña colada) = 6
+
+Q: Name something you'd find in a messy guy's apartment
+- Dirty dishes (dishes) = 30
+- Dirty laundry (laundry, clothes, socks) = 25
+- Pizza boxes (pizza box, takeout, takeout containers) = 15
+- Beer cans (beer, empty cans, bottles) = 12
+- Video games (gaming console, playstation, xbox) = 8
+- Trash (garbage) = 6
+
+Q: Name something people order at a bar besides alcohol
+- Water (glass of water, ice water) = 30
+- Soda (coke, pop, soft drink, diet coke) = 24
+- Food (wings, appetizer, nachos) = 18
+- Coffee (espresso) = 10
+- Mocktail (virgin drink, virgin margarita) = 8
+- Juice (orange juice, cranberry juice) = 6
+- Red Bull (energy drink) = 4
+
+Q: Name something people lie about on dating apps
+- Age (how old) = 30
+- Height (how tall, tall) = 26
+- Weight (body) = 16
+- Job (career, work) = 10
+- Photos (pictures, filters, old photos) = 8
+- Relationship status (married, single) = 5
+- Hobbies (interests, likes hiking) = 3
+
+Q: Name a food you crave after a night out
+- Pizza = 40
+- Tacos (taco, burrito) = 16
+- Burgers (burger, cheeseburger) = 14
+- French fries (fries, chips) = 10
+- Wings (chicken wings, chicken) = 7
+- Hot dog (hot dogs) = 5
+- Breakfast (eggs, bacon) = 4
+
+Q: Name something you do the morning after a big night
+- Drink water (water, hydrate) = 26
+- Sleep in (sleep, nap) = 22
+- Take aspirin (painkillers, ibuprofen, advil, tylenol, medicine) = 16
+- Eat greasy food (greasy breakfast, breakfast, eat) = 12
+- Check your phone (phone, check texts) = 10
+- Regret everything (regret, apologize) = 7
+- Shower = 4
+
+Q: Name a karaoke song everybody knows
+- Don't Stop Believin' (dont stop believing, journey) = 30
+- Bohemian Rhapsody (queen) = 22
+- Sweet Caroline (sweet caroline, neil diamond) = 16
+- I Will Survive = 10
+- Livin' on a Prayer (living on a prayer, bon jovi) = 9
+- Friends in Low Places = 6
+- Wonderwall = 4
+
+Q: Name something you shouldn't say on a first date
+- Talk about your ex (ex, exes) = 34
+- I love you (love) = 16
+- Money talk (salary, debt, how much you make) = 12
+- Marriage (wedding, kids, babies) = 12
+- Politics = 10
+- Medical problems (health, illness) = 6
+- Your mom (mother, living with parents) = 4
+
+Q: Name a reason someone might get kicked out of a bar
+- Fighting (fight, fights) = 38
+- Too drunk (drunk, wasted, intoxicated) = 26
+- Fake ID (underage, no id) = 12
+- Being rude to staff (rude, harassing) = 10
+- Not paying (tab, skipped tab) = 6
+- Breaking things (breaking glasses) = 4
+
+Q: Name something people do on their phone at the bar
+- Text (texting, messaging) = 32
+- Social media (instagram, facebook, tiktok, scroll) = 26
+- Take pictures (selfies, photos, pics) = 16
+- Dating apps (tinder, bumble, swipe) = 10
+- Check sports scores (scores, sports) = 7
+- Call an Uber (uber, lyft, rideshare, taxi) = 5
+
+Q: Name a thing that's always sticky
+- Bar floor (floor, floors) = 28
+- Honey = 22
+- Syrup (maple syrup) = 15
+- Tape (duct tape, scotch tape) = 12
+- Glue = 10
+- Movie theater floor (theater floor, cinema floor) = 7
+- Candy (gum, chewing gum) = 4
+
+Q: Name something you'd hate to find in your hotel room
+- Bed bugs (bedbugs, bugs) = 40
+- Hair (hairs) = 18
+- Cockroach (roaches, roach) = 13
+- Stains (stained sheets, blood) = 11
+- Previous guest (person, someone) = 7
+- Mold = 5
+- Hidden camera (camera) = 4
+
+Q: Name a job that would be fun for a day
+- Bartender (bartending) = 22
+- Pilot = 15
+- Movie star (actor, actress, celebrity) = 15
+- Chef (cook) = 12
+- Zookeeper (zoo) = 10
+- Pro athlete (athlete, football player) = 10
+- Rock star (musician, singer) = 8
+
+Q: Name something you'd find in a bachelor party survival kit
+- Aspirin (painkillers, advil, tylenol) = 26
+- Condoms (condom, protection) = 20
+- Cash (money, dollar bills, singles) = 18
+- Water (electrolytes, gatorade) = 12
+- Mints (gum, breath mints) = 9
+- Phone charger (charger) = 7
+- Sunglasses (shades) = 4
+
+Q: Name a reason you'd text someone at 2 a.m.
+- Booty call (hook up, sex) = 30
+- Emergency = 20
+- Can't sleep (insomnia, bored) = 15
+- Drunk (drunk text) = 14
+- Need a ride (ride, pick me up) = 10
+- Miss them (love, lonely) = 7
+
+Q: Name something associated with St. Patrick's Day
+- Green (wearing green) = 30
+- Beer (green beer, guinness) = 25
+- Leprechaun (leprechauns) = 15
+- Shamrock (clover, four leaf clover) = 13
+- Parade = 7
+- Ireland (irish) = 6
+- Pot of gold (gold, rainbow) = 4
+
+Q: Name a drinking game
+- Beer pong (beirut) = 40
+- Flip cup = 18
+- Quarters = 10
+- Kings (kings cup, circle of death) = 10
+- Never Have I Ever = 9
+- Power hour = 5
+- Drunk Jenga (jenga) = 4
+
+Q: Name a word you'd use to describe a bad hangover
+- Pounding (pounding headache, headache) = 25
+- Brutal = 20
+- Miserable = 15
+- Dying (death, deadly) = 15
+- Nauseous (sick, queasy) = 12
+- Foggy (cloudy) = 7
+- Regret (regrets) = 5
+
+Q: Name something a bartender is tired of hearing
+- Make it strong (make it stronger, heavy pour) = 26
+- Surprise me (whatever you like, dealer's choice) = 20
+- What's good here (what do you recommend, what's good) = 16
+- Can I get a tab (start a tab) = 12
+- Hey (excuse me, yo) = 10
+- Last call already (last call) = 8
+- Do you know who I am = 4
+
+Q: Name something people get tattoos of
+- Name (someone's name, kids names) = 25
+- Heart (hearts) = 16
+- Rose (flower, flowers) = 14
+- Skull (skulls) = 12
+- Butterfly = 10
+- Anchor = 8
+- Dragon = 7
+
+Q: Name something you'd find at a tailgate party
+- Beer (drinks) = 34
+- Grill (bbq, barbecue) = 24
+- Burgers (burger, hot dogs, brats) = 15
+- Cornhole (bean bag toss) = 12
+- Lawn chairs (chairs) = 7
+- Team jerseys (jersey, team colors) = 5
+- Cooler = 3
+
+Q: Name something couples argue about
+- Money (finances, bills) = 32
+- Chores (housework, dishes, cleaning) = 22
+- In-laws (family, mother in law) = 14
+- Kids (parenting) = 10
+- Phone use (phone, screen time) = 8
+- Where to eat (dinner, food) = 8
+- Thermostat (temperature) = 4
+
+Q: Name a famous person you'd want to buy a drink for
+- The Rock (dwayne johnson) = 22
+- Taylor Swift = 16
+- Ryan Reynolds = 14
+- Keanu Reeves = 12
+- Oprah = 10
+- Brad Pitt = 8
+- Beyonce (beyoncé) = 7
+
+Q: Name an excuse for being late to work
+- Traffic = 42
+- Overslept (alarm, slept in, alarm didn't go off) = 22
+- Car trouble (car broke down, flat tire) = 14
+- Kids (school drop off, child) = 8
+- Sick (doctor appointment) = 6
+- Weather (snow, rain) = 5
+
+Q: Name something you might lose on a night out
+- Phone (cell phone) = 34
+- Keys (car keys, house keys) = 22
+- Wallet (purse) = 16
+- Dignity (self respect, pride) = 10
+- Credit card (card, debit card) = 9
+- Jacket (coat) = 6
+- Shoes (shoe) = 3
+
+Q: Name a type of beer
+- Lager = 22
+- IPA (india pale ale) = 22
+- Light beer (lite, light) = 16
+- Stout (guinness) = 14
+- Ale (pale ale) = 12
+- Pilsner = 8
+- Wheat beer (hefeweizen, wheat) = 6
+
+Q: Name something you do when your date is boring
+- Check your phone (phone, scroll) = 30
+- Fake an emergency (emergency call, fake call) = 22
+- Drink more (drink, order another drink) = 16
+- Go to the bathroom (bathroom, restroom) = 12
+- Yawn = 8
+- Leave early (leave, go home) = 8
+
+Q: Name a word that rhymes with "beer"
+- Cheer (cheers) = 28
+- Deer = 20
+- Near = 14
+- Fear = 12
+- Year = 10
+- Clear = 8
+- Ear = 6
+
+Q: Name something on a bar menu
+- Wings (chicken wings, buffalo wings) = 30
+- Burgers (burger) = 22
+- Nachos = 16
+- Fries (french fries, cheese fries) = 12
+- Sliders = 8
+- Mozzarella sticks (mozz sticks, cheese sticks) = 7
+- Quesadilla = 5
+
+Q: Name a sign your friend is about to start a fight
+- Yelling (shouting, loud) = 28
+- Taking off their shirt (shirt off, jacket off) = 20
+- Clenched fists (fists) = 16
+- Getting in someone's face (in your face) = 14
+- Red face (turning red) = 10
+- Saying "hold my beer" (hold my beer, hold my drink) = 8
+
+Q: Name something people do at a wedding reception
+- Dance (dancing) = 38
+- Drink (drinking, open bar) = 22
+- Eat (dinner, cake) = 16
+- Give toasts (toast, speeches) = 10
+- Throw the bouquet (bouquet, catch the bouquet) = 8
+- Take pictures (photos, photo booth) = 6
+
+Q: Name a famous duo
+- Batman and Robin = 25
+- Peanut butter and jelly (pb and j) = 20
+- Bonnie and Clyde = 15
+- Laurel and Hardy = 12
+- Simon and Garfunkel = 10
+- Tom and Jerry = 10
+- Romeo and Juliet = 8
+
+Q: Name a reason you'd fake being sick at work
+- Hangover (hungover) = 30
+- Day off (need a break, mental health day) = 24
+- Sports game (game, playoffs, big game) = 14
+- Concert (show) = 10
+- Job interview (interview) = 10
+- Vacation (trip) = 7
+- Kid's event (kids) = 5
+
+Q: Name something that gets better with age
+- Wine = 52
+- Cheese = 22
+- Whiskey (scotch, bourbon) = 14
+- Wisdom (knowledge) = 6
+- Jeans (leather) = 3
+- Friendship (friends) = 3
+
+Q: Name a thing you'd never want your boss to see
+- Your browser history (browser history, history, internet history) = 24
+- Social media (instagram, facebook posts, photos) = 24
+- You drunk (drunk, partying) = 18
+- Your texts (texts, messages) = 14
+- Your resume on job sites (job search, resume) = 10
+- You sleeping at your desk (sleeping, asleep) = 6
+
+Q: Name a bar game
+- Darts = 34
+- Pool (billiards) = 30
+- Trivia (quiz, pub quiz) = 12
+- Shuffleboard = 8
+- Cornhole = 6
+- Jukebox (karaoke) = 5
+- Ping pong (table tennis, beer pong) = 5
+
+Q: Name something people do on New Year's Eve
+- Kiss (kissing) = 28
+- Count down (countdown) = 24
+- Drink champagne (champagne, drink, toast) = 22
+- Party (go out) = 10
+- Watch the ball drop (ball drop) = 8
+- Make resolutions (resolutions) = 5
+- Fireworks = 3
+
+Q: Name a reason to celebrate with a drink
+- Birthday = 30
+- New job (promotion, raise) = 20
+- Wedding (engagement) = 16
+- Graduation = 12
+- Friday (weekend) = 10
+- Your team won (sports win, win) = 8
+- Divorce = 4

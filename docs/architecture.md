@@ -1,6 +1,8 @@
 # Architecture: one engine, many games
 
-Status: **planned**. Nothing is built yet. This is the target for the build phase.
+Status: **engine + Crowd Says + Scoreboard built** (Dec 2026). Sync is the same-browser `BroadcastChannel` transport for now; **Supabase** (cross-device) is the next step (see `src/engine/sync/supabase.ts`).
+
+Deviations from the original plan: the theme lives as CSS variables in `src/styles.css`; there's no service worker yet (the home-screen install uses `manifest.webmanifest` + Apple meta tags); sounds are synthesized in `src/engine/sound.ts` (no audio files).
 
 ## Stack
 - **Vite + React + TypeScript**, shipped as a PWA (can be installed to the iPhone home screen).
@@ -11,9 +13,11 @@ Status: **planned**. Nothing is built yet. This is the target for the build phas
 ## Routes
 | Route | Device | Purpose |
 |---|---|---|
-| `/` | iPhone | Game library: pick a game, theme and content pack, then create a room |
+| `/` | iPhone | Home: Crowd Says, Scoreboard only, Add boards, resume last game |
+| `/crowd-says/new` | iPhone | Crowd Says setup |
+| `/boards` | iPhone | Add boards (copy prompt → paste Claude's reply) |
 | `/host/:room` | iPhone | Private host controls, answers and scoring |
-| `/display/:room` | Fire TV (Silk) / laptop | Full-screen audience view. Joins by room code or QR |
+| `/display` → `/display/:room` | Fire TV (Silk) / laptop | Type the room code → "Press OK" (unlocks sound) → full-screen audience view |
 | `/play/:room` | Player phones (**later**) | Join a team, buzz, answer, vote |
 
 ## Layout
@@ -48,8 +52,9 @@ src/
 - **Player phones later:** `/play` sends *intents* (`buzz`, `answer`, `vote`) to the host, and the host validates them through `rules.ts`. Nothing in the host/display design needs to change.
 
 ## Starter game set (build order)
-1. **Trivia Night**: Q&A, multiple choice, picture rounds, wager finale
-2. **Reveal Board**: survey-style hidden-answers board (original format)
-3. **Challenge Wheel**: spin for a category or challenge, with timers
-4. **Act / Draw / Describe**: teams perform prompts and the host scores
-5. Next ideas from `docs/ideas/`
+1. ✅ **Crowd Says**: survey-style reveal board, hosted or no-host (`docs/crowd-says.md`)
+2. ✅ **Scoreboard only**: TV scoreboard for any game
+3. **Trivia Night**: Q&A, multiple choice, picture rounds, wager finale
+4. **Challenge Wheel**: spin for a category or challenge, with timers
+5. **Act / Draw / Describe**: teams perform prompts and the host scores
+6. Next ideas from `docs/ideas/`
