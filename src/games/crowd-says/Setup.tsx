@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { createRoom } from '../../engine/hostStore';
-import { allPacks, dealBoards } from './packs';
+import { dealBoards, usePacks } from './packs';
 import { createGame, DEFAULT_SETTINGS, type Settings } from './rules';
 
 function Seg<T extends string | number>({ value, options, onChange }: { value: T; options: Array<[T, string]>; onChange: (v: T) => void }) {
@@ -18,7 +18,7 @@ function Seg<T extends string | number>({ value, options, onChange }: { value: T
 
 export function CrowdSetup() {
   const nav = useNavigate();
-  const packs = useMemo(allPacks, []);
+  const packs = usePacks();
   const [mode, setMode] = useState<Settings['mode']>('nohost');
   const [faceoff, setFaceoff] = useState<Settings['faceoff']>('tap');
   const [endKind, setEndKind] = useState<'target' | 'rounds'>('target');

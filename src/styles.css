@@ -253,3 +253,4 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 700;
   .demo-tv { align-self: stretch; aspect-ratio: auto; }
   .demo.show-phone .demo-tv, .demo.show-tv .demo-phone { display: none; }
 }
+.boot { min-height: 100%; display: grid; place-items: center; font-family: var(--font-display); color: var(--gold); font-size: 32px; letter-spacing: 2px; }

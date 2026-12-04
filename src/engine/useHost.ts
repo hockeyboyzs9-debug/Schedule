@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createTransport, type Transport } from './sync';
 import { loadRoom, saveRoom, type SavedRoom } from './hostStore';
 import type { Snapshot } from './types';
+import { publishCurrentRoom } from './liveRoom';
 
 const MAX_UNDO = 20;
 
@@ -34,6 +35,10 @@ export function useHost<S, A>(
     },
     [room, toDisplay],
   );
+
+  useEffect(() => {
+    void publishCurrentRoom(room);
+  }, [room]);
 
   useEffect(() => {
     const t = createTransport(room);

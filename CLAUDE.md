@@ -8,6 +8,8 @@ A studio for making **many kinds of games** played in public: bar/restaurant gam
 - **Sync:** the host and display stay in step through a real-time service (Supabase Realtime). The host's state is the source of truth.
 - **Later:** player phones join with a QR code at `/play/:room`. Design every game so this can be added without a rewrite.
 
+**Current way to play:** Crowd Says runs as a Claude artifact on two devices: see `docs/artifact.md` (link, how the user edits questions through Claude, db layout).
+
 See `docs/architecture.md` for the engine and module layout, and `docs/venue-setup.md` for the checklist for the night.
 
 ## Standing rules

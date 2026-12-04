@@ -6,3 +6,4 @@ playtest-output/
 *-workspace/
 .DS_Store
 dist-demo
+dist-artifact

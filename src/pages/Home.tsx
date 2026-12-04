@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { createRoom, lastRoom } from '../engine/hostStore';
 import { createScoreboard } from '../games/scoreboard/rules';
-import { DEMO } from '../engine/sync';
+import { ARTIFACT, DEMO } from '../engine/mode';
 
 export function Home() {
   const nav = useNavigate();
@@ -32,6 +32,7 @@ export function Home() {
       {!DEMO && <Link to="/display" className="btn ghost" style={{ display: 'grid', placeItems: 'center', textDecoration: 'none' }}>
         📺 This is the TV — open the display
       </Link>}
+      {ARTIFACT && <div className="muted small" style={{ textAlign: 'center' }}>Tip: bookmark this page's link with <b>#tv</b> on the end on your TV to open straight to the TV screen.</div>}
     </div>
   );
 }

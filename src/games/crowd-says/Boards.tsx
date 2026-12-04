@@ -2,14 +2,15 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { buildPrompt } from './prompt';
 import { parsePack, type ParsedPack } from './parsePack';
-import { allPacks, deleteUserPack, exportPack, saveUserPack, type Pack } from './packs';
+import { deleteUserPack, exportPack, saveUserPack, usePacks } from './packs';
+import { ARTIFACT } from '../../engine/mode';
 import { useToast } from '../../ui/Toast';
 import { ConfirmButton } from '../../ui/ConfirmButton';
 
 /** "Add boards": copy a ready-made prompt into Claude, paste the reply back, done. */
 export function BoardsPage() {
   const toast = useToast();
-  const [packs, setPacks] = useState<Pack[]>(allPacks);
+  const packs = usePacks();
   const [theme, setTheme] = useState('');
   const [audience, setAudience] = useState<'family' | 'bar'>('family');
   const [count, setCount] = useState(10);
@@ -39,7 +40,6 @@ export function BoardsPage() {
   const save = () => {
     if (!parsed || !parsed.boards.length) return;
     saveUserPack(name.trim() || parsed.title, parsed.audience, parsed.boards);
-    setPacks(allPacks());
     setParsed(null);
     setPasted('');
     toast.show(`Saved ${parsed.boards.length} boards! They're ready in game setup.`);
@@ -102,8 +102,8 @@ export function BoardsPage() {
             {!p.builtIn && (
               <div className="row">
                 <button className="btn ghost small" onClick={() => setPeek(peek === p.id ? null : p.id)}>{peek === p.id ? 'Hide answers' : '👀 Answers'}</button>
-                <button className="btn ghost small" onClick={() => exportPack(p)}>Save file</button>
-                <ConfirmButton onConfirm={() => { deleteUserPack(p.id); setPacks(allPacks()); }} confirmLabel="Tap to delete">Delete</ConfirmButton>
+                {!ARTIFACT && <button className="btn ghost small" onClick={() => exportPack(p)}>Save file</button>}
+                <ConfirmButton onConfirm={() => { deleteUserPack(p.id); }} confirmLabel="Tap to delete">Delete</ConfirmButton>
               </div>
             )}
             {peek === p.id && (
@@ -115,7 +115,7 @@ export function BoardsPage() {
             )}
           </div>
         ))}
-        <div className="muted small">Packs you add are saved on this phone. Built-in packs can't be peeked at, so no-host games stay fair.</div>
+        <div className="muted small">{ARTIFACT ? 'Packs are saved to your Claude page, so every device sees them — and Claude can edit them for you in chat.' : 'Packs you add are saved on this phone.'} Built-in packs can't be peeked at, so no-host games stay fair.</div>
       </div>
       {toast.node}
     </div>

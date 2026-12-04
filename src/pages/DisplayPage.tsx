@@ -4,7 +4,8 @@ import { Stage } from '../ui/Stage';
 import { useDisplay } from '../engine/useDisplay';
 import { cleanRoomCode, isRoomCode } from '../engine/room';
 import { unlockAudio } from '../engine/sound';
-import { DEMO } from '../engine/sync';
+import { ARTIFACT, DEMO } from '../engine/mode';
+import { useCurrentRoom } from '../engine/liveRoom';
 import { CrowdDisplay } from '../games/crowd-says/Display';
 import { ScoreboardDisplay } from '../games/scoreboard/Display';
 import type { DisplayView } from '../games/crowd-says/rules';
@@ -14,6 +15,11 @@ import type { SbState } from '../games/scoreboard/rules';
 export function CodeEntry() {
   const nav = useNavigate();
   const [code, setCode] = useState('');
+  const current = useCurrentRoom();
+  const joinBtn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (current) joinBtn.current?.focus();
+  }, [current]);
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!DEMO) input.current?.focus();
@@ -38,7 +44,13 @@ export function CodeEntry() {
           autoComplete="off"
           aria-label="Room code"
         />
-        <div className="tv-muted">Fire TV: press OK to open the keyboard</div>
+        {current ? (
+          <button ref={joinBtn} className="tv-btn" data-testid="join-current" onClick={(e) => { e.stopPropagation(); nav(`/display/${current}`); }}>
+            Join game {current}
+          </button>
+        ) : (
+          <div className="tv-muted">Fire TV: press OK to open the keyboard</div>
+        )}
       </div>
     </Stage>
   );
@@ -85,7 +97,7 @@ function LiveDisplay({ room }: { room: string }) {
     // Keep the TV awake where supported (Fire TV: also set screensaver to Never).
     let lock: { release: () => Promise<void> } | null = null;
     const nav = navigator as Navigator & { wakeLock?: { request: (t: 'screen') => Promise<{ release: () => Promise<void> }> } };
-    if (!DEMO) nav.wakeLock?.request('screen').then((l) => (lock = l)).catch(() => {});
+    if (!DEMO && !ARTIFACT) nav.wakeLock?.request('screen').then((l) => (lock = l)).catch(() => {});
     return () => void lock?.release();
   }, []);
 
