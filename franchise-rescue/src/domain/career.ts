@@ -10,7 +10,12 @@ import { simAhlGame } from './sim/ahl';
 import { simulateGame, type SideInput } from './sim/engine';
 import { record } from './stats';
 import { TEAM_BY_ID, TEAMS } from './teams';
-import type { Career, Difficulty, Game, InboxItem, Lineup, Player } from './types';
+import { note } from './notes';
+import { ageAt, assignInitialContracts, capCharge, capSheet, quality } from './contracts';
+import { CBA } from './cba';
+import { computeStandings, leagueTable } from './standings';
+import { createPicks } from './trade';
+import type { Career, Difficulty, Game, Lineup, Player } from './types';
 
 export const SEASON = 2026;
 export const OPENING_NIGHT = '2026-10-07'; // unverified (R-SCHED-2)
@@ -22,7 +27,7 @@ export function newCareer(input: NewCareerInput): Career {
   const dataSet = input.dataSet ?? 'real-2026';
   const players = dataSet === 'real-2026' ? buildRealLeague(seed, SEASON) : generatePlayers(seed, SEASON);
   const c: Career = {
-    schema: 1,
+    schema: 2,
     dataSet,
     id: `c-${seed}`,
     seed,
@@ -44,17 +49,23 @@ export function newCareer(input: NewCareerInput): Career {
     inbox: [],
     revision: 0,
     settings: { stopOnInjury: true, autoFixLineup: true },
+    deadCap: [],
+    picks: [],
+    txns: [],
+    history: [],
+    offseason: null,
+    faOffers: [],
+    expiring: [],
   };
+  assignInitialContracts(c);
+  createPicks(c, SEASON + 1, SEASON + 3);
   for (const t of TEAMS) c.lineups[t.id] = autoLineup(orgPlayers(c, t.id, 'NHL'));
   const team = TEAM_BY_ID[input.teamId];
   note(c, 'info', `Welcome to ${team.city}`, `You are the new general manager of the ${team.city} ${team.name}. Set your lines, then start the 2026-27 season. Trade difficulty: ${input.difficulty}.`);
   return c;
 }
 
-export function note(c: Career, kind: InboxItem['kind'], title: string, body: string) {
-  c.inbox.unshift({ id: `m${c.revision}-${c.inbox.length}`, day: c.day, title, body, read: false, kind });
-  if (c.inbox.length > 200) c.inbox.length = 200;
-}
+export { note } from './notes';
 
 export const dateOf = (c: Career, day = c.day) => addDays(c.startDate, day);
 
@@ -80,23 +91,67 @@ export function autoLines(c: Career, teamId: string) {
   c.revision++;
 }
 
-export function callUp(c: Career, pid: string) {
+/** Call a player up. Blocked only by the cap (cap rules are never relaxed, DECISIONS S07). */
+export function callUp(c: Career, pid: string): string | null {
   const p = c.players[pid];
-  if (!p || p.level !== 'AHL') return;
+  if (!p || p.level !== 'AHL') return null;
+  const extra = (p.contract?.aav ?? 0) - capCharge(p, c.season);
+  const space = capSheet(c, p.orgId).space;
+  if (extra > space) return `Not enough cap space to call up ${fullName(p)} (needs $${(extra / 1e6).toFixed(2)}M more room).`;
   p.level = 'NHL';
   c.revision++;
+  return null;
 }
 
-export function sendDown(c: Career, pid: string) {
+/** Players who must clear waivers to be sent down (simplified, R-WAIVE-1). */
+export function needsWaivers(c: Career, p: Player) {
+  return !!p.contract && p.contract.kind !== 'ELC' && ageAt(p, c.season) > CBA.waiverExemptAge && (p.proYears ?? 0) >= 3;
+}
+
+/** Send a player to the AHL. Waiver-eligible players can be claimed by other teams. */
+export function sendDown(c: Career, pid: string): string | null {
   const p = c.players[pid];
-  if (!p || p.level !== 'NHL') return;
+  if (!p || p.level !== 'NHL') return null;
+  const from = p.orgId;
   p.level = 'AHL';
   const l = c.lineups[p.orgId];
   if (l) {
     const strip = (xs: string[][]) => xs.map((u) => u.map((id) => (id === pid ? '' : id)));
     c.lineups[p.orgId] = { ...l, fwd: strip(l.fwd), def: strip(l.def), goalies: l.goalies.map((id) => (id === pid ? '' : id)), pp: strip(l.pp), pk: strip(l.pk) };
   }
+  let msg: string | null = null;
+  if (from === c.userTeamId && needsWaivers(c, p) && c.phase !== 'offseason') {
+    const claim = waiverClaim(c, p);
+    if (claim) {
+      p.orgId = claim;
+      p.level = 'NHL';
+      const text = `${TEAM_BY_ID[claim].abbr} claim ${fullName(p)} off waivers from ${TEAM_BY_ID[from].abbr}.`;
+      c.txns.unshift({ season: c.season, day: c.day, kind: 'waiver', teams: [from, claim], text });
+      note(c, 'action', `${fullName(p)} claimed on waivers`, text);
+      msg = text;
+    } else {
+      c.txns.unshift({ season: c.season, day: c.day, kind: 'senddown', teams: [from], text: `${fullName(p)} clears waivers and joins the AHL.` });
+      msg = `${fullName(p)} cleared waivers.`;
+    }
+  }
   c.revision++;
+  return msg;
+}
+
+/** Worst team first; claims a player who would be one of its better players at that position and fits its cap. */
+function waiverClaim(c: Career, p: Player): string | null {
+  const rows = leagueTable(computeStandings(c.games), c.games).reverse();
+  const r = rngFor(c.seed, 'waiver', c.season, c.day, p.id);
+  const q = quality(p);
+  for (const row of rows) {
+    if (row.teamId === p.orgId) continue;
+    const mates = orgPlayers(c, row.teamId, 'NHL').filter((x) => (p.pos === 'G' ? x.pos === 'G' : p.pos === 'D' ? x.pos === 'D' : x.pos !== 'D' && x.pos !== 'G'));
+    const worst = Math.min(...mates.map(quality));
+    if (q < worst + 3) continue;
+    if (capSheet(c, row.teamId).space < (p.contract?.aav ?? 0)) continue;
+    if (r.chance(0.75)) return row.teamId;
+  }
+  return null;
 }
 
 /** Healthy NHL players count against the active roster; injured players are treated as on injured reserve (R-ROSTER-1). */
@@ -311,7 +366,7 @@ function advancePlayoffs(c: Career, todays: Game[]) {
     c.champion = active[0].winner!;
     c.phase = 'complete';
     const t = TEAM_BY_ID[c.champion];
-    note(c, 'result', `${t.city} ${t.name} win the Cup!`, c.champion === c.userTeamId ? 'Champions! Your team won the 2027 Stanley Cup.' : `The ${t.name} are the 2027 champions.`);
+    note(c, 'result', `${t.city} ${t.name} win the Cup!`, c.champion === c.userTeamId ? `Champions! Your team won the ${c.season + 1} Stanley Cup.` : `The ${t.name} are the ${c.season + 1} champions.`);
     return;
   }
   const next = nextRound(c, round);

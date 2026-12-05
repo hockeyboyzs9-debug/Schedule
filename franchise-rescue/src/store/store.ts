@@ -64,13 +64,14 @@ function scheduleSave() {
 }
 
 /** Run a command against the career, then refresh and save. */
-export function command(fn: (c: Career) => void) {
+export function command<T>(fn: (c: Career) => T): T | undefined {
   const c = state.career;
-  if (!c || state.busy) return;
-  fn(c);
+  if (!c || state.busy) return undefined;
+  const out = fn(c);
   c.revision++;
   emit();
   scheduleSave();
+  return out;
 }
 
 const LABEL: Record<AdvanceTarget, string> = {

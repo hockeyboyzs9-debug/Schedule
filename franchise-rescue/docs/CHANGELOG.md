@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-12-05 · Step 2: contracts, cap, trades, offseason
+- Salary cap ledger per season (cap, floor, payroll, dead cap, LTIR, 50 contracts) using 2025 CBA values; min salary, ELC max, 84 games and 7/6-year max terms verified from the MOU.
+- Estimated contracts for every player (ELCs, clauses, UFA/RFA status). Cap tab for every team with a 4-year contract grid and draft picks.
+- Trades: pick a partner, choose players/picks, retain salary, see the AI's reaction; legality checks (cap, clauses, deadline, 50 contracts, goalies); Trade Finder ("What would it take?" and "Shop him"). AI pickiness follows the difficulty.
+- Waivers on send-downs, cap-checked call-ups, buyouts.
+- Offseason: awards and season history, re-signing window, 5-day free agency with AI bidding, depth signings, then a new 84-game season (2027-28 and on) with new picks.
+- League → History and Moves (transactions). Old saves upgrade automatically.
+
 ## 0.2.0 — 2026-12-05 · Real rosters
 - 1,393 real players (32 NHL rosters + prospects) with ratings computed from 2023-27 stats (docs/RATINGS.md); rights-held prospect list; fictional AHL depth only where needed.
 - Engine recalibrated on the real league (≈3.2 goals, .902 SV%, 22% PP per team-game; leader ≈60 goals).

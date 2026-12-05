@@ -24,7 +24,7 @@ export function DifficultyPicker({ value, onChange }: { value: Difficulty; onCha
           <div className="small muted" style={{ marginTop: 2 }}>{hint}</div>
         </button>
       ))}
-      <div className="small dim">Trades arrive in the next build step; your choice is saved now and can be changed every preseason or in Settings.</div>
+      <div className="small dim">Only changes how AI teams value trades, never the cap or rules. You can change it every preseason or in Settings.</div>
     </div>
   );
 }

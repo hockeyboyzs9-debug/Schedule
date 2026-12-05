@@ -1,5 +1,10 @@
-import { useMemo } from 'react';
-import { activeCount, callUp, sendDown } from '../domain/career';
+import { useMemo, useState } from 'react';
+import { activeCount, callUp, needsWaivers, sendDown } from '../domain/career';
+import { money } from '../domain/cba';
+import { buyoutCost, capSeason, isUfaAtExpiry, marketValue } from '../domain/contracts';
+import { buyout } from '../domain/offseason';
+import { tradeOpen } from '../domain/trade';
+import { contractLine, teamName, yrs } from './Cap';
 import { NHL_ROSTER_MAX } from '../domain/lineup';
 import { ageOn, goalieOf, ovr } from '../domain/ratings';
 import { fmtSv, fmtToi, gaa, svPct } from '../domain/stats';
@@ -20,15 +25,20 @@ export function PlayerScreen({ id }: { id: string }) {
   const c = useStore((s) => s.career)!;
   const nav = useNav();
   const p = c.players[id];
-  const rows = useMemo(() => Object.values(c.stats).filter((e) => e.pid === id), [c.revision, id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rows = useMemo(() => Object.values(c.stats).filter((e) => e.pid === id).sort((a, b) => b.season - a.season || (a.kind < b.kind ? -1 : 1)), [c.revision, id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [msg, setMsg] = useState<string | null>(null);
+  const [confirmBuyout, setConfirmBuyout] = useState(false);
   if (!p) return null;
   const mine = p.orgId === c.userTeamId;
-  const t = TEAM_BY_ID[p.orgId];
+  const t = TEAM_BY_ID[p.orgId] ?? { city: '', name: teamName(p.orgId), colors: ['#334', '#223'] };
+  const ct = p.contract;
+  const bo = mine && ct ? buyoutCost(p, capSeason(c)) : null;
+  const act = (r: string | null | undefined) => setMsg(r ?? null);
   const rating = p.pos === 'G' ? Math.round(goalieOf(p)) : ovr(p);
   const attrs = (p.pos === 'G' ? GOALIE_ATTRS : SKATER_ATTRS) as readonly string[];
   return (
     <>
-      <TopBar title={`${p.first} ${p.last}`} sub={`#${p.number} · ${POS[p.pos]} · ${t.city} ${t.name}${p.level === 'AHL' ? ' (AHL)' : ''}`} onBack={nav.pop} right={<Badge teamId={p.orgId} />} />
+      <TopBar title={`${p.first} ${p.last}`} sub={`#${p.number} · ${POS[p.pos]} · ${t.city} ${t.name}${p.level === 'AHL' ? ' (AHL)' : ''}`} onBack={nav.pop} right={TEAM_BY_ID[p.orgId] ? <Badge teamId={p.orgId} /> : undefined} />
       <div className="screen">
         <div className="hero" style={{ ['--tc' as string]: t.colors[0] }}>
           <div className="row">
@@ -49,13 +59,34 @@ export function PlayerScreen({ id }: { id: string }) {
           {mine && (
             <div className="row" style={{ marginTop: 12 }}>
               {p.level === 'AHL' ? (
-                <button className="btn sm grow" onClick={() => command((x) => callUp(x, id))}>Call up to NHL{activeCount(c, c.userTeamId) >= NHL_ROSTER_MAX ? ' (roster full)' : ''}</button>
+                <button className="btn sm grow" onClick={() => act(command((x) => callUp(x, id)))}>Call up to NHL{activeCount(c, c.userTeamId) >= NHL_ROSTER_MAX ? ' (roster full)' : ''}</button>
               ) : (
-                <button className="btn sm grow" onClick={() => command((x) => sendDown(x, id))}>Send down to AHL</button>
+                <button className="btn sm grow" onClick={() => act(command((x) => sendDown(x, id)))}>Send down to AHL{needsWaivers(c, p) ? ' (waivers)' : ''}</button>
               )}
             </div>
           )}
-          {mine && <div className="small dim" style={{ marginTop: 6 }}>Waivers and contract rules for roster moves arrive with contracts (build step 2).</div>}
+          {msg && <div className="banner info small" style={{ marginTop: 8 }}>{msg}</div>}
+        </div>
+        <div className="card">
+          <h2>Contract</h2>
+          <div>{contractLine(p)}</div>
+          {ct && <div className="small muted" style={{ marginTop: 4 }}>{ct.est ? 'Estimated contract · ' : ''}Becomes {isUfaAtExpiry(p, ct) ? 'an unrestricted' : 'a restricted'} free agent after {yrs(ct.end)} · market value about {money(marketValue(p, capSeason(c)))}</div>}
+          {p.level !== 'JR' && ct && <div className="small muted">{needsWaivers(c, p) ? 'Must clear waivers to go to the AHL.' : 'Waiver-exempt.'}</div>}
+          <div className="row wrap" style={{ marginTop: 10, gap: 8 }}>
+            {!mine && TEAM_BY_ID[p.orgId] && <button className="btn sm grow" disabled={!!tradeOpen(c)} onClick={() => nav.push({ kind: 'trade', partner: p.orgId, want: id })}>Trade for him</button>}
+            {p.orgId === 'FA' && <button className="btn sm grow" onClick={() => nav.push({ kind: 'fa' })}>Free-agent list</button>}
+            {mine && <button className="btn sm grow" disabled={!!tradeOpen(c)} onClick={() => nav.push({ kind: 'shop', pid: id })}>Shop him (Trade Finder)</button>}
+            {mine && bo && <button className="btn sm grow" onClick={() => setConfirmBuyout(true)}>Buy out</button>}
+          </div>
+          {confirmBuyout && bo && (
+            <div className="banner err small" style={{ marginTop: 8, display: 'block' }}>
+              Buying out {p.last} frees his roster spot but leaves {money(bo.perYear)} of dead cap for {bo.years} seasons.
+              <div className="row" style={{ marginTop: 8 }}>
+                <button className="btn sm grow" onClick={() => setConfirmBuyout(false)}>Cancel</button>
+                <button className="btn sm primary grow" onClick={() => { const r = command((x) => buyout(x, id)); setConfirmBuyout(false); act(r?.text); }}>Buy out</button>
+              </div>
+            </div>
+          )}
         </div>
         <div className="card">
           <h2>Ratings</h2>
@@ -63,7 +94,7 @@ export function PlayerScreen({ id }: { id: string }) {
           <div className="small dim" style={{ marginTop: 6 }}>Potential and scouting arrive in build step 3.</div>
         </div>
         <div className="card flush scroll-x">
-          <div style={{ padding: '12px 14px 0' }}><h2>2026-27</h2></div>
+          <div style={{ padding: '12px 14px 0' }}><h2>Stats</h2></div>
           {!rows.length && <div className="muted" style={{ padding: '0 14px 14px' }}>No games yet.</div>}
           {rows.length > 0 && p.pos !== 'G' && (
             <table className="t">
@@ -72,8 +103,8 @@ export function PlayerScreen({ id }: { id: string }) {
                 {rows.filter((e) => e.sk).map((e) => {
                   const s = e.sk!;
                   return (
-                    <tr key={e.teamId + e.level + e.kind}>
-                      <td>{e.level} {e.kind === 'PO' ? 'playoffs' : ''} <span className="dim">{TEAM_BY_ID[e.teamId].abbr}</span></td>
+                    <tr key={e.season + e.teamId + e.level + e.kind}>
+                      <td>{yrs(e.season)} {e.level}{e.kind === 'PO' ? ' PO' : ''} <span className="dim">{TEAM_BY_ID[e.teamId]?.abbr}</span></td>
                       <td>{s.gp}</td><td>{s.g}</td><td>{s.a}</td><td className="b">{s.g + s.a}</td><td>{s.pm > 0 ? '+' + s.pm : s.pm}</td><td>{s.pim}</td><td>{s.sog}</td>
                       <td>{s.sog ? ((s.g / s.sog) * 100).toFixed(1) : '—'}</td><td>{s.ppg + s.ppa}</td><td>{e.level === 'NHL' ? fmtToi(s.toi / Math.max(1, s.gp)) : '—'}</td>
                     </tr>
@@ -89,8 +120,8 @@ export function PlayerScreen({ id }: { id: string }) {
                 {rows.filter((e) => e.gk).map((e) => {
                   const g = e.gk!;
                   return (
-                    <tr key={e.teamId + e.level + e.kind}>
-                      <td>{e.level} {e.kind === 'PO' ? 'playoffs' : ''}</td><td>{g.gp}</td><td>{g.w}</td><td>{g.l}</td><td>{g.otl}</td><td className="b">{fmtSv(svPct(g))}</td><td>{gaa(g).toFixed(2)}</td><td>{g.so}</td>
+                    <tr key={e.season + e.teamId + e.level + e.kind}>
+                      <td>{yrs(e.season)} {e.level}{e.kind === 'PO' ? ' PO' : ''} <span className="dim">{TEAM_BY_ID[e.teamId]?.abbr}</span></td><td>{g.gp}</td><td>{g.w}</td><td>{g.l}</td><td>{g.otl}</td><td className="b">{fmtSv(svPct(g))}</td><td>{gaa(g).toFixed(2)}</td><td>{g.so}</td>
                     </tr>
                   );
                 })}

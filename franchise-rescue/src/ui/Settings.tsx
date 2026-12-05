@@ -6,8 +6,14 @@ import { Switch, TopBar } from './common';
 import { DifficultyPicker } from './Launch';
 import { useNav } from './nav';
 
-const RULES: Array<[string, string]> = [
-  ['84-game schedule', 'Division rivals 4×, same-conference teams 3×, other conference 2×. From the 2025 CBA extension as reported; calendar dates are generated.'],
+const RULES: Array<[string, string, boolean?]> = [
+  ['84-game season', 'Confirmed in the 2025 CBA memorandum (item 39). Division rivals 4×, same-conference teams 3×, other conference 2× (unconfirmed split); calendar dates are generated.', true],
+  ['Minimum salary', '$850K in 2026-27, $900K, $950K, then $1.0M in 2029-30 (2025 CBA memorandum item 26).', true],
+  ['Contract length', 'Up to 7 years re-signing your own player, 6 years otherwise (2025 CBA memorandum item 38). Entry-level max $1.0M.', true],
+  ['Salary cap', 'Cap $104.0M (2026-27), $113.5M (2027-28); floor $30M below the cap; later years projected. Max salary 20% of the cap; 50 contracts.'],
+  ['Trades & retention', 'Up to 3 retained contracts per team, 50% max. No-move clauses block trades; no-trade clauses block ~10 teams. Deadline Mar 5; frozen in playoffs.'],
+  ['Waivers', 'Non-entry-level players 23+ with 3+ pro seasons must clear waivers to go down (simplified).'],
+  ['Free agency', 'UFA at 27 or after 7 pro seasons, otherwise RFA (no offer sheets or arbitration). Buyouts: 2/3 of what is left over twice the years (1/3 under 26).'],
   ['Standings & tiebreakers', '2 points per win, 1 per OT/SO loss; points %, regulation wins, ROW, wins, head-to-head, goal diff.'],
   ['Overtime', 'Regular season: 5-minute 3-on-3, then a 3-round shootout. Playoffs: 20-minute 5-on-5 periods until a goal.'],
   ['Playoff format', 'Top 3 in each division + 2 wild cards per conference; best-of-7, 2-2-1-1-1 home ice.'],
@@ -45,9 +51,9 @@ export function Settings() {
         </div>
         <div className="card">
           <h2>Rules in use</h2>
-          {RULES.map(([t, d]) => (
+          {RULES.map(([t, d, ok]) => (
             <div key={t} style={{ padding: '6px 0', borderBottom: '1px solid rgba(36,48,73,.5)' }}>
-              <div className="row between"><b>{t}</b><span className="pill gold">Unverified</span></div>
+              <div className="row between"><b>{t}</b>{ok ? <span className="pill green">Verified</span> : <span className="pill gold">Unverified</span>}</div>
               <div className="small muted">{d}</div>
             </div>
           ))}

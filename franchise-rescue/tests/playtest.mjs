@@ -1,4 +1,4 @@
-// Playwright walkthrough at iPhone size: new career -> lines -> play a game -> live feed -> sim season -> playoffs.
+// Playwright walkthrough at iPhone size: new career -> lines -> game -> live feed -> cap -> trade -> season -> offseason -> 2027-28.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const URL = process.env.URL ?? 'http://localhost:4317/';
@@ -65,11 +65,26 @@ await shot('roster', true);
 await page.locator('table.t tr.tap').first().click();
 await shot('player', true);
 await page.locator('.back').click();
+await page.getByRole('tab', { name: 'Cap' }).click();
+await shot('cap', true);
+// trade: ask Toronto for a player, let the Trade Finder build the package, propose
+await page.locator('.tabs button').nth(0).click();
+await page.getByRole('button', { name: 'Trade', exact: true }).click();
+await page.selectOption('select[aria-label="Trade partner"]', 't-tor');
+await page.locator('.card.flush').first().locator('.list .item').nth(6).click();
+await click('What would it take?');
+await shot('trade-finder', true);
+const propose = page.getByRole('button', { name: 'Propose' });
+if (await propose.isEnabled()) { await propose.click(); await page.waitForTimeout(300); }
+await shot('after-trade', true);
+await page.locator('.tabs button').nth(2).click();
+await page.getByRole('tab', { name: 'Moves' }).click();
+await shot('moves', true);
 // whole season
 await page.locator('.tabs button').nth(0).click();
 const t0 = Date.now();
 for (let i = 0; i < 20; i++) {
-  const done = await page.locator('text=2027 champions').count();
+  const done = await page.locator('text=Start the offseason').count();
   if (done) break;
   const sim = page.getByRole('button', { name: 'Sim ▾' });
   if (await sim.count()) {
@@ -86,6 +101,49 @@ await page.locator('.tabs button').nth(2).click();
 await page.getByRole('tab', { name: 'Playoffs' }).click();
 await shot('playoffs', true);
 await page.locator('.tabs button').nth(0).click();
+// offseason: awards -> re-sign -> free agency -> new season
+await click('Start the offseason');
+await shot('off-awards', true);
+await click('Open re-signing window');
+await shot('off-resign', true);
+const offerBtn = page.getByRole('button', { name: 'Offer', exact: true });
+if (await offerBtn.count()) {
+  await offerBtn.first().click();
+  await shot('offer-sheet');
+  await click('+250K');
+  await click('Offer contract');
+  await shot('offer-result');
+  await page.waitForTimeout(1200);
+  if (await page.locator('.sheet-bg').count()) await page.locator('.sheet-bg').click({ position: { x: 10, y: 10 } });
+}
+await click('Open free agency');
+await shot('off-fa', true);
+await page.getByRole('button', { name: 'Free agents', exact: true }).click();
+await shot('fa-list', true);
+await page.getByRole('button', { name: 'Offer', exact: true }).first().click();
+await click('Send offer');
+await shot('fa-offer');
+await page.waitForTimeout(1200);
+if (await page.locator('.sheet-bg').count()) await page.locator('.sheet-bg').click({ position: { x: 10, y: 10 } });
+await page.locator('.back').click();
+for (let i = 0; i < 5; i++) await click('Sim FA day');
+await shot('off-ready', true);
+await page.locator('.tabs button').nth(2).click();
+await page.getByRole('tab', { name: 'History' }).click();
+await shot('history', true);
+await page.locator('.tabs button').nth(0).click();
+await page.getByRole('button', { name: /Start 2027-28/ }).click();
+await page.waitForSelector('text=Preseason');
+await shot('new-season', true);
+await page.locator('.tabs button').nth(1).click();
+await page.getByRole('tab', { name: 'Cap' }).click();
+await shot('new-season-cap', true);
+await page.locator('.tabs button').nth(0).click();
+await click('Start season');
+await page.waitForSelector('text=Play game');
+await click('Play game');
+await page.waitForSelector('text=Last game', { timeout: 30000 });
+await shot('season2-game', true);
 await page.locator('.iconbtn').click();
 await shot('settings', true);
 // reload: career should come back from IndexedDB

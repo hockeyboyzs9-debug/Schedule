@@ -9,8 +9,8 @@ export function addGoalie(a: GoalieLine, b: GoalieLine) {
 }
 
 export function record(c: Career, pid: string, teamId: string, level: Level, kind: GameKind, line: { sk?: SkaterLine; gk?: GoalieLine }) {
-  const key = statKey(pid, teamId, level, kind);
-  const e: StatEntry = (c.stats[key] ??= { pid, teamId, level, kind });
+  const key = statKey(pid, c.season, teamId, level, kind);
+  const e: StatEntry = (c.stats[key] ??= { pid, season: c.season, teamId, level, kind });
   if (line.sk) {
     if (!e.sk) e.sk = { ...line.sk };
     else addSkater(e.sk, line.sk);
@@ -22,11 +22,11 @@ export function record(c: Career, pid: string, teamId: string, level: Level, kin
 }
 
 /** One row per player for a level/phase, summed across teams. */
-export function seasonTotals(c: Career, level: Level, kind: GameKind) {
+export function seasonTotals(c: Career, level: Level, kind: GameKind, season = c.season) {
   const sk = new Map<string, SkaterLine>();
   const gk = new Map<string, GoalieLine>();
   for (const e of Object.values(c.stats)) {
-    if (e.level !== level || e.kind !== kind) continue;
+    if (e.level !== level || e.kind !== kind || e.season !== season) continue;
     if (e.sk) {
       const cur = sk.get(e.pid);
       if (cur) addSkater(cur, e.sk);

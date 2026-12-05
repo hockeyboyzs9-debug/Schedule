@@ -38,6 +38,40 @@ export type Player = {
   nhlId?: number;
   height?: number; // inches
   weight?: number; // pounds
+  /** null = unsigned: a free agent (orgId 'FA') or a prospect whose rights a club holds (level JR). */
+  contract: Contract | null;
+  /** Seasons of pro experience (used for waiver exemption and RFA/UFA status estimates). */
+  proYears?: number;
+};
+
+/** Money is always whole dollars (integers). Seasons are start years: 2026 = 2026-27. */
+export type Contract = {
+  aav: number; // cap hit this team carries
+  start: number;
+  end: number; // last season covered (inclusive)
+  kind: 'ELC' | 'STD';
+  clause: 'NMC' | 'NTC' | null;
+  est: boolean; // estimated (not from a contracts source)
+  retainedPct?: number; // share of the original cap hit kept by a previous team
+};
+
+export type DeadCap = { teamId: string; pid: string; amount: number; start: number; end: number; reason: 'retained' | 'buyout' };
+
+export type Pick = { id: string; year: number; round: number; orig: string; owner: string };
+
+export type Txn = { season: number; day: number; kind: 'trade' | 'sign' | 'resign' | 'waiver' | 'buyout' | 'callup' | 'senddown' | 'draft' | 'release' | 'staff'; teams: string[]; text: string };
+
+export type FaOffer = { pid: string; teamId: string; aav: number; years: number; day: number };
+
+export type AwardWin = { award: string; pid?: string; teamId: string; note: string };
+export type SeasonRecord = {
+  season: number;
+  champion: string | null;
+  finalist: string | null;
+  standings: Array<{ teamId: string; gp: number; w: number; l: number; otl: number; pts: number; gf: number; ga: number }>;
+  awards: AwardWin[];
+  userTeam: string;
+  userFinish: string; // e.g. "2nd Atlantic, lost in round 2"
 };
 
 /** Forward lines LW-C-RW, defence pairs L-R, goalies [starter, backup], special teams units. */
@@ -84,8 +118,8 @@ export type GoalieLine = {
 };
 
 /** One player's stats for one team, level and season phase. Key: statKey(). */
-export type StatEntry = { pid: string; teamId: string; level: Level; kind: GameKind; sk?: SkaterLine; gk?: GoalieLine };
-export const statKey = (pid: string, teamId: string, level: Level, kind: GameKind) => `${pid}|${teamId}|${level}|${kind}`;
+export type StatEntry = { pid: string; season: number; teamId: string; level: Level; kind: GameKind; sk?: SkaterLine; gk?: GoalieLine };
+export const statKey = (pid: string, season: number, teamId: string, level: Level, kind: GameKind) => `${pid}|${season}|${teamId}|${level}|${kind}`;
 
 export type TeamGameLine = {
   goals: number; sog: number; att: number; ppOpp: number; ppg: number; pim: number; fow: number; hits: number; blk: number;
@@ -127,10 +161,11 @@ export type Series = {
 
 export type InboxItem = { id: string; day: number; title: string; body: string; read: boolean; kind: 'info' | 'injury' | 'result' | 'action' };
 
-export type SeasonPhase = 'preseason' | 'regular' | 'playoffs' | 'complete';
+export type SeasonPhase = 'preseason' | 'regular' | 'playoffs' | 'complete' | 'offseason';
+export type OffseasonStage = 'awards' | 'draft' | 'resign' | 'fa' | 'ready';
 
 export type Career = {
-  schema: 1;
+  schema: 2;
   dataSet: 'real-2026' | 'fictional';
   id: string;
   seed: string;
@@ -152,4 +187,13 @@ export type Career = {
   inbox: InboxItem[];
   revision: number;
   settings: { stopOnInjury: boolean; autoFixLineup: boolean };
+  // ---- step 2: contracts, cap, trades, offseason, history ----
+  deadCap: DeadCap[];
+  picks: Pick[];
+  txns: Txn[];
+  history: SeasonRecord[];
+  offseason: { stage: OffseasonStage; faDay: number } | null;
+  faOffers: FaOffer[];
+  /** Player ids whose contract expires and who are now negotiating (re-sign window). */
+  expiring: string[];
 };

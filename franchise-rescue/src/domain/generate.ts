@@ -124,6 +124,7 @@ export function generatePlayers(seed: string, season: number): Record<string, Pl
         level: slot.level,
         attrs: round1(makeAttrs(r, slot.pos, target)),
         injury: null,
+        contract: null,
       };
     }
   }

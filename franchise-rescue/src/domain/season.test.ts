@@ -28,6 +28,7 @@ describe('lineups', () => {
     c.players[pid].injury = null;
     const dup = { ...l, fwd: [[l.fwd[0][0], l.fwd[0][0], l.fwd[0][2]], ...l.fwd.slice(1)] };
     expect(validateLineup(c, 't-bos', dup).some((i) => i.text.includes('twice'))).toBe(true);
+    c.players[pid].proYears = 0; // waiver-exempt for this check (waivers are tested in step2.test.ts)
     sendDown(c, pid);
     expect(c.players[pid].level).toBe('AHL');
     expect(c.lineups['t-bos'].fwd[0][1]).toBe('');

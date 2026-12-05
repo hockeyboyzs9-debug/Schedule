@@ -8,19 +8,21 @@ import type { Career, GameKind, Level, Lineup, Player } from '../domain/types';
 import { command, useStore } from '../store/store';
 import { Ovr, Seg, Sheet, Switch, TopBar } from './common';
 import { useNav } from './nav';
+import { CapView } from './Cap';
 
 export function TeamScreen() {
   const c = useStore((s) => s.career)!;
-  const [tab, setTab] = useState<'lines' | 'roster' | 'stats'>('lines');
+  const [tab, setTab] = useState<'lines' | 'roster' | 'stats' | 'cap'>('lines');
   const t = TEAM_BY_ID[c.userTeamId];
   return (
     <>
       <TopBar title={t.name} sub={`Active roster ${activeCount(c, c.userTeamId)}/${NHL_ROSTER_MAX}`} />
       <div className="screen">
-        <Seg value={tab} onChange={setTab} options={[['lines', 'Lines'], ['roster', 'Roster'], ['stats', 'Stats']]} />
+        <Seg value={tab} onChange={setTab} options={[['lines', 'Lines'], ['roster', 'Roster'], ['stats', 'Stats'], ['cap', 'Cap']]} />
         {tab === 'lines' && <LinesEditor c={c} />}
         {tab === 'roster' && <RosterList c={c} teamId={c.userTeamId} />}
         {tab === 'stats' && <TeamStats c={c} teamId={c.userTeamId} />}
+        {tab === 'cap' && <CapView c={c} teamId={c.userTeamId} />}
       </div>
     </>
   );

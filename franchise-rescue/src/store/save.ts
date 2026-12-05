@@ -2,6 +2,7 @@
 // owner's private Claude storage (data/users/<id>/) in chunks well under the 256 KiB document limit.
 // The newest copy (by savedAt) wins when loading, so a phone that lost its storage restores from the cloud.
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { migrate } from '../domain/migrate';
 import type { Career } from '../domain/types';
 import { cap, userId } from './claude';
 
@@ -155,7 +156,7 @@ export async function loadCareer(): Promise<{ career: Career; source: 'device' |
   const best = local && cloud ? (cloud.meta.savedAt > local.meta.savedAt ? cloud : local) : local ?? cloud;
   if (!best) return null;
   try {
-    const career = JSON.parse(await gunzip(best.gz)) as Career;
+    const career = migrate(JSON.parse(await gunzip(best.gz)) as Career);
     if (best === cloud && best !== local) await idbPut(best);
     if (cloud) setCloud('saved');
     return { career, source: best === cloud ? 'cloud' : 'device' };

@@ -8,6 +8,7 @@ import { validateLineup, name } from '../domain/lineup';
 import { advance, clearStop, command, useStore } from '../store/store';
 import { Badge, recStr, Sheet, teamColor, TopBar } from './common';
 import { DifficultyPicker } from './Launch';
+import { OffseasonCard } from './Offseason';
 import { useNav } from './nav';
 
 export function Home() {
@@ -22,7 +23,7 @@ export function Home() {
   const next = nextUserGame(c);
   const last = lastId ? c.games.find((g) => g.id === lastId) : undefined;
   const lineupErrors = validateLineup(c, c.userTeamId, c.lineups[c.userTeamId]).filter((i) => i.level === 'error');
-  const phaseLabel = c.phase === 'preseason' ? 'Preseason' : c.phase === 'regular' ? 'Regular season' : c.phase === 'playoffs' ? 'Playoffs' : 'Season complete';
+  const phaseLabel = c.phase === 'preseason' ? 'Preseason' : c.phase === 'regular' ? 'Regular season' : c.phase === 'playoffs' ? 'Playoffs' : c.phase === 'offseason' ? 'Offseason' : 'Season complete';
 
   return (
     <>
@@ -39,7 +40,7 @@ export function Home() {
             <button className="btn sm" onClick={() => nav.setTab('team')}>Lines</button>
           </div>
         )}
-        {lineupErrors.length > 0 && c.phase !== 'complete' && !stop && (
+        {lineupErrors.length > 0 && c.phase !== 'complete' && c.phase !== 'offseason' && !stop && (
           <div className="banner err">
             <span>⚠️</span>
             <div className="grow">{lineupErrors[0].text}{c.settings.autoFixLineup ? ' It will be fixed automatically before your next game.' : ''}</div>
@@ -65,8 +66,15 @@ export function Home() {
           </div>
         )}
         {c.phase === 'complete' && <Champion c={c} />}
+        {(c.phase === 'complete' || c.phase === 'offseason') && <OffseasonCard c={c} />}
+        {(c.phase === 'regular' || c.phase === 'preseason') && (
+          <div className="row">
+            <button className="btn grow" onClick={() => nav.push({ kind: 'trade' })}>Trade</button>
+            <button className="btn grow" onClick={() => nav.push({ kind: 'fa' })}>Free agents</button>
+          </div>
+        )}
 
-        {last && <LastResult c={c} g={last} />}
+        {last && c.phase !== 'offseason' && <LastResult c={c} g={last} />}
 
         <DivisionCard c={c} rows={rows} />
         <InboxPreview c={c} />
@@ -163,8 +171,7 @@ function Champion({ c }: { c: Career }) {
     <div className="hero" style={{ ['--tc' as string]: teamColor(champ), textAlign: 'center' }}>
       <div style={{ fontSize: 46 }}>🏆</div>
       <div className="cond" style={{ fontSize: 28, fontWeight: 700, textTransform: 'uppercase' }}>{t.city} {t.name}</div>
-      <div className="muted">2027 champions{champ === c.userTeamId ? ' — that is YOUR team!' : ''}</div>
-      <p className="small dim" style={{ marginBottom: 0 }}>Season complete. The off-season (contracts, cap, trades, then the 2027-28 season) is build step 2.</p>
+      <div className="muted">{c.season + 1} champions{champ === c.userTeamId ? ' — that is YOUR team!' : ''}</div>
     </div>
   );
 }

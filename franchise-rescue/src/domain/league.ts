@@ -32,7 +32,7 @@ export function buildRealLeague(seed: string, season: number): Record<string, Pl
     };
     const list: Player[] = mine.map((x) => ({
       id: `n${x.nhlId}`, first: x.first, last: x.last, pos: x.pos, birth: x.birth, nat: x.nat, shoots: x.shoots,
-      number: x.number || num(x.pos), orgId: t.id, level: 'NHL', attrs: { ...x.attrs }, injury: null,
+      number: x.number || num(x.pos), orgId: t.id, level: 'NHL', attrs: { ...x.attrs }, injury: null, contract: null,
       real: true, est: x.est, nhlId: x.nhlId, height: x.h, weight: x.w,
     }));
     const ageOf = (p: Player) => season - Number(p.birth.slice(0, 4));

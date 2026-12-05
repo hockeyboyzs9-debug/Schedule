@@ -154,3 +154,24 @@ table.t td.b { font-weight: 700; color: var(--text); }
 .logo { font: 700 52px/0.9 var(--cond); text-transform: uppercase; letter-spacing: .01em; }
 .logo span { color: var(--accent2); display: block; }
 .rink { width: 100%; height: auto; display: block; }
+
+/* ---- step 2: cap, trades, offseason ---- */
+.row.wrap { flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+.capbar, .meter { position: relative; height: 12px; border-radius: 6px; background: var(--bg2); border: 1px solid var(--line); margin: 10px 0 8px; overflow: visible; }
+.capbar > i, .meter > i { display: block; height: 100%; border-radius: 6px; transition: width .25s; }
+.capbar > b, .meter > b { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); opacity: .55; }
+.select { width: 100%; height: 44px; border-radius: 10px; background: var(--panel2); color: var(--text); border: 1px solid var(--line); padding: 0 10px; font-size: 16px; }
+.select.sm { height: 30px; font-size: 13px; width: auto; margin-top: 4px; }
+.chip { position: relative; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 7px 26px 7px 9px; font-size: 14px; }
+.chip .x { position: absolute; top: 2px; right: 4px; width: 22px; height: 22px; color: var(--muted); font-size: 18px; }
+.list > .item.sel { background: rgba(61, 139, 255, .1); }
+.check { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; color: var(--muted); flex: none; }
+.check.on { background: var(--accent); border-color: transparent; color: #fff; }
+.seg.sm { margin-bottom: 0; }
+.seg.sm button { height: 26px; font-size: 12px; padding: 0 6px; }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.steps { display: flex; gap: 4px; margin: 4px 0 12px; }
+.steps span { flex: 1; text-align: center; font: 700 11px var(--cond); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); padding: 5px 0; border-bottom: 3px solid var(--line); }
+.steps span.done { color: var(--muted); border-color: var(--good); }
+.steps span.on { color: var(--text); border-color: var(--accent); }

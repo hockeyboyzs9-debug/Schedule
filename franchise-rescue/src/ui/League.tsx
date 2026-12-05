@@ -8,21 +8,24 @@ import type { Career, Game, GameKind } from '../domain/types';
 import { useStore } from '../store/store';
 import { Badge, recStr, Seg, TopBar } from './common';
 import { useNav } from './nav';
+import { HistoryView, MovesView } from './Offseason';
 
-type LTab = 'standings' | 'scores' | 'leaders' | 'playoffs';
+type LTab = 'standings' | 'scores' | 'leaders' | 'playoffs' | 'history' | 'moves';
 
 export function League() {
   const c = useStore((s) => s.career)!;
   const [tab, setTab] = useState<LTab>(c.phase === 'playoffs' || c.phase === 'complete' ? 'playoffs' : 'standings');
   return (
     <>
-      <TopBar title="League" sub={`2026-27 · ${prettyDate(dateOf(c))}`} />
+      <TopBar title="League" sub={`${c.season}-${String(c.season + 1).slice(2)} · ${prettyDate(dateOf(c))}`} />
       <div className="screen">
-        <Seg value={tab} onChange={setTab} options={[['standings', 'Standings'], ['scores', 'Scores'], ['leaders', 'Leaders'], ['playoffs', 'Playoffs']]} />
+        <Seg value={tab} onChange={setTab} options={[['standings', 'Table'], ['scores', 'Scores'], ['leaders', 'Leaders'], ['playoffs', 'Playoffs'], ['history', 'History'], ['moves', 'Moves']]} />
         {tab === 'standings' && <Standings c={c} />}
         {tab === 'scores' && <Scores c={c} />}
         {tab === 'leaders' && <Leaders c={c} />}
         {tab === 'playoffs' && <Playoffs c={c} />}
+        {tab === 'history' && <HistoryView c={c} />}
+        {tab === 'moves' && <MovesView c={c} />}
       </div>
     </>
   );
@@ -206,7 +209,7 @@ function Playoffs({ c }: { c: Career }) {
   return (
     <>
       {c.champion && (
-        <div className="card row"><span style={{ fontSize: 30 }}>🏆</span><div className="grow"><b>{TEAM_BY_ID[c.champion].city} {TEAM_BY_ID[c.champion].name}</b><div className="small muted">2027 champions</div></div><Badge teamId={c.champion} /></div>
+        <div className="card row"><span style={{ fontSize: 30 }}>🏆</span><div className="grow"><b>{TEAM_BY_ID[c.champion].city} {TEAM_BY_ID[c.champion].name}</b><div className="small muted">{c.season + 1} champions</div></div><Badge teamId={c.champion} /></div>
       )}
       {rounds.filter((r) => c.series.some((s) => s.round === r)).reverse().map((r) => (
         <div className="card" key={r}>
