@@ -10,6 +10,8 @@ A studio for making **many kinds of games** played in public: bar/restaurant gam
 
 **Current way to play:** Crowd Says runs as a Claude artifact on two devices: see `docs/artifact.md` (link, how the user edits questions through Claude, db layout).
 
+**Separate project:** `franchise-rescue/` is a personal hockey GM sim with its own `CLAUDE.md` and decisions; the party-game rules below don't apply there.
+
 See `docs/architecture.md` for the engine and module layout, and `docs/venue-setup.md` for the checklist for the night.
 
 ## Standing rules
