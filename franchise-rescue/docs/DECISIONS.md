@@ -26,7 +26,7 @@ Status vocabulary (from the handoff): not started · implemented · tested · ca
 | S04 | **Sim speed target:** full season (all NHL detailed + AHL light) ≤ ~2 minutes on the owner's iPhone; a single day near-instant. | Handoff target season < 90 s (provisional). |
 | S05 | **History kept forever:** player season + career stats (goals, assists, points and all other modeled stats), team season records, standings, award winners, records, drafts, trades, transactions. **Not** kept: per-game box scores and play-by-play after the season ends (play-by-play for the current season only; old games show just the score). | Handoff: keep all modeled history incl. events. **Owner-approved reduction.** |
 | S06 | **Rules: flag, don't block.** Unverified rules use the best-known version, marked "unverified" in Help/Rules; replaced as each is verified from primary documents. Never disable cap rules for difficulty. | Handoff: unknown rules block release. |
-| S07 | **Default trade difficulty: Forgiving** (adjustable; never changes legality). | — |
+| S07 | **Trade difficulty is chosen when starting**: a required pick on the career-setup screen (Forgiving / Realistic / Hard, Forgiving pre-selected), offered again on each new season's preseason screen, and changeable any time in Settings. Never changes legality or cap rules. | Handoff: adjustable difficulty (kept). |
 
 ## Saves
 | ID | Decision |

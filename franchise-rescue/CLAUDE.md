@@ -9,6 +9,6 @@ original work (no copied assets/code from other games), ask before spending cred
 - **Owner decisions (override the spec):** `docs/DECISIONS.md` — read first. Key points: personal use only; real
   player names built in, fictional staff; runs as a Claude artifact; starts preseason 2026-27; great NHL engine,
   AHL simulated lightly; rules flag-don't-block; stats kept forever but not old box scores/play-by-play;
-  forgiving default trade AI; dark broadcast look; build order season → contracts/trades → draft/dev → staff/owner/media → business.
+  trade difficulty picked at career setup (and each preseason), Forgiving pre-selected; dark broadcast look; build order season → contracts/trades → draft/dev → staff/owner/media → business.
 - **Research so far:** `docs/RESEARCH.md`.
 - Paperwork is lean: DECISIONS, RULES_REGISTER, KNOWN_ISSUES, CHANGELOG. Never mark something tested without running it.
