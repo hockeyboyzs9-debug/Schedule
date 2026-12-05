@@ -9,6 +9,7 @@ import { advance, clearStop, command, useStore } from '../store/store';
 import { Badge, recStr, Sheet, teamColor, TopBar } from './common';
 import { DifficultyPicker } from './Launch';
 import { OffseasonCard } from './Offseason';
+import { FiredCard, NewsList, OwnerCard } from './Staff';
 import { useNav } from './nav';
 
 export function Home() {
@@ -48,7 +49,8 @@ export function Home() {
           </div>
         )}
 
-        {c.phase === 'preseason' && <Preseason c={c} />}
+        {c.owner?.fired && <FiredCard c={c} />}
+        {!c.owner?.fired && c.phase === 'preseason' && <Preseason c={c} />}
 
         {next && (
           <NextGame c={c} g={next} rows={rows} onPlay={() => void advance('nextGame')} onSim={() => setSimOpen(true)} />
@@ -66,7 +68,7 @@ export function Home() {
           </div>
         )}
         {c.phase === 'complete' && <Champion c={c} />}
-        {(c.phase === 'complete' || c.phase === 'offseason') && <OffseasonCard c={c} />}
+        {!c.owner?.fired && (c.phase === 'complete' || c.phase === 'offseason') && <OffseasonCard c={c} />}
         {(c.phase === 'regular' || c.phase === 'preseason') && (
           <div className="row">
             <button className="btn grow" onClick={() => nav.push({ kind: 'trade' })}>Trade</button>
@@ -77,7 +79,14 @@ export function Home() {
 
         {last && c.phase !== 'offseason' && <LastResult c={c} g={last} />}
 
+        {c.owner && !c.owner.fired && (c.phase === 'preseason' || c.phase === 'regular' || c.phase === 'playoffs') && <OwnerCard c={c} compact />}
         <DivisionCard c={c} rows={rows} />
+        {(c.news?.length ?? 0) > 0 && (
+          <div className="card flush">
+            <div className="row between" style={{ padding: '12px 14px 0' }}><h2>Around the league</h2><button className="small" style={{ color: 'var(--accent)', marginBottom: 10 }} onClick={() => nav.setTab('league')}>More ›</button></div>
+            <NewsList c={c} limit={3} />
+          </div>
+        )}
         <InboxPreview c={c} />
       </div>
       {simOpen && (

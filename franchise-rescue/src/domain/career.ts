@@ -16,6 +16,7 @@ import { CBA } from './cba';
 import { computeStandings, leagueTable } from './standings';
 import { createPicks } from './trade';
 import { ensureClassAndPotential } from './draft';
+import { coachEdge, delegate, initStaff, news, ownerCheckIn, weeklyNews } from './staff';
 import type { Career, Difficulty, Game, Lineup, Player } from './types';
 
 export const SEASON = 2026;
@@ -61,6 +62,7 @@ export function newCareer(input: NewCareerInput): Career {
   assignInitialContracts(c);
   createPicks(c, SEASON + 1, SEASON + 3);
   ensureClassAndPotential(c);
+  initStaff(c);
   for (const t of TEAMS) c.lineups[t.id] = autoLineup(orgPlayers(c, t.id, 'NHL'));
   const team = TEAM_BY_ID[input.teamId];
   note(c, 'info', `Welcome to ${team.city}`, `You are the new general manager of the ${team.city} ${team.name}. Set your lines, then start the 2026-27 season. Trade difficulty: ${input.difficulty}.`);
@@ -211,7 +213,7 @@ function manageRoster(c: Career, teamId: string, isUser: boolean) {
     }
   }
   const l = c.lineups[teamId];
-  if (!isUser) {
+  if (!isUser || delegate(c).lines) {
     // AI coaches re-optimize lines before every game (injuries, returns, call-ups)
     c.lineups[teamId] = autoLineup(orgPlayers(c, teamId, 'NHL'), l);
     return;
@@ -231,7 +233,7 @@ function sideFor(c: Career, g: Game, teamId: string, prevDayPlayed: boolean): Si
   const r = rngFor(c.seed, 'rest', c.season, g.id, teamId);
   const rest = prevDayPlayed ? (isUser ? l.restStarterB2B : r.chance(0.85)) : !isUser && r.chance(0.16);
   if (rest && backup) [starter, backup] = [backup, starter];
-  return { teamId, abbr: TEAM_BY_ID[teamId].abbr, lineup: l, players: c.players, goalie: starter, backup };
+  return { teamId, abbr: TEAM_BY_ID[teamId].abbr, lineup: l, players: c.players, goalie: starter, backup, coach: coachEdge(c, teamId) };
 }
 
 function playedOn(c: Career, teamId: string, day: number) {
@@ -317,6 +319,8 @@ export function simDay(c: Career): DayReport {
     if (c.games.every((g) => g.kind !== 'RS' || g.result)) beginPlayoffs(c);
     else c.day++;
   } else if (c.phase === 'playoffs') advancePlayoffs(c, todays);
+  weeklyNews(c);
+  ownerCheckIn(c);
   c.revision++;
   return { day, played: todays, userGame };
 }
@@ -368,6 +372,7 @@ function advancePlayoffs(c: Career, todays: Game[]) {
     c.champion = active[0].winner!;
     c.phase = 'complete';
     const t = TEAM_BY_ID[c.champion];
+    news(c, 'league', `${t.city} ${t.name} win the ${c.season + 1} Stanley Cup`, `They beat the ${TEAM_BY_ID[active[0].winner === active[0].high ? active[0].low : active[0].high].name} ${Math.max(...active[0].wins)}-${Math.min(...active[0].wins)} in the Final.`, c.champion);
     note(c, 'result', `${t.city} ${t.name} win the Cup!`, c.champion === c.userTeamId ? `Champions! Your team won the ${c.season + 1} Stanley Cup.` : `The ${t.name} are the ${c.season + 1} champions.`);
     return;
   }

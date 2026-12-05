@@ -67,6 +67,8 @@ await shot('player', true);
 await page.locator('.back').click();
 await page.getByRole('tab', { name: 'Cap' }).click();
 await shot('cap', true);
+await page.getByRole('tab', { name: 'Staff' }).click();
+await shot('staff', true);
 // trade: ask Toronto for a player, let the Trade Finder build the package, propose
 await page.locator('.tabs button').nth(0).click();
 await page.getByRole('button', { name: 'Trade', exact: true }).click();
@@ -80,6 +82,8 @@ await shot('after-trade', true);
 await page.locator('.tabs button').nth(2).click();
 await page.getByRole('tab', { name: 'Moves' }).click();
 await shot('moves', true);
+await page.getByRole('tab', { name: 'News' }).click();
+await shot('news', true);
 // scouting the draft class
 await page.locator('.tabs button').nth(0).click();
 await page.getByRole('button', { name: 'Scouting', exact: true }).click();
@@ -113,6 +117,10 @@ await shot('playoffs', true);
 await page.locator('.tabs button').nth(0).click();
 // offseason: awards -> re-sign -> free agency -> new season
 await click('Start the offseason');
+if (await page.getByRole('button', { name: /Stay anyway/ }).count()) {
+  await shot('fired', true);
+  await page.getByRole('button', { name: /Stay anyway/ }).click();
+}
 await shot('off-awards', true);
 await click('Draft lottery');
 await shot('off-draft', true);

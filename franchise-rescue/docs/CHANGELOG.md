@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-05 · Step 4: staff, owner, firing, media
+- Fictional staff for every team (head coach, development, goalie, AHL coaches, director of scouting) with real effects on games, development and scouting. Team → Staff: let people go and hire from a candidate pool.
+- Owner with a personality and two goals each season; job-security meter on Home; mid-season warning; season review that can get you fired, then job offers from other teams (or keep going in sandbox mode).
+- AI teams fire and hire head coaches.
+- News feed (League → News, Home → Around the league) built only from sim facts.
+- Assistant GM (Settings): delegate lines, re-signings, free agency and the draft.
+
 ## 0.4.0 — 2026-12-05 · Step 3: draft, scouting, development
 - Hidden potential for every player; you see your scouts' estimate as a range (prospects show estimated current rating too). AI teams use their own estimates (no peeking).
 - A fictional 256-player draft class each season; Scouting screen with 24 scouting assignments a season to sharpen estimates.

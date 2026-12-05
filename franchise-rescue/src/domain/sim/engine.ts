@@ -15,6 +15,8 @@ export type SideInput = {
   players: Record<string, Player>;
   goalie: string; // starter tonight
   backup: string;
+  /** Coaching effect in rating points (about -0.8..+0.8), from the head coach. */
+  coach?: number;
 };
 
 export type SimOptions = { kind: GameKind; recordPbp: boolean };
@@ -64,7 +66,7 @@ export function simulateGame(r: Rng, home: SideInput, away: SideInput, opts: Sim
   const pbp: PbpEvent[] | undefined = opts.recordPbp ? [] : undefined;
 
   // ----- per-game form -----
-  const teamForm = [r.normal(0, 0.8), r.normal(0, 0.8)];
+  const teamForm = [r.normal(0, 0.8) + (home.coach ?? 0), r.normal(0, 0.8) + (away.coach ?? 0)];
   const gRating = (s: SideIdx, gid: string) => {
     const g = P(gid);
     return goalieOf(g) + gForm[s];

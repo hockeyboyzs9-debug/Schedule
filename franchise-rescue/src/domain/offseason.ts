@@ -12,6 +12,7 @@ import { seasonTotals, svPct } from './stats';
 import { TEAM_BY_ID, TEAMS } from './teams';
 import { createPicks } from './trade';
 import { developAll, type DevChange } from './develop';
+import { aiStaffMoves, delegate, news, reviewGm, setGoals } from './staff';
 import { ensureClassAndPotential, openDraft, prospectRights, simDraft } from './draft';
 import type { AwardWin, Career, Player, SeasonRecord } from './types';
 
@@ -91,6 +92,9 @@ export function startOffseason(c: Career) {
     userFinish: finishText(c, c.userTeamId),
   };
   c.history.push(rec);
+  reviewGm(c);
+  aiStaffMoves(c);
+  for (const a of awards.slice(0, 3)) if (a.pid) news(c, 'league', `${fullName(c.players[a.pid])} wins the ${a.award}`, a.note, a.teamId);
   c.phase = 'offseason';
   c.offseason = { stage: 'awards', faDay: 0 };
   // old box scores and play-by-play are not kept after the season (DECISIONS S05)
@@ -124,12 +128,12 @@ export function openResign(c: Career) {
       retirees.push(p.id);
       continue;
     }
-    if (p.orgId === c.userTeamId) c.expiring.push(p.id);
+    if (p.orgId === c.userTeamId && !delegate(c).resign) c.expiring.push(p.id);
   }
   for (const id of retirees) retire(c, c.players[id]);
   // AI re-signs: keep useful players who fit next year's cap
   const byTeam = new Map<string, Player[]>();
-  for (const p of expiringNow(c)) if (p.orgId !== c.userTeamId) byTeam.set(p.orgId, [...(byTeam.get(p.orgId) ?? []), p]);
+  for (const p of expiringNow(c)) if (p.orgId !== c.userTeamId || delegate(c).resign) byTeam.set(p.orgId, [...(byTeam.get(p.orgId) ?? []), p]);
   for (const [teamId, list] of byTeam) {
     for (const p of list.sort((a, b) => quality(b) - quality(a))) {
       const ufa = isUfaAtExpiry(p, p.contract!);
@@ -255,7 +259,7 @@ export function simFaDay(c: Career): string[] {
   const pool = freeAgents(c).sort((a, b) => quality(b) - quality(a));
   // AI offers
   for (const t of TEAMS) {
-    if (t.id === c.userTeamId) continue;
+    if (t.id === c.userTeamId && !delegate(c).fa) continue;
     const n = needs(c, t.id);
     let room = roomFor(c, t.id) - 1_000_000 * (n.F + n.D + n.G > 0 ? 1 : 0);
     let made = 0;
@@ -294,6 +298,7 @@ export function simFaDay(c: Career): string[] {
     const text = `${TEAM_BY_ID[o.teamId].abbr} sign ${fullName(p)}: ${o.years} yr × $${(o.aav / 1e6).toFixed(2)}M.`;
     c.txns.unshift({ season: c.season, day: c.day, kind: 'sign', teams: [o.teamId], text });
     signed.push(text);
+    if (o.aav >= 7_000_000) news(c, 'trade', `${TEAM_BY_ID[o.teamId].name} land ${fullName(p)}`, `${o.years} years, $${(o.aav / 1e6).toFixed(2)}M a season.`, o.teamId);
     if (o.teamId === c.userTeamId) note(c, 'action', `${fullName(p)} signs with you!`, `${o.years} years at $${(o.aav / 1e6).toFixed(2)}M a season.`);
     else if (offers.some((x) => x.teamId === c.userTeamId)) note(c, 'info', `${fullName(p)} signs elsewhere`, `He chose ${TEAM_BY_ID[o.teamId].name} (${o.years} yr × $${(o.aav / 1e6).toFixed(2)}M).`);
   }
@@ -378,6 +383,8 @@ export function startNextSeason(c: Career) {
   for (const t of TEAMS) if (t.id !== c.userTeamId) trimContracts(c, t.id);
   for (const t of TEAMS) setOpeningRoster(c, t.id);
   devReport(c, changes);
+  setGoals(c);
+  if (c.owner) note(c, 'action', `${c.owner.first} ${c.owner.last}'s goals for ${season}-${String(season + 1).slice(2)}`, c.owner.goals.map((g) => '• ' + g.text).join('\n'));
   const sheet = capSheet(c, c.userTeamId);
   note(c, 'info', `Welcome to ${season}-${String(season + 1).slice(2)}`, `Opening-night roster set from your best players (change it on the Team screen). Cap space: $${(sheet.space / 1e6).toFixed(2)}M. Pick this season's trade difficulty, then start the season.`);
   c.revision++;
@@ -390,6 +397,7 @@ export function advanceOffseason(c: Career) {
     case 'awards':
       openDraft(c);
       c.offseason!.stage = 'draft';
+      if (delegate(c).draft) simDraft(c, true);
       return;
     case 'draft': return openResign(c);
     case 'resign': return openFreeAgency(c);

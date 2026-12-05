@@ -191,7 +191,7 @@ export type Career = {
   champion: string | null;
   inbox: InboxItem[];
   revision: number;
-  settings: { stopOnInjury: boolean; autoFixLineup: boolean };
+  settings: { stopOnInjury: boolean; autoFixLineup: boolean; delegate?: Delegation };
   // ---- step 2: contracts, cap, trades, offseason, history ----
   deadCap: DeadCap[];
   picks: Pick[];
@@ -205,7 +205,22 @@ export type Career = {
   draft?: DraftState | null;
   scouting?: { points: number; focus: Record<string, number> };
   /** Staff ratings per team (step 4); 1-99, 50 = average. */
-  staffSkill?: Record<string, { scouting?: number; development?: number; coaching?: number }>;
+  staffSkill?: Record<string, { scouting?: number; development?: number; coaching?: number; goalie?: number }>;
+  // ---- step 4: staff, owner, media ----
+  staff?: Record<string, Staff>;
+  owner?: Owner;
+  news?: NewsItem[];
+  /** Salary still owed to staff you let go (paid from the business budget in step 5). */
+  staffOwed?: number;
+  /** Seasons completed in the current job. */
+  gmSeasons?: number;
 };
+
+export type StaffRole = 'HC' | 'AC' | 'GC' | 'SC' | 'AHLC';
+export type Staff = { id: string; first: string; last: string; role: StaffRole; teamId: string; age: number; skill: number; style: string; salary: number; end: number; hired: number };
+export type OwnerGoal = { id: string; kind: 'playoffs' | 'round' | 'points' | 'youth' | 'payroll'; target: number; text: string; met?: boolean };
+export type Owner = { first: string; last: string; teamId: string; patience: number; focus: 'win' | 'youth' | 'money'; goals: OwnerGoal[]; security: number; fired: boolean; offers: string[]; warned: boolean };
+export type NewsItem = { id: string; season: number; day: number; tag: 'league' | 'team' | 'trade' | 'job'; headline: string; body?: string; teamId?: string };
+export type Delegation = { lines: boolean; resign: boolean; fa: boolean; draft: boolean };
 
 export type DraftState = { year: number; prospects: string[]; order: string[]; at: number; lottery: Array<{ teamId: string; from: number; to: number }>; done: boolean };

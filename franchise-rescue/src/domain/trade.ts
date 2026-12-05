@@ -3,6 +3,7 @@
 import { CBA } from './cba';
 import { ageAt, capSeason, capSheet, capCharge, marketValue, quality } from './contracts';
 import { note } from './notes';
+import { news } from './staff';
 import { rngFor } from './rng';
 import { computeStandings, leagueTable } from './standings';
 import { TEAM_BY_ID, TEAMS } from './teams';
@@ -169,6 +170,7 @@ export function executeTrade(c: Career, t: TradeProposal): Check {
   const text = `${TEAM_BY_ID[t.a.teamId].abbr} trade ${desc(t.a)} to ${TEAM_BY_ID[t.b.teamId].abbr} for ${desc(t.b)}.`;
   c.txns.unshift({ season: c.season, day: c.day, kind: 'trade', teams: [t.a.teamId, t.b.teamId], text });
   if (t.a.teamId === c.userTeamId || t.b.teamId === c.userTeamId) note(c, 'action', 'Trade completed', text);
+  news(c, 'trade', `Trade: ${TEAM_BY_ID[t.a.teamId].name} and ${TEAM_BY_ID[t.b.teamId].name} make a deal`, text);
   c.revision++;
   return chk;
 }

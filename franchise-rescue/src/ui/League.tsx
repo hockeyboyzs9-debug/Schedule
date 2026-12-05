@@ -9,8 +9,9 @@ import { useStore } from '../store/store';
 import { Badge, recStr, Seg, TopBar } from './common';
 import { useNav } from './nav';
 import { HistoryView, MovesView } from './Offseason';
+import { NewsList } from './Staff';
 
-type LTab = 'standings' | 'scores' | 'leaders' | 'playoffs' | 'history' | 'moves';
+type LTab = 'standings' | 'scores' | 'leaders' | 'playoffs' | 'history' | 'moves' | 'news';
 
 export function League() {
   const c = useStore((s) => s.career)!;
@@ -19,13 +20,14 @@ export function League() {
     <>
       <TopBar title="League" sub={`${c.season}-${String(c.season + 1).slice(2)} · ${prettyDate(dateOf(c))}`} />
       <div className="screen">
-        <Seg value={tab} onChange={setTab} options={[['standings', 'Table'], ['scores', 'Scores'], ['leaders', 'Leaders'], ['playoffs', 'Playoffs'], ['history', 'History'], ['moves', 'Moves']]} />
+        <Seg value={tab} onChange={setTab} options={[['standings', 'Table'], ['scores', 'Scores'], ['leaders', 'Leaders'], ['playoffs', 'Playoffs'], ['news', 'News'], ['history', 'History'], ['moves', 'Moves']]} />
         {tab === 'standings' && <Standings c={c} />}
         {tab === 'scores' && <Scores c={c} />}
         {tab === 'leaders' && <Leaders c={c} />}
         {tab === 'playoffs' && <Playoffs c={c} />}
         {tab === 'history' && <HistoryView c={c} />}
         {tab === 'moves' && <MovesView c={c} />}
+        {tab === 'news' && <div className="card flush"><NewsList c={c} /></div>}
       </div>
     </>
   );

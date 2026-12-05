@@ -2,6 +2,7 @@
 import { assignInitialContracts } from './contracts';
 import { createPicks } from './trade';
 import { ensureClassAndPotential } from './draft';
+import { initStaff } from './staff';
 import type { Career } from './types';
 
 export function migrate(raw: Career): Career {
@@ -25,5 +26,6 @@ export function migrate(raw: Career): Career {
   }
   // step 3 fields (same schema; added lazily)
   if (!c.draft && c.phase !== 'offseason') ensureClassAndPotential(c as unknown as Career);
+  if (!c.staff) initStaff(c as unknown as Career);
   return c as unknown as Career;
 }

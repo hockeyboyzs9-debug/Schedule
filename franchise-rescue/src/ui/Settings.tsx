@@ -26,7 +26,9 @@ export function Settings() {
   const localOk = useStore((s) => s.localOk);
   const nav = useNav();
   const [confirm, setConfirm] = useState(false);
-  const set = (k: keyof typeof c.settings, v: boolean) => command((x) => (x.settings[k] = v));
+  const set = (k: 'stopOnInjury' | 'autoFixLineup', v: boolean) => command((x) => (x.settings[k] = v));
+  const del = c.settings.delegate ?? { lines: false, resign: false, fa: false, draft: false };
+  const setDel = (k: keyof typeof del, v: boolean) => command((x) => (x.settings.delegate = { ...del, [k]: v }));
   return (
     <>
       <TopBar title="Settings" onBack={nav.pop} />
@@ -39,6 +41,14 @@ export function Settings() {
           <h2>Simulation</h2>
           <Switch on={c.settings.autoFixLineup} onChange={(v) => set('autoFixLineup', v)} label="Fix my lines automatically" hint="If a player is injured or missing, dress the best available lineup instead of stopping." />
           <Switch on={c.settings.stopOnInjury} onChange={(v) => set('stopOnInjury', v)} label="Stop simming when my player is hurt" />
+        </div>
+        <div className="card">
+          <h2>Assistant GM</h2>
+          <div className="small muted" style={{ marginBottom: 6 }}>Hand jobs to your assistant. They use the same rules and information you have.</div>
+          <Switch on={del.lines} onChange={(v) => setDel("lines", v)} label="Set my lines every game" />
+          <Switch on={del.resign} onChange={(v) => setDel("resign", v)} label="Handle re-signings" hint="Keeps useful players at fair prices in the offseason." />
+          <Switch on={del.fa} onChange={(v) => setDel("fa", v)} label="Handle free agency" hint="Makes offers to fill needs within your cap space." />
+          <Switch on={del.draft} onChange={(v) => setDel("draft", v)} label="Make my draft picks" hint="Picks the best player on your scouts’ board." />
         </div>
         <div className="card">
           <h2>Saving</h2>
