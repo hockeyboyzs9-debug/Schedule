@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { newCareer } from '../domain/career';
-import { generatePlayers } from '../domain/generate';
+import { buildRealLeague } from '../domain/league';
 import { autoLineup } from '../domain/lineup';
 import { ovr } from '../domain/ratings';
 import { DIVISIONS, TEAM_BY_ID, TEAMS } from '../domain/teams';
@@ -41,7 +41,7 @@ export function Launch({ onStarted }: { onStarted: () => void }) {
           <button className="btn primary block" onClick={() => setStep('setup')}>New career</button>
           <p className="small dim" style={{ marginTop: 18 }}>
             Your career saves on this device and backs up automatically to your private Claude storage.
-            Players are fictional placeholders until real rosters are loaded.
+            Real NHL rosters (as of December 2026) with ratings computed from recent stats; AHL depth is partly fictional.
           </p>
         </div>
       </div>
@@ -56,7 +56,7 @@ function Setup({ onStarted, onBack }: { onStarted: () => void; onBack: () => voi
   const [diff, setDiff] = useState<Difficulty>('forgiving');
   // preview team strength for this seed (same generator the career uses)
   const ratings = useMemo(() => {
-    const players = generatePlayers(seed, 2026);
+    const players = buildRealLeague(seed, 2026);
     const out: Record<string, number> = {};
     for (const t of TEAMS) {
       const pool = Object.values(players).filter((p) => p.orgId === t.id && p.level === 'NHL');

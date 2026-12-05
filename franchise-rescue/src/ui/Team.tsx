@@ -177,14 +177,14 @@ function LinesEditor({ c }: { c: Career }) {
 // ---------------- roster ----------------
 export function RosterList({ c, teamId }: { c: Career; teamId: string }) {
   const nav = useNav();
-  const groups: Array<[Level, Player[]]> = (['NHL', 'AHL'] as Level[]).map((lv) => [lv, orgPlayers(c, teamId, lv)]);
+  const groups: Array<[Level, Player[]]> = (['NHL', 'AHL', 'JR'] as Level[]).map((lv) => [lv, orgPlayers(c, teamId, lv)]).filter(([lv, ps]) => lv !== 'JR' || ps.length > 0) as Array<[Level, Player[]]>;
   const order = { C: 0, LW: 1, RW: 2, D: 3, G: 4 };
   return (
     <>
       {groups.map(([lv, ps]) => (
         <div className="card flush" key={lv}>
           <div className="row between" style={{ padding: '12px 14px 0' }}>
-            <h2>{lv === 'NHL' ? 'NHL roster' : 'AHL affiliate'}</h2>
+            <h2>{lv === 'NHL' ? 'NHL roster' : lv === 'AHL' ? 'AHL affiliate' : 'Prospects (rights held)'}</h2>
             <span className="small muted" style={{ marginBottom: 10 }}>{lv === 'NHL' ? `${activeCount(c, teamId)}/${NHL_ROSTER_MAX} active` : `${ps.length} players`}</span>
           </div>
           <table className="t">
@@ -195,6 +195,7 @@ export function RosterList({ c, teamId }: { c: Career; teamId: string }) {
                   <td>
                     <span className="dim" style={{ display: 'inline-block', width: 26 }}>{p.number}</span>{p.first[0]}. {p.last}
                     {p.injury && <span className="pill red" style={{ marginLeft: 6 }}>Inj {p.injury.gamesLeft}g</span>}
+                    {p.real === false && <span className="dim small" title="Fictional depth player"> ·f</span>}
                   </td>
                   <td className="muted">{p.pos}</td>
                   <td className="muted">{ageOn(p, c.startDate)}</td>

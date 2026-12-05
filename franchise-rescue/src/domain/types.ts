@@ -2,7 +2,8 @@
 // IDs are immutable strings; never identify a player by name or array index.
 
 export type Pos = 'C' | 'LW' | 'RW' | 'D' | 'G';
-export type Level = 'NHL' | 'AHL';
+/** NHL roster, AHL affiliate, or a prospect whose rights the club holds (junior/college/Europe; does not play). */
+export type Level = 'NHL' | 'AHL' | 'JR';
 export type Difficulty = 'forgiving' | 'realistic' | 'hard';
 
 export const SKATER_ATTRS = [
@@ -30,6 +31,13 @@ export type Player = {
   level: Level;
   attrs: Attrs;
   injury: Injury | null;
+  /** Real player from the NHL data set (false/absent = generated fictional depth player). */
+  real?: boolean;
+  /** Ratings estimated without NHL stats (prospects, rookies). */
+  est?: boolean;
+  nhlId?: number;
+  height?: number; // inches
+  weight?: number; // pounds
 };
 
 /** Forward lines LW-C-RW, defence pairs L-R, goalies [starter, backup], special teams units. */
@@ -123,6 +131,7 @@ export type SeasonPhase = 'preseason' | 'regular' | 'playoffs' | 'complete';
 
 export type Career = {
   schema: 1;
+  dataSet: 'real-2026' | 'fictional';
   id: string;
   seed: string;
   gmName: string;

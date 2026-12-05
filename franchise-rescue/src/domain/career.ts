@@ -1,5 +1,6 @@
 // Career commands. The UI never edits a Career directly: it calls these, then saves.
 import { generatePlayers } from './generate';
+import { buildRealLeague } from './league';
 import { autoLineup, dressedIds, fullName, NHL_ROSTER_MAX, orgPlayers, playableLineup, validateLineup } from './lineup';
 import { homeForGame, nextRound, seedRound1 } from './playoffs';
 import { goalieOf, ovr } from './ratings';
@@ -14,13 +15,15 @@ import type { Career, Difficulty, Game, InboxItem, Lineup, Player } from './type
 export const SEASON = 2026;
 export const OPENING_NIGHT = '2026-10-07'; // unverified (R-SCHED-2)
 
-export type NewCareerInput = { seed?: string; teamId: string; gmName: string; difficulty: Difficulty };
+export type NewCareerInput = { seed?: string; teamId: string; gmName: string; difficulty: Difficulty; dataSet?: Career['dataSet'] };
 
 export function newCareer(input: NewCareerInput): Career {
   const seed = input.seed ?? Math.random().toString(36).slice(2, 10); // the only non-seeded call: picks the seed itself
-  const players = generatePlayers(seed, SEASON);
+  const dataSet = input.dataSet ?? 'real-2026';
+  const players = dataSet === 'real-2026' ? buildRealLeague(seed, SEASON) : generatePlayers(seed, SEASON);
   const c: Career = {
     schema: 1,
+    dataSet,
     id: `c-${seed}`,
     seed,
     gmName: input.gmName.trim() || 'GM',

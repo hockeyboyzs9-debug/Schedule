@@ -32,7 +32,7 @@ export const TUNE = {
   ozShot: 0.37, ozCycle: 0.38, ozTurnover: 0.19, ozStoppage: 0.035,
   // shots
   blockRate: [0.3, 0.22, 0.12], missRate: [0.27, 0.26, 0.28],
-  goalBase: [0.037, 0.095, 0.21],
+  goalBase: [0.0375, 0.097, 0.213],
   freeze: 0.4, rebound: 0.11,
   // events
   penaltyPerStep: 0.0136, hitPerStep: 0.078,
@@ -419,7 +419,7 @@ export function simulateGame(r: Rng, home: SideInput, away: SideInput, opts: Sim
     const m = manDiff(s);
     const pp = penStrength(s) === 'PP';
     const shooter = pickW(onIce[s], (p) => {
-      const base = (attr(p, 'shooting') / 70) ** 1.6 * (0.7 + attr(p, 'offIQ') / 200);
+      const base = (attr(p, 'shooting') / 70) ** 2.2 * (0.7 + attr(p, 'offIQ') / 200);
       return p.pos === 'D' ? base * (pp ? 0.75 : 0.62) : base;
     });
     if (!shooter) return;
@@ -467,7 +467,7 @@ export function simulateGame(r: Rng, home: SideInput, away: SideInput, opts: Sim
     gk[g].sa++;
     const sh = attr(P(shooter), 'shooting');
     const gr = gRating(o, g);
-    const pGoal = clamp(TUNE.goalBase[danger] * Math.exp((sh - 74) / 55 - (gr - 74) / 30) * (pp ? 1.3 : 1), 0.005, 0.6);
+    const pGoal = clamp(TUNE.goalBase[danger] * Math.exp((sh - 74) / 40 - (gr - 76) / 40) * (pp ? 1.3 : 1), 0.005, 0.6);
     if (r.chance(pGoal)) {
       goalScored(s, shooter, x, y);
       return;

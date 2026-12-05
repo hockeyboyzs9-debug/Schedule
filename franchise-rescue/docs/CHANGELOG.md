@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 — 2026-12-05 · Real rosters
+- 1,393 real players (32 NHL rosters + prospects) with ratings computed from 2023-27 stats (docs/RATINGS.md); rights-held prospect list; fictional AHL depth only where needed.
+- Engine recalibrated on the real league (≈3.2 goals, .902 SV%, 22% PP per team-game; leader ≈60 goals).
+- Player pages show height/weight and Estimated / Fictional tags.
+
 ## 0.1.0 — 2026-12-05 · Step 1: one full NHL season
 - Career setup: pick any of 32 teams (with team strength rank), GM name, trade difficulty (Forgiving preselected).
 - Fictional league generated from a seed: 40 players per org (23 NHL + 17 AHL), 1–99 overall from 12 skater / 7 goalie attributes.

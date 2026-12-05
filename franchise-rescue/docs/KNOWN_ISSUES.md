@@ -1,6 +1,8 @@
 # Known issues and limits (step 1)
 
-- **Players are fictional placeholders** generated from a seed (real 2026-27 rosters are D02/D07 work; needs network hosts and source terms checked).
+- **Rosters are as of 2026-12-05**, not opening night. Ratings are a stats formula (docs/RATINGS.md), not scouting; 560 players without NHL games have estimated ratings.
+- AHL rosters aren't in the NHL's data: affiliates use real prospects 20+ plus fictional depth players (marked).
+- The NHL stats site is public but undocumented; its terms are for personal, non-commercial use — fine for this personal game (D01), never for release.
 - Calendar is generated, not the real NHL schedule; no All-Star break.
 - No contracts, cap, waivers or trades yet (step 2). Call-ups and send-downs are free.
 - No player development, aging or potential yet (step 3); ratings stay fixed all season.

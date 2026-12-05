@@ -38,9 +38,10 @@ export function PlayerScreen({ id }: { id: string }) {
             </div>
             <div className="grow small" style={{ paddingLeft: 10 }}>
               <div>Age {ageOn(p, c.startDate)} · born {p.birth}</div>
-              <div className="muted">{p.nat} · {p.pos === 'G' ? 'Catches' : 'Shoots'} {p.shoots}</div>
+              <div className="muted">{p.nat} · {p.pos === 'G' ? 'Catches' : 'Shoots'} {p.shoots}{p.height ? ` · ${Math.floor(p.height / 12)}'${p.height % 12}" ${p.weight} lb` : ''}</div>
               <div style={{ marginTop: 6 }}>
-                <span className={`pill ${p.level === 'NHL' ? 'blue' : ''}`}>{p.level}</span>{' '}
+                <span className={`pill ${p.level === 'NHL' ? 'blue' : ''}`}>{p.level === 'JR' ? 'Prospect' : p.level}</span>{' '}
+                {p.real === false && <span className="pill">Fictional</span>}{p.est && <span className="pill gold">Estimated</span>}{' '}
                 {p.injury ? <span className="pill red">{p.injury.desc} · out ~{p.injury.gamesLeft} g</span> : <span className="pill green">Healthy</span>}
               </div>
             </div>

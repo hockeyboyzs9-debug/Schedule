@@ -1,10 +1,10 @@
 // Lines, pairs, goalies and special-teams units; auto-builder and validation.
 import { attr, defOf, goalieOf, offOf, ovr } from './ratings';
-import type { Career, Lineup, Player } from './types';
+import type { Career, Level, Lineup, Player } from './types';
 
 export const NHL_ROSTER_MAX = 23; // active roster limit (unverified, RULES_REGISTER R-ROSTER-1)
 
-export function orgPlayers(c: Career, teamId: string, level?: 'NHL' | 'AHL'): Player[] {
+export function orgPlayers(c: Career, teamId: string, level?: Level): Player[] {
   return Object.values(c.players).filter((p) => p.orgId === teamId && (!level || p.level === level));
 }
 
