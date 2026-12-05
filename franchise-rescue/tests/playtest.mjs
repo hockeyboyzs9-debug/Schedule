@@ -80,6 +80,16 @@ await shot('after-trade', true);
 await page.locator('.tabs button').nth(2).click();
 await page.getByRole('tab', { name: 'Moves' }).click();
 await shot('moves', true);
+// scouting the draft class
+await page.locator('.tabs button').nth(0).click();
+await page.getByRole('button', { name: 'Scouting', exact: true }).click();
+await shot('scouting');
+await page.getByRole('button', { name: 'Scout', exact: true }).first().click();
+await page.getByRole('button', { name: 'Scout', exact: true }).first().click();
+await page.locator('.list .item button.grow').first().click();
+await shot('prospect', true);
+await page.locator('.back').click();
+await page.locator('.back').click();
 // whole season
 await page.locator('.tabs button').nth(0).click();
 const t0 = Date.now();
@@ -104,7 +114,17 @@ await page.locator('.tabs button').nth(0).click();
 // offseason: awards -> re-sign -> free agency -> new season
 await click('Start the offseason');
 await shot('off-awards', true);
-await click('Open re-signing window');
+await click('Draft lottery');
+await shot('off-draft', true);
+await click('Go to the draft');
+await shot('draft-live');
+await click('Sim to my pick');
+const draftBtn = page.getByRole('button', { name: 'Draft', exact: true }).first();
+if (await draftBtn.isEnabled()) { await shot('draft-my-pick'); await draftBtn.click(); }
+await click('Auto-draft rest');
+await shot('draft-done');
+await page.locator('.back').click();
+await click('Re-signing');
 await shot('off-resign', true);
 const offerBtn = page.getByRole('button', { name: 'Offer', exact: true });
 if (await offerBtn.count()) {
@@ -138,6 +158,11 @@ await shot('new-season', true);
 await page.locator('.tabs button').nth(1).click();
 await page.getByRole('tab', { name: 'Cap' }).click();
 await shot('new-season-cap', true);
+await page.getByRole('tab', { name: 'Roster' }).click();
+await shot('new-season-roster', true);
+await page.locator('table.t tr.tap').first().click();
+await shot('player-season2', true);
+await page.locator('.back').click();
 await page.locator('.tabs button').nth(0).click();
 await click('Start season');
 await page.waitForSelector('text=Play game');

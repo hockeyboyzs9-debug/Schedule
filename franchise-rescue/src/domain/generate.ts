@@ -24,7 +24,7 @@ function clamp(x: number) {
   return Math.max(20, Math.min(96, x));
 }
 
-function makeAttrs(r: Rng, pos: Pos, target: number): Attrs {
+export function makeAttrs(r: Rng, pos: Pos, target: number): Attrs {
   const a: Attrs = {};
   if (pos === 'G') {
     for (const k of GOALIE_ATTRS) a[k] = clamp(target + r.normal(0, 3));
@@ -42,7 +42,7 @@ function makeAttrs(r: Rng, pos: Pos, target: number): Attrs {
   return a;
 }
 
-function round1(a: Attrs): Attrs {
+export function round1(a: Attrs): Attrs {
   const o: Attrs = {};
   for (const k in a) o[k as keyof Attrs] = Math.round((a[k as keyof Attrs] as number) * 10) / 10;
   return o;

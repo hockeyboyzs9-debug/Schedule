@@ -11,6 +11,8 @@ import { computeStandings, divisionTable, leagueTable } from './standings';
 import { seasonTotals, svPct } from './stats';
 import { TEAM_BY_ID, TEAMS } from './teams';
 import { createPicks } from './trade';
+import { developAll, type DevChange } from './develop';
+import { ensureClassAndPotential, openDraft, prospectRights, simDraft } from './draft';
 import type { AwardWin, Career, Player, SeasonRecord } from './types';
 
 export const FA = 'FA';
@@ -112,7 +114,8 @@ export function willRetire(c: Career, p: Player): boolean {
 
 /** Opens the re-sign window: expiring players list, AI teams decide on their own players. */
 export function openResign(c: Career) {
-  if (c.offseason?.stage !== 'awards') return;
+  if (c.offseason?.stage !== 'draft') return;
+  if (!c.draft?.done) simDraft(c, true);
   c.offseason.stage = 'resign';
   c.expiring = [];
   const retirees: string[] = [];
@@ -344,6 +347,7 @@ export function setOpeningRoster(c: Career, teamId: string) {
 export function startNextSeason(c: Career) {
   if (c.offseason?.stage !== 'ready') return;
   const season = next(c);
+  const changes = developAll(c, season);
   // anyone still unsigned whose deal ran out is a free agent; old free agents retire
   for (const p of Object.values(c.players)) {
     if (p.orgId === FA && ageAt(p, season) >= 37) p.orgId = RETIRED;
@@ -369,7 +373,11 @@ export function startNextSeason(c: Career) {
   c.offseason = null;
   c.expiring = [];
   c.faOffers = [];
+  prospectRights(c);
+  ensureClassAndPotential(c);
+  for (const t of TEAMS) if (t.id !== c.userTeamId) trimContracts(c, t.id);
   for (const t of TEAMS) setOpeningRoster(c, t.id);
+  devReport(c, changes);
   const sheet = capSheet(c, c.userTeamId);
   note(c, 'info', `Welcome to ${season}-${String(season + 1).slice(2)}`, `Opening-night roster set from your best players (change it on the Team screen). Cap space: $${(sheet.space / 1e6).toFixed(2)}M. Pick this season's trade difficulty, then start the season.`);
   c.revision++;
@@ -379,7 +387,11 @@ export function startNextSeason(c: Career) {
 export function advanceOffseason(c: Career) {
   if (c.phase === 'complete') return startOffseason(c);
   switch (c.offseason?.stage) {
-    case 'awards': return openResign(c);
+    case 'awards':
+      openDraft(c);
+      c.offseason!.stage = 'draft';
+      return;
+    case 'draft': return openResign(c);
     case 'resign': return openFreeAgency(c);
     case 'fa': return void simFaDay(c);
     case 'ready': return startNextSeason(c);
@@ -405,4 +417,28 @@ export function buyout(c: Career, pid: string): OfferResult {
   note(c, 'action', 'Buyout complete', text);
   c.revision++;
   return { ok: true, text };
+}
+
+function devReport(c: Career, changes: DevChange[]) {
+  const mine = changes.filter((x) => c.players[x.pid]?.orgId === c.userTeamId).map((x) => ({ ...x, d: x.after - x.before })).sort((a, b) => b.d - a.d);
+  if (!mine.length) return;
+  const fmt = (x: { pid: string; before: number; after: number; d: number }) => `${fullName(c.players[x.pid])} ${x.before}→${x.after}`;
+  const up = mine.filter((x) => x.d >= 2).slice(0, 5);
+  const down = mine.filter((x) => x.d <= -2).slice(-5).reverse();
+  note(c, 'info', 'Summer development', `${up.length ? 'Improved: ' + up.map(fmt).join(', ') + '.' : 'Nobody made a big jump.'}${down.length ? '\nDeclined: ' + down.map(fmt).join(', ') + '.' : ''}`);
+}
+
+/** AI teams over the 50-contract limit release their weakest minor-leaguers (fictional depth first). */
+function trimContracts(c: Career, teamId: string) {
+  const signed = () => Object.values(c.players).filter((p) => p.orgId === teamId && p.contract);
+  let extra = signed().length - CBA.maxContracts;
+  if (extra <= 0) return;
+  const cands = signed().filter((p) => p.level !== 'NHL').sort((a, b) => (a.real === false ? 0 : 1) - (b.real === false ? 0 : 1) || quality(a) - quality(b));
+  for (const p of cands) {
+    if (extra-- <= 0) break;
+    p.orgId = FA;
+    p.contract = null;
+    p.level = 'AHL';
+    c.txns.unshift({ season: c.season, day: c.day, kind: 'release', teams: [teamId], text: `${TEAM_BY_ID[teamId].abbr} release ${fullName(p)}.` });
+  }
 }

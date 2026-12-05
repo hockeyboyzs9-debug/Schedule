@@ -42,6 +42,11 @@ export type Player = {
   contract: Contract | null;
   /** Seasons of pro experience (used for waiver exemption and RFA/UFA status estimates). */
   proYears?: number;
+  /** Hidden true potential (ceiling overall). Teams only ever see their scouts' estimate. */
+  pot?: number;
+  /** Overall at the end of each past season: [season, overall]. */
+  hist?: Array<[number, number]>;
+  draft?: { year: number; round: number; overall: number; teamId: string };
 };
 
 /** Money is always whole dollars (integers). Seasons are start years: 2026 = 2026-27. */
@@ -196,4 +201,11 @@ export type Career = {
   faOffers: FaOffer[];
   /** Player ids whose contract expires and who are now negotiating (re-sign window). */
   expiring: string[];
+  // ---- step 3: draft, scouting, development ----
+  draft?: DraftState | null;
+  scouting?: { points: number; focus: Record<string, number> };
+  /** Staff ratings per team (step 4); 1-99, 50 = average. */
+  staffSkill?: Record<string, { scouting?: number; development?: number; coaching?: number }>;
 };
+
+export type DraftState = { year: number; prospects: string[]; order: string[]; at: number; lottery: Array<{ teamId: string; from: number; to: number }>; done: boolean };

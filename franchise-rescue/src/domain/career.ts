@@ -15,6 +15,7 @@ import { ageAt, assignInitialContracts, capCharge, capSheet, quality } from './c
 import { CBA } from './cba';
 import { computeStandings, leagueTable } from './standings';
 import { createPicks } from './trade';
+import { ensureClassAndPotential } from './draft';
 import type { Career, Difficulty, Game, Lineup, Player } from './types';
 
 export const SEASON = 2026;
@@ -59,6 +60,7 @@ export function newCareer(input: NewCareerInput): Career {
   };
   assignInitialContracts(c);
   createPicks(c, SEASON + 1, SEASON + 3);
+  ensureClassAndPotential(c);
   for (const t of TEAMS) c.lineups[t.id] = autoLineup(orgPlayers(c, t.id, 'NHL'));
   const team = TEAM_BY_ID[input.teamId];
   note(c, 'info', `Welcome to ${team.city}`, `You are the new general manager of the ${team.city} ${team.name}. Set your lines, then start the 2026-27 season. Trade difficulty: ${input.difficulty}.`);
@@ -94,7 +96,7 @@ export function autoLines(c: Career, teamId: string) {
 /** Call a player up. Blocked only by the cap (cap rules are never relaxed, DECISIONS S07). */
 export function callUp(c: Career, pid: string): string | null {
   const p = c.players[pid];
-  if (!p || p.level !== 'AHL') return null;
+  if (!p || (p.level !== 'AHL' && !(p.level === 'JR' && p.contract))) return null;
   const extra = (p.contract?.aav ?? 0) - capCharge(p, c.season);
   const space = capSheet(c, p.orgId).space;
   if (extra > space) return `Not enough cap space to call up ${fullName(p)} (needs $${(extra / 1e6).toFixed(2)}M more room).`;

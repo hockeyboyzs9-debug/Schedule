@@ -128,7 +128,9 @@ describe('offseason and season 2', () => {
     expect(c.history).toHaveLength(1);
     expect(c.history[0].awards.length).toBeGreaterThanOrEqual(7);
     expect(c.boxes).toEqual({});
-    advanceOffseason(c); // re-sign window
+    advanceOffseason(c); // draft (lottery + order)
+    expect(c.offseason!.stage).toBe('draft');
+    advanceOffseason(c); // re-sign window (draft auto-completes)
     expect(c.offseason!.stage).toBe('resign');
     // user re-signs one expiring player with a generous offer
     const exp = c.expiring.map((id) => c.players[id]).sort((a, b) => quality(b) - quality(a))[0];

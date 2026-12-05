@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-05 · Step 3: draft, scouting, development
+- Hidden potential for every player; you see your scouts' estimate as a range (prospects show estimated current rating too). AI teams use their own estimates (no peeking).
+- A fictional 256-player draft class each season; Scouting screen with 24 scouting assignments a season to sharpen estimates.
+- Draft lottery and 7-round draft in the offseason: sim to your pick, draft, or auto-draft. Undrafted players leave.
+- Entry-level contracts for prospects; AI teams sign or drop theirs; your unsigned rights lapse at 22.
+- Summer development and aging with a report in your inbox; player pages show overall by season and draft info.
+
 ## 0.3.0 — 2026-12-05 · Step 2: contracts, cap, trades, offseason
 - Salary cap ledger per season (cap, floor, payroll, dead cap, LTIR, 50 contracts) using 2025 CBA values; min salary, ELC max, 84 games and 7/6-year max terms verified from the MOU.
 - Estimated contracts for every player (ELCs, clauses, UFA/RFA status). Cap tab for every team with a 4-year contract grid and draft picks.

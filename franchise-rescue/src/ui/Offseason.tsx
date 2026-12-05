@@ -10,7 +10,7 @@ import { CapBar, OfferSheet, teamName } from './Cap';
 import { Badge, Ovr, Seg, TopBar } from './common';
 import { useNav } from './nav';
 
-const STAGES = [['awards', 'Awards'], ['resign', 'Re-sign'], ['fa', 'Free agency'], ['ready', 'New season']] as const;
+const STAGES = [['awards', 'Awards'], ['draft', 'Draft'], ['resign', 'Re-sign'], ['fa', 'Free agency'], ['ready', 'New season']] as const;
 
 export function OffseasonCard({ c }: { c: Career }) {
   const nav = useNav();
@@ -48,7 +48,19 @@ export function OffseasonCard({ c }: { c: Career }) {
                 </button>
               ))}
             </div>
-            <button className="btn primary block" style={{ marginTop: 10 }} onClick={() => command(advanceOffseason)}>Open re-signing window</button>
+            <button className="btn primary block" style={{ marginTop: 10 }} onClick={() => command(advanceOffseason)}>Draft lottery</button>
+          </>
+        )}
+        {stage === 'draft' && c.draft && (
+          <>
+            <p style={{ marginTop: 0 }}>
+              Lottery: {c.draft.lottery.map((l) => `${TEAM_BY_ID[l.teamId].name} ${l.from}→${l.to}`).join(', ')}.{' '}
+              {c.draft.done ? 'The draft is complete.' : `Your first pick: ${(() => { const i = c.draft!.order.findIndex((id) => c.picks.find((k) => k.id === id)?.owner === c.userTeamId); return i >= 0 ? '#' + (i + 1) : 'none'; })()}.`}
+            </p>
+            <div className="row">
+              <button className="btn grow" onClick={() => nav.push({ kind: 'draft' })}>{c.draft.done ? 'Draft results' : 'Go to the draft'}</button>
+              <button className="btn primary grow" onClick={() => command(advanceOffseason)}>{c.draft.done ? 'Re-signing' : 'Auto-draft & continue'}</button>
+            </div>
           </>
         )}
         {stage === 'resign' && <Resign c={c} />}

@@ -1,6 +1,7 @@
 // Upgrades saved careers from older builds so a save is never lost.
 import { assignInitialContracts } from './contracts';
 import { createPicks } from './trade';
+import { ensureClassAndPotential } from './draft';
 import type { Career } from './types';
 
 export function migrate(raw: Career): Career {
@@ -22,5 +23,7 @@ export function migrate(raw: Career): Career {
     createPicks(c as unknown as Career, c.season + 1, c.season + 3);
     c.schema = 2;
   }
+  // step 3 fields (same schema; added lazily)
+  if (!c.draft && c.phase !== 'offseason') ensureClassAndPotential(c as unknown as Career);
   return c as unknown as Career;
 }

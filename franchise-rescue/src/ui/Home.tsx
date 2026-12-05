@@ -71,6 +71,7 @@ export function Home() {
           <div className="row">
             <button className="btn grow" onClick={() => nav.push({ kind: 'trade' })}>Trade</button>
             <button className="btn grow" onClick={() => nav.push({ kind: 'fa' })}>Free agents</button>
+            <button className="btn grow" onClick={() => nav.push({ kind: 'draft' })}>Scouting</button>
           </div>
         )}
 

@@ -8,7 +8,7 @@ import type { Career, Player } from '../domain/types';
 import { Sheet } from './common';
 import { useNav } from './nav';
 
-export const teamName = (id: string) => (id === 'FA' ? 'Free agent' : id === 'RET' ? 'Retired' : TEAM_BY_ID[id] ? `${TEAM_BY_ID[id].city} ${TEAM_BY_ID[id].name}` : id);
+export const teamName = (id: string) => (id === 'FA' ? 'Free agent' : id === 'RET' ? 'Retired' : id === 'DRAFT' ? 'Draft prospect' : TEAM_BY_ID[id] ? `${TEAM_BY_ID[id].city} ${TEAM_BY_ID[id].name}` : id);
 export const yrs = (s: number) => `${String(s).slice(2)}-${String(s + 1).slice(2)}`;
 
 export function contractLine(p: Player) {

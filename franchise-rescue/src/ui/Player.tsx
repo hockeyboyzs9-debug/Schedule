@@ -4,6 +4,8 @@ import { money } from '../domain/cba';
 import { buyoutCost, capSeason, isUfaAtExpiry, marketValue } from '../domain/contracts';
 import { buyout } from '../domain/offseason';
 import { tradeOpen } from '../domain/trade';
+import { potEstimate, potLabel } from '../domain/develop';
+import { signElc } from '../domain/draft';
 import { contractLine, teamName, yrs } from './Cap';
 import { NHL_ROSTER_MAX } from '../domain/lineup';
 import { ageOn, goalieOf, ovr } from '../domain/ratings';
@@ -34,6 +36,8 @@ export function PlayerScreen({ id }: { id: string }) {
   const ct = p.contract;
   const bo = mine && ct ? buyoutCost(p, capSeason(c)) : null;
   const act = (r: string | null | undefined) => setMsg(r ?? null);
+  const pe = potEstimate(c, p);
+  const shown = p.orgId === 'DRAFT' || (p.level === 'JR' && !mine) ? pe.ovr : null;
   const rating = p.pos === 'G' ? Math.round(goalieOf(p)) : ovr(p);
   const attrs = (p.pos === 'G' ? GOALIE_ATTRS : SKATER_ATTRS) as readonly string[];
   return (
@@ -43,7 +47,7 @@ export function PlayerScreen({ id }: { id: string }) {
         <div className="hero" style={{ ['--tc' as string]: t.colors[0] }}>
           <div className="row">
             <div style={{ textAlign: 'center' }}>
-              <div className="big-score" style={{ fontSize: 54 }}>{rating}</div>
+              <div className="big-score" style={{ fontSize: 54 }}>{shown ?? rating}</div>
               <div className="small muted cond" style={{ letterSpacing: '.12em' }}>OVERALL</div>
             </div>
             <div className="grow small" style={{ paddingLeft: 10 }}>
@@ -77,6 +81,8 @@ export function PlayerScreen({ id }: { id: string }) {
             {p.orgId === 'FA' && <button className="btn sm grow" onClick={() => nav.push({ kind: 'fa' })}>Free-agent list</button>}
             {mine && <button className="btn sm grow" disabled={!!tradeOpen(c)} onClick={() => nav.push({ kind: 'shop', pid: id })}>Shop him (Trade Finder)</button>}
             {mine && bo && <button className="btn sm grow" onClick={() => setConfirmBuyout(true)}>Buy out</button>}
+            {mine && p.level === 'JR' && !ct && <button className="btn sm primary grow" onClick={() => act(command((x) => signElc(x, id)) ?? `${p.last} signed an entry-level contract.`)}>Sign entry-level contract</button>}
+            {mine && p.level === 'JR' && ct && <button className="btn sm grow" onClick={() => act(command((x) => callUp(x, id)) ?? `${p.last} joins the NHL roster.`)}>Call up to NHL</button>}
           </div>
           {confirmBuyout && bo && (
             <div className="banner err small" style={{ marginTop: 8, display: 'block' }}>
@@ -90,8 +96,14 @@ export function PlayerScreen({ id }: { id: string }) {
         </div>
         <div className="card">
           <h2>Ratings</h2>
-          {attrs.map((k) => <Attr key={k} label={LABEL[k]} v={p.attrs[k as keyof Player['attrs']] ?? 50} />)}
-          <div className="small dim" style={{ marginTop: 6 }}>Potential and scouting arrive in build step 3.</div>
+          {p.orgId !== 'DRAFT' && attrs.map((k) => <Attr key={k} label={LABEL[k]} v={p.attrs[k as keyof Player['attrs']] ?? 50} />)}
+          <div className="row between" style={{ marginTop: 10 }}>
+            <span className="muted">Potential (your scouts)</span>
+            <b>{potLabel(pe)}</b>
+          </div>
+          {p.hist && p.hist.length > 0 && <div className="small muted" style={{ marginTop: 4 }}>Overall by season: {p.hist.map(([s, o]) => `${yrs(s)} ${o}`).join(' · ')} · now {rating}</div>}
+          {p.draft && <div className="small muted" style={{ marginTop: 4 }}>Drafted {p.draft.year}, round {p.draft.round}, #{p.draft.overall} by {TEAM_BY_ID[p.draft.teamId]?.name}</div>}
+          {p.orgId === 'DRAFT' && <div className="small dim" style={{ marginTop: 4 }}>Draft prospect: ratings are your scouts' estimate. Scout him from the Scouting screen to narrow it.</div>}
         </div>
         <div className="card flush scroll-x">
           <div style={{ padding: '12px 14px 0' }}><h2>Stats</h2></div>

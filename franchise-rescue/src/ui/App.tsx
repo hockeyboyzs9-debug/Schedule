@@ -17,6 +17,7 @@ import { Inbox } from './Inbox';
 import { OtherTeam } from './OtherTeam';
 import { ShopScreen, TradeScreen } from './Trade';
 import { FreeAgents } from './Offseason';
+import { DraftScreen } from './Draft';
 
 export function App() {
   const [loading, setLoading] = useState(true);
@@ -75,6 +76,7 @@ export function App() {
           top.kind === 'trade' ? <TradeScreen key={JSON.stringify(top)} partner={top.partner} want={top.want} give={top.give} /> :
           top.kind === 'shop' ? <ShopScreen key={top.pid} pid={top.pid} /> :
           top.kind === 'fa' ? <FreeAgents /> :
+          top.kind === 'draft' ? <DraftScreen /> :
           <Inbox />
         ) : tab === 'home' ? <Home /> : tab === 'team' ? <TeamScreen /> : <League />}
         <nav className="tabs">
