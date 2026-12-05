@@ -45,6 +45,7 @@ export function maxTerm(resign: boolean) {
 }
 
 export const money = (n: number) => {
+  if (Math.abs(n) < 500) return "$0";
   const a = Math.abs(n);
   const s = a >= 1_000_000 ? `$${(a / 1_000_000).toFixed(a % 1_000_000 === 0 ? 0 : a >= 10_000_000 ? 1 : 2)}M` : `$${Math.round(a / 1000)}K`;
   return n < 0 ? '-' + s : s;

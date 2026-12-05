@@ -12,6 +12,7 @@ import { seasonTotals, svPct } from './stats';
 import { TEAM_BY_ID, TEAMS } from './teams';
 import { createPicks } from './trade';
 import { developAll, type DevChange } from './develop';
+import { closeBooks, newBusinessYear } from './business';
 import { aiStaffMoves, delegate, news, reviewGm, setGoals } from './staff';
 import { ensureClassAndPotential, openDraft, prospectRights, simDraft } from './draft';
 import type { AwardWin, Career, Player, SeasonRecord } from './types';
@@ -92,6 +93,7 @@ export function startOffseason(c: Career) {
     userFinish: finishText(c, c.userTeamId),
   };
   c.history.push(rec);
+  closeBooks(c);
   reviewGm(c);
   aiStaffMoves(c);
   for (const a of awards.slice(0, 3)) if (a.pid) news(c, 'league', `${fullName(c.players[a.pid])} wins the ${a.award}`, a.note, a.teamId);
@@ -380,6 +382,7 @@ export function startNextSeason(c: Career) {
   c.faOffers = [];
   prospectRights(c);
   ensureClassAndPotential(c);
+  newBusinessYear(c);
   for (const t of TEAMS) if (t.id !== c.userTeamId) trimContracts(c, t.id);
   for (const t of TEAMS) setOpeningRoster(c, t.id);
   devReport(c, changes);

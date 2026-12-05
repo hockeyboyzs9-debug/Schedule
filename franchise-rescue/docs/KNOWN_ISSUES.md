@@ -1,4 +1,4 @@
-# Known issues and limits (through step 4)
+# Known issues and limits (through step 5)
 
 - **Rosters are as of 2026-12-05**, not opening night. Ratings are a stats formula (docs/RATINGS.md), not scouting; 560 players without NHL games have estimated ratings.
 - AHL rosters aren't in the NHL's data: affiliates use real prospects 20+ plus fictional depth players (marked).
@@ -12,7 +12,9 @@
 - Old box scores and play-by-play are dropped when the offseason starts (S05); stats, awards and transactions are kept.
 - Draft classes are fictional (future real draftees are unknown). Some generated names can match real players' surnames.
 - Development happens once each summer; ratings stay fixed during a season.
-- Staff salaries don't come out of any budget yet; the amount owed to staff you let go is tracked for step 5 (business).
+- Business numbers are game values (market sizes, capacities, media money), not real club finances. Cash can go negative; the owner reacts through goals, not bankruptcy.
+- AI teams don't change ticket prices or build facilities.
+- Save size: about 2 MB compressed late in a season (box scores), about 0.3 MB after the offseason, growing about 0.1 MB a season.
 - AI GMs aren't modeled as people; AI teams change head coaches but not GMs.
 - The owner only reviews you at season's end (plus one mid-season warning); no mid-season firing.
 - Junior/college prospects don't play games in the sim (no junior stats); they develop by age only.

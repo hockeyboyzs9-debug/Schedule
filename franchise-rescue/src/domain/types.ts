@@ -214,11 +214,22 @@ export type Career = {
   staffOwed?: number;
   /** Seasons completed in the current job. */
   gmSeasons?: number;
+  // ---- step 5: business ----
+  biz?: Record<string, Biz>;
+};
+
+export type Ledger = { gate: number; concessions: number; merch: number; media: number; sponsors: number; playoffs: number; payroll: number; staff: number; ops: number; facilities: number };
+export type Sponsor = { id: string; name: string; perYear: number; years: number; end: number; bonus: number };
+export type Biz = {
+  market: number; capacity: number; price: number; hype: number; cash: number;
+  fac: { training: number; medical: number; arena: number };
+  sponsors: Sponsor[]; offers: Sponsor[]; ledger: Ledger; games: number; fans: number;
+  history: Array<{ season: number; revenue: number; expenses: number; profit: number; attendance: number; hype: number; rank: number }>;
 };
 
 export type StaffRole = 'HC' | 'AC' | 'GC' | 'SC' | 'AHLC';
 export type Staff = { id: string; first: string; last: string; role: StaffRole; teamId: string; age: number; skill: number; style: string; salary: number; end: number; hired: number };
-export type OwnerGoal = { id: string; kind: 'playoffs' | 'round' | 'points' | 'youth' | 'payroll'; target: number; text: string; met?: boolean };
+export type OwnerGoal = { id: string; kind: 'playoffs' | 'round' | 'points' | 'youth' | 'payroll' | 'profit'; target: number; text: string; met?: boolean };
 export type Owner = { first: string; last: string; teamId: string; patience: number; focus: 'win' | 'youth' | 'money'; goals: OwnerGoal[]; security: number; fired: boolean; offers: string[]; warned: boolean };
 export type NewsItem = { id: string; season: number; day: number; tag: 'league' | 'team' | 'trade' | 'job'; headline: string; body?: string; teamId?: string };
 export type Delegation = { lines: boolean; resign: boolean; fa: boolean; draft: boolean };

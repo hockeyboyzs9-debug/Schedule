@@ -1,6 +1,7 @@
 // Step 4: fictional staff, owner goals and job security, firing, media news, delegation (DECISIONS D03).
 // Media only reports facts from the sim (results, stats, moves). It never invents claims about real players.
 import { capSheet, quality } from './contracts';
+import { expenses, revenue } from './business';
 import { orgPlayers } from './lineup';
 import { NATIONS } from './names';
 import { note } from './notes';
@@ -112,7 +113,7 @@ export function setGoals(c: Career) {
   else if (rank <= 22) goals.push({ id: 'g1', kind: 'points', target: 88, text: 'Finish with at least 88 points' });
   else goals.push({ id: 'g1', kind: 'points', target: 76, text: 'Show progress: at least 76 points' });
   if (o.focus === 'youth') goals.push({ id: 'g2', kind: 'youth', target: 3, text: 'Give minutes to youth: 3 players aged 23 or younger play 40+ NHL games' });
-  else if (o.focus === 'money') goals.push({ id: 'g2', kind: 'payroll', target: 2_000_000, text: 'Keep at least $2M of cap space' });
+  else if (o.focus === 'money') goals.push({ id: 'g2', kind: 'profit', target: 0, text: 'Turn a profit this season' });
   else goals.push({ id: 'g2', kind: 'points', target: rank <= 14 ? 95 : 84, text: `Win games: ${rank <= 14 ? 95 : 84}+ points` });
   o.goals = goals;
   o.warned = false;
@@ -139,6 +140,13 @@ export function goalProgress(c: Career, g: OwnerGoal): { now: string; met: boole
       const { sk, gk } = seasonTotals(c, 'NHL', 'RS');
       const n = Object.values(c.players).filter((p) => p.orgId === c.userTeamId && c.season - +p.birth.slice(0, 4) <= 23 && ((sk.get(p.id)?.gp ?? 0) + (gk.get(p.id)?.gp ?? 0)) >= 40).length;
       return { now: `${n} of ${g.target}`, met: over ? n >= g.target : n >= g.target ? true : null };
+    }
+    case 'profit': {
+      const b = c.biz?.[c.userTeamId];
+      if (!b) return { now: '—', met: null };
+      const last = b.history[b.history.length - 1];
+      const p = over && last?.season === c.season ? last.profit : revenue(b.ledger) - expenses(b.ledger);
+      return { now: `${p >= 0 ? '+' : '-'}$${(Math.abs(p) / 1e6).toFixed(1)}M`, met: over ? p >= g.target : null };
     }
     case 'payroll': {
       const s = capSheet(c, c.userTeamId, c.season).space;

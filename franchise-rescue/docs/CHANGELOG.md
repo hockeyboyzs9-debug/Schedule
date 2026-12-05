@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — 2026-12-05 · Step 5: business
+- Team → Business: cash, season books (tickets, concessions, merch, media share, sponsors, playoff gates vs payroll, staff, operations), fan interest and attendance.
+- Ticket price with a live crowd/gate preview; fan interest follows results and prices.
+- Sponsors: offers each season (better when fans are excited), up to 3 at once, with playoff bonuses.
+- Facilities: training center (faster development), medical (quicker injury recovery), arena (more spending and demand).
+- Money-minded owners now ask for a profit; past seasons' business results are kept.
+
 ## 0.5.0 — 2026-12-05 · Step 4: staff, owner, firing, media
 - Fictional staff for every team (head coach, development, goalie, AHL coaches, director of scouting) with real effects on games, development and scouting. Team → Staff: let people go and hire from a candidate pool.
 - Owner with a personality and two goals each season; job-security meter on Home; mid-season warning; season review that can get you fired, then job offers from other teams (or keep going in sandbox mode).

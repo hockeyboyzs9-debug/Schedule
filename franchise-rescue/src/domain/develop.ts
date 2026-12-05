@@ -93,7 +93,8 @@ export function developAll(c: Career, nextSeason: number): DevChange[] {
     const pot = p.pot!;
     const play = Math.min(1, (gpMap.get(p.id) ?? 0) / 60);
     const sk = c.staffSkill?.[p.orgId];
-    const coachK = 1 + (((p.pos === 'G' ? sk?.goalie : sk?.development) ?? 50) - 50) / 160; // staff: about ±25%
+    const facK = 1 + ((c.biz?.[p.orgId]?.fac.training ?? 3) - 3) * 0.04; // training center
+    const coachK = (1 + (((p.pos === 'G' ? sk?.goalie : sk?.development) ?? 50) - 50) / 160) * facK; // staff: about ±25%
     let d: number;
     if (age <= 25) d = Math.max(-1.5, (pot - o) * Math.max(0.05, r.normal(0.3 + play * 0.08, 0.1)) * coachK + r.normal(0, 0.9));
     else if (age <= 29) d = r.normal(0.1, 1);

@@ -69,6 +69,8 @@ await page.getByRole('tab', { name: 'Cap' }).click();
 await shot('cap', true);
 await page.getByRole('tab', { name: 'Staff' }).click();
 await shot('staff', true);
+await page.getByRole('tab', { name: 'Business' }).click();
+await shot('business', true);
 // trade: ask Toronto for a player, let the Trade Finder build the package, propose
 await page.locator('.tabs button').nth(0).click();
 await page.getByRole('button', { name: 'Trade', exact: true }).click();
@@ -166,6 +168,8 @@ await shot('new-season', true);
 await page.locator('.tabs button').nth(1).click();
 await page.getByRole('tab', { name: 'Cap' }).click();
 await shot('new-season-cap', true);
+await page.getByRole('tab', { name: 'Business' }).click();
+await shot('business-season2', true);
 await page.getByRole('tab', { name: 'Roster' }).click();
 await shot('new-season-roster', true);
 await page.locator('table.t tr.tap').first().click();

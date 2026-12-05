@@ -10,21 +10,23 @@ import { Ovr, Seg, Sheet, Switch, TopBar } from './common';
 import { useNav } from './nav';
 import { CapView } from './Cap';
 import { StaffView } from './Staff';
+import { BusinessView } from './Business';
 
 export function TeamScreen() {
   const c = useStore((s) => s.career)!;
-  const [tab, setTab] = useState<'lines' | 'roster' | 'stats' | 'cap' | 'staff'>('lines');
+  const [tab, setTab] = useState<'lines' | 'roster' | 'stats' | 'cap' | 'staff' | 'biz'>('lines');
   const t = TEAM_BY_ID[c.userTeamId];
   return (
     <>
       <TopBar title={t.name} sub={`Active roster ${activeCount(c, c.userTeamId)}/${NHL_ROSTER_MAX}`} />
       <div className="screen">
-        <Seg value={tab} onChange={setTab} options={[['lines', 'Lines'], ['roster', 'Roster'], ['stats', 'Stats'], ['cap', 'Cap'], ['staff', 'Staff']]} />
+        <Seg value={tab} onChange={setTab} options={[['lines', 'Lines'], ['roster', 'Roster'], ['stats', 'Stats'], ['cap', 'Cap'], ['staff', 'Staff'], ['biz', 'Business']]} />
         {tab === 'lines' && <LinesEditor c={c} />}
         {tab === 'roster' && <RosterList c={c} teamId={c.userTeamId} />}
         {tab === 'stats' && <TeamStats c={c} teamId={c.userTeamId} />}
         {tab === 'cap' && <CapView c={c} teamId={c.userTeamId} />}
         {tab === 'staff' && <StaffView c={c} />}
+        {tab === 'biz' && <BusinessView c={c} />}
       </div>
     </>
   );

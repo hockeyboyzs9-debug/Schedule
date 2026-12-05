@@ -16,6 +16,7 @@ import { CBA } from './cba';
 import { computeStandings, leagueTable } from './standings';
 import { createPicks } from './trade';
 import { ensureClassAndPotential } from './draft';
+import { bookGame, initBusiness } from './business';
 import { coachEdge, delegate, initStaff, news, ownerCheckIn, weeklyNews } from './staff';
 import type { Career, Difficulty, Game, Lineup, Player } from './types';
 
@@ -63,6 +64,7 @@ export function newCareer(input: NewCareerInput): Career {
   createPicks(c, SEASON + 1, SEASON + 3);
   ensureClassAndPotential(c);
   initStaff(c);
+  initBusiness(c);
   for (const t of TEAMS) c.lineups[t.id] = autoLineup(orgPlayers(c, t.id, 'NHL'));
   const team = TEAM_BY_ID[input.teamId];
   note(c, 'info', `Welcome to ${team.city}`, `You are the new general manager of the ${team.city} ${team.name}. Set your lines, then start the 2026-27 season. Trade difficulty: ${input.difficulty}.`);
@@ -255,6 +257,7 @@ export function playGame(c: Career, g: Game) {
     for (const bp of list) record(c, bp.pid, teamId, 'NHL', g.kind, bp);
   });
   injuries(c, g, out.box);
+  bookGame(c, g);
 }
 
 const INJURIES = ['Upper body', 'Lower body', 'Knee', 'Shoulder', 'Ankle', 'Concussion', 'Hand', 'Groin', 'Back', 'Wrist'];
@@ -283,6 +286,8 @@ function heal(c: Career, teamId: string) {
   for (const p of orgPlayers(c, teamId)) {
     if (!p.injury || p.injury.since === c.day) continue;
     p.injury.gamesLeft--;
+    const med = c.biz?.[teamId]?.fac.medical ?? 3;
+    if (med > 3 && p.injury.gamesLeft > 1 && rngFor(c.seed, 'med', c.season, c.day, p.id).chance((med - 3) * 0.12)) p.injury.gamesLeft--;
     if (p.injury.gamesLeft <= 0) {
       p.injury = null;
       if (teamId === c.userTeamId) note(c, 'info', `${fullName(p)} is healthy`, 'Cleared to play. Add them back to your lines.');
