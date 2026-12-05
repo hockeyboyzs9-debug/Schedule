@@ -1,0 +1,146 @@
+// Core data model for a Franchise Rescue career (step 1: one NHL season).
+// IDs are immutable strings; never identify a player by name or array index.
+
+export type Pos = 'C' | 'LW' | 'RW' | 'D' | 'G';
+export type Level = 'NHL' | 'AHL';
+export type Difficulty = 'forgiving' | 'realistic' | 'hard';
+
+export const SKATER_ATTRS = [
+  'skating', 'shooting', 'passing', 'handling', 'offIQ', 'defIQ',
+  'physical', 'blocking', 'faceoffs', 'discipline', 'endurance', 'durability',
+] as const;
+export const GOALIE_ATTRS = ['reflexes', 'positioning', 'rebound', 'puckPlay', 'consistency', 'endurance', 'durability'] as const;
+export type SkaterAttr = (typeof SKATER_ATTRS)[number];
+export type GoalieAttr = (typeof GOALIE_ATTRS)[number];
+/** Fractional internal ratings 1..99; shown rounded. */
+export type Attrs = Partial<Record<SkaterAttr | GoalieAttr, number>>;
+
+export type Injury = { desc: string; gamesLeft: number; since: number };
+
+export type Player = {
+  id: string;
+  first: string;
+  last: string;
+  pos: Pos;
+  birth: string; // YYYY-MM-DD
+  nat: string;
+  shoots: 'L' | 'R';
+  number: number;
+  orgId: string; // team that holds the player (step 1: rights = employer)
+  level: Level;
+  attrs: Attrs;
+  injury: Injury | null;
+};
+
+/** Forward lines LW-C-RW, defence pairs L-R, goalies [starter, backup], special teams units. */
+export type Lineup = {
+  fwd: string[][]; // 4 x 3
+  def: string[][]; // 3 x 2
+  goalies: string[]; // [starter, backup]
+  pp: string[][]; // 2 x 5
+  pk: string[][]; // 2 x 4
+  restStarterB2B: boolean;
+};
+
+export type GameKind = 'RS' | 'PO';
+export type Decided = 'REG' | 'OT' | 'SO';
+
+export type GameResult = {
+  home: number;
+  away: number;
+  decided: Decided;
+  periods: Array<[number, number]>; // goals per period [home, away]; OT periods included; shootout excluded
+  shots: [number, number];
+  stars: string[]; // player ids
+  so?: { home: number; away: number }; // shootout goals
+};
+
+export type Game = {
+  id: string;
+  day: number;
+  home: string;
+  away: string;
+  kind: GameKind;
+  seriesId?: string;
+  result?: GameResult;
+};
+
+export type SkaterLine = {
+  gp: number; g: number; a: number; pm: number; pim: number; sog: number; att: number;
+  hits: number; blk: number; gv: number; tk: number; fow: number; fol: number;
+  ppg: number; ppa: number; shg: number; sha: number; gwg: number;
+  toi: number; toiPP: number; toiSH: number; // seconds
+};
+export type GoalieLine = {
+  gp: number; gs: number; w: number; l: number; otl: number; sa: number; ga: number; so: number; toi: number;
+};
+
+/** One player's stats for one team, level and season phase. Key: statKey(). */
+export type StatEntry = { pid: string; teamId: string; level: Level; kind: GameKind; sk?: SkaterLine; gk?: GoalieLine };
+export const statKey = (pid: string, teamId: string, level: Level, kind: GameKind) => `${pid}|${teamId}|${level}|${kind}`;
+
+export type TeamGameLine = {
+  goals: number; sog: number; att: number; ppOpp: number; ppg: number; pim: number; fow: number; hits: number; blk: number;
+};
+
+export type BoxPlayer = { pid: string; sk?: SkaterLine; gk?: GoalieLine };
+export type BoxScore = {
+  gameId: string;
+  teams: [TeamGameLine, TeamGameLine]; // [home, away]
+  players: [BoxPlayer[], BoxPlayer[]];
+  goals: Array<{ period: number; time: number; team: 0 | 1; scorer: string; assists: string[]; strength: string; en: boolean }>;
+  penalties: Array<{ period: number; time: number; team: 0 | 1; pid: string; minutes: number; infraction: string }>;
+};
+
+export type PbpEvent = {
+  t: number; // game seconds elapsed (OT continues past 3600)
+  p: number; // period
+  k: string; // kind: faceoff, shot, block, miss, save, goal, penalty, hit, takeaway, giveaway, period, end, injury
+  team?: 0 | 1;
+  pid?: string;
+  pid2?: string;
+  x?: number; // shot location (feet from center ice toward attacking net, -100..100) when modeled
+  y?: number;
+  txt?: string;
+  score?: [number, number];
+};
+
+export type Series = {
+  id: string;
+  round: number; // 1..4
+  conf: 'East' | 'West' | 'Final';
+  high: string; // higher seed team id (home ice)
+  low: string;
+  highSeed: string; // label like "A1", "WC2"
+  lowSeed: string;
+  wins: [number, number]; // [high, low]
+  winner?: string;
+};
+
+export type InboxItem = { id: string; day: number; title: string; body: string; read: boolean; kind: 'info' | 'injury' | 'result' | 'action' };
+
+export type SeasonPhase = 'preseason' | 'regular' | 'playoffs' | 'complete';
+
+export type Career = {
+  schema: 1;
+  id: string;
+  seed: string;
+  gmName: string;
+  userTeamId: string;
+  difficulty: Difficulty;
+  season: number; // start year, e.g. 2026 for 2026-27
+  startDate: string; // first day of the calendar (YYYY-MM-DD)
+  day: number; // current calendar day index (games on this day not yet played)
+  phase: SeasonPhase;
+  players: Record<string, Player>;
+  lineups: Record<string, Lineup>;
+  games: Game[];
+  stats: Record<string, StatEntry>;
+  boxes: Record<string, BoxScore>; // current season only
+  pbp: Record<string, PbpEvent[]>; // current season, user team games only
+  series: Series[];
+  champion: string | null;
+  inbox: InboxItem[];
+  revision: number;
+  settings: { stopOnInjury: boolean; autoFixLineup: boolean };
+};

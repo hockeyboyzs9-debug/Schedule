@@ -12,3 +12,12 @@ original work (no copied assets/code from other games), ask before spending cred
   trade difficulty picked at career setup (and each preseason), Forgiving pre-selected; dark broadcast look; build order season → contracts/trades → draft/dev → staff/owner/media → business.
 - **Research so far:** `docs/RESEARCH.md`.
 - Paperwork is lean: DECISIONS, RULES_REGISTER, KNOWN_ISSUES, CHANGELOG. Never mark something tested without running it.
+
+## Current build
+- **Live artifact:** https://claude.ai/artifact/N5QdU4qqC8zR1Vz59xQGHU (slug `aaad72db-bc97-4d43-84af-e900e36fe15f`, private to the owner),
+  capabilities `{db:{}, user:{}}`. Republish: `npm run build:artifact`, then `publish_files` with every file in `dist-artifact/`
+  to the same slug (mode `replace` so old hashed assets go).
+- Saves: device IndexedDB key `career` + cloud docs `data/users/<id>/fr-meta` and `fr-<saveId>-<n>` (`src/store/save.ts`).
+- Tests: `npm test` (domain + calibration). Walkthrough: `npm run build && npx vite preview --port 4317` then
+  `NODE_PATH=$(npm root -g) node tests/playtest.mjs` (screens in `playtest-output/`).
+- Engine tuning lives in `TUNE` (`src/domain/sim/engine.ts`); re-run `npm run calibrate` after any change.
