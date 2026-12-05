@@ -4,6 +4,8 @@ import { useHost } from '../../engine/useHost';
 import { useCountdown } from '../../ui/Timer';
 import { useToast } from '../../ui/Toast';
 import { ConfirmButton } from '../../ui/ConfirmButton';
+import { BackButton } from '../../ui/BackButton';
+import { Modal } from '../../ui/Modal';
 import { useEventEffect } from '../../ui/useEventEffect';
 import { reduce, toDisplay, finaleTotal, type Action, type State, type TeamId, type DisplayView } from './rules';
 import { markPlayed } from './packs';
@@ -17,6 +19,7 @@ import { hostLine } from './hostLines';
 export function CrowdHost({ room }: { room: string }) {
   const { state, dispatch, undo, canUndo } = useHost<State, Action>(room, reduce, toDisplay);
   const nav = useNavigate();
+  const [ask, setAsk] = useState<null | 'back' | 'end'>(null);
   const toast = useToast();
 
   // Remember which boards were used so the next game deals fresh ones first.
@@ -58,11 +61,16 @@ export function CrowdHost({ room }: { room: string }) {
   const view = toDisplay(state);
   const hosted = state.settings.mode === 'hosted';
   const now = () => Date.now();
+  const inProgress = state.phase.kind !== 'lobby' && state.phase.kind !== 'gameOver';
+  const scoreLine = `${state.teams.A} ${state.scores.A} – ${state.teams.B} ${state.scores.B}`;
 
   return (
     <div className="phone">
       <div className="topbar">
-        <h1>CROWD SAYS</h1>
+        <div className="title-group">
+          <BackButton onBack={() => (inProgress ? setAsk('back') : nav('/'))} />
+          <h1>CROWD SAYS</h1>
+        </div>
         <span className="chip">TV code <span className="code">{room}</span></span>
       </div>
       <div className="scores">
@@ -80,11 +88,37 @@ export function CrowdHost({ room }: { room: string }) {
       <div className="row">
         <button className="btn ghost small" disabled={!canUndo} onClick={undo}>↶ Undo</button>
         {state.phase.kind !== 'gameOver' ? (
-          <ConfirmButton onConfirm={() => dispatch({ type: 'finish' })}>End game</ConfirmButton>
+          <button className="btn ghost small" onClick={() => setAsk('end')}>End game</button>
         ) : (
           <button className="btn ghost small" onClick={() => nav('/')}>Home</button>
         )}
       </div>
+      {ask === 'back' && (
+        <Modal
+          title="End this game?"
+          onClose={() => setAsk(null)}
+          actions={[
+            { label: 'Keep playing', kind: 'primary', onClick: () => setAsk(null), testId: 'keep-playing' },
+            { label: 'End game & exit', kind: 'danger', testId: 'end-exit', onClick: () => { dispatch({ type: 'finish' }); nav('/'); } },
+            { label: 'Exit for now (resume later)', kind: 'ghost', testId: 'exit-resume', onClick: () => nav('/') },
+          ]}
+        >
+          A game is in progress: <b>{scoreLine}</b>.<br />
+          Ending it shows the final scores on the TV. Or exit for now and tap <b>Resume game</b> on the home screen later.
+        </Modal>
+      )}
+      {ask === 'end' && (
+        <Modal
+          title="End this game?"
+          onClose={() => setAsk(null)}
+          actions={[
+            { label: 'Keep playing', kind: 'primary', onClick: () => setAsk(null), testId: 'keep-playing' },
+            { label: 'End game now', kind: 'danger', testId: 'end-now', onClick: () => { dispatch({ type: 'finish' }); setAsk(null); } },
+          ]}
+        >
+          <b>{scoreLine}</b>.<br />The TV will show the final scores and the winner.
+        </Modal>
+      )}
       {toast.node}
     </div>
   );

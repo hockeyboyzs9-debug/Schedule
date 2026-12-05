@@ -254,3 +254,24 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 700;
   .demo.show-phone .demo-tv, .demo.show-tv .demo-phone { display: none; }
 }
 .boot { min-height: 100%; display: grid; place-items: center; font-family: var(--font-display); color: var(--gold); font-size: 32px; letter-spacing: 2px; }
+
+/* ---------- Back button + pop-ups ---------- */
+.back-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid #ffffff2e; background: #ffffff12; color: var(--text); font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; flex: none; }
+.back-btn:active { background: #ffffff26; }
+.topbar .title-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.tv-back { position: absolute; left: 40px; top: 28px; z-index: 30; font: inherit; font-size: 30px; font-weight: 800; color: var(--text); background: #0b1430cc; border: 2px solid #ffffff33; border-radius: 999px; padding: 10px 26px; opacity: 0.45; cursor: pointer; }
+.tv-back:hover, .tv-back:focus-visible { opacity: 1; outline: 4px solid var(--gold); outline-offset: 2px; }
+.modal-back { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: #020617d9; animation: fade-in 0.15s ease-out; }
+.modal { width: min(420px, 100%); background: linear-gradient(180deg, #13245a, #0b1533); border: 2px solid var(--gold); border-radius: 22px; padding: 22px; box-shadow: 0 20px 60px #000a; }
+.modal h2 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 400; font-size: 30px; letter-spacing: 1px; color: var(--gold); }
+.modal-body { color: var(--muted); font-size: 16px; line-height: 1.4; margin-bottom: 18px; }
+.modal-body b { color: var(--text); }
+.modal-actions { display: flex; flex-direction: column; gap: 10px; }
+.modal-back.tv { position: absolute; }
+.modal-back.tv .modal { width: 900px; padding: 48px; border-width: 4px; border-radius: 36px; }
+.modal-back.tv h2 { font-size: 72px; }
+.modal-back.tv .modal-body { font-size: 36px; }
+.modal-back.tv .btn { font-size: 40px; min-height: 96px; border-radius: 24px; }
+.modal-back.tv .btn:focus-visible { outline: 6px solid #fff; outline-offset: 3px; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.tv-back.in-game { left: 50%; top: 22px; transform: translateX(-50%); opacity: 1; }

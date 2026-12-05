@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { BackButton } from '../../ui/BackButton';
+import { Modal } from '../../ui/Modal';
 import { useHost } from '../../engine/useHost';
 import { ConfirmButton } from '../../ui/ConfirmButton';
 import { reduceScoreboard, scoreboardToDisplay, MAX_TEAMS, type SbAction, type SbState } from './rules';
@@ -7,12 +9,17 @@ import { reduceScoreboard, scoreboardToDisplay, MAX_TEAMS, type SbAction, type S
 export function ScoreboardHost({ room }: { room: string }) {
   const { state, dispatch, undo, canUndo } = useHost<SbState, SbAction>(room, reduceScoreboard, scoreboardToDisplay);
   const [editing, setEditing] = useState<string | null>(null);
+  const [asking, setAsking] = useState(false);
+  const nav = useNavigate();
   if (!state) return <div className="phone"><div className="card">Scoreboard not found on this phone. <Link to="/">Home</Link></div></div>;
 
   return (
     <div className="phone">
       <div className="topbar">
-        <h1>SCOREBOARD</h1>
+        <div className="title-group">
+          <BackButton onBack={() => (state.teams.some((t) => t.score !== 0) ? setAsking(true) : nav('/'))} />
+          <h1>SCOREBOARD</h1>
+        </div>
         <span className="chip">TV code <span className="code">{room}</span></span>
       </div>
       <input className="input" defaultValue={state.title} onBlur={(e) => dispatch({ type: 'title', title: e.target.value })} aria-label="Scoreboard title" />
@@ -55,6 +62,18 @@ export function ScoreboardHost({ room }: { room: string }) {
         <ConfirmButton onConfirm={() => dispatch({ type: 'reset' })} confirmLabel="Tap again: scores to 0">Reset scores</ConfirmButton>
         <Link to="/" className="btn ghost small" style={{ display: 'grid', placeItems: 'center', textDecoration: 'none' }}>Home</Link>
       </div>
+      {asking && (
+        <Modal
+          title="Leave the scoreboard?"
+          onClose={() => setAsking(false)}
+          actions={[
+            { label: 'Stay here', kind: 'primary', onClick: () => setAsking(false), testId: 'keep-playing' },
+            { label: 'Leave (scores are saved)', kind: 'ghost', testId: 'exit-resume', onClick: () => nav('/') },
+          ]}
+        >
+          The scores are kept. Tap <b>Resume game</b> on the home screen to come back.
+        </Modal>
+      )}
     </div>
   );
 }

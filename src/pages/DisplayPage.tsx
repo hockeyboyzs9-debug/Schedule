@@ -6,6 +6,8 @@ import { cleanRoomCode, isRoomCode } from '../engine/room';
 import { unlockAudio } from '../engine/sound';
 import { ARTIFACT, DEMO } from '../engine/mode';
 import { useCurrentRoom } from '../engine/liveRoom';
+import { BackButton } from '../ui/BackButton';
+import { Modal } from '../ui/Modal';
 import { CrowdDisplay } from '../games/crowd-says/Display';
 import { ScoreboardDisplay } from '../games/scoreboard/Display';
 import type { DisplayView } from '../games/crowd-says/rules';
@@ -29,6 +31,7 @@ export function CodeEntry() {
   }, [code, nav]);
   return (
     <Stage>
+      {!DEMO && <BackButton tv to="/" label="Home" />}
       <div className="tv-center" onClick={() => input.current?.focus()}>
         <div className="tv-logo" style={{ fontSize: 130 }}>GAME STUDIO</div>
         <div className="tv-sub">Enter the code shown on the host's phone</div>
@@ -68,6 +71,7 @@ export function DisplayPage() {
   if (!started) {
     return (
       <Stage>
+        {!DEMO && <BackButton tv to="/display" />}
         <div className="tv-center">
           <div className="tv-logo" style={{ fontSize: 130 }}>GAME STUDIO</div>
           <div className="tv-sub">Room <span className="code" style={{ fontSize: 64 }}>{room}</span></div>
@@ -93,6 +97,9 @@ export function DisplayPage() {
 
 function LiveDisplay({ room }: { room: string }) {
   const { snap, status, clockOffset } = useDisplay(room);
+  const nav = useNavigate();
+  const [leaving, setLeaving] = useState(false);
+  const showBack = useAutoShow();
   useEffect(() => {
     // Keep the TV awake where supported (Fire TV: also set screensaver to Never).
     let lock: { release: () => Promise<void> } | null = null;
@@ -113,6 +120,46 @@ function LiveDisplay({ room }: { room: string }) {
       {snap?.gameId === 'crowd-says' && <CrowdDisplay view={snap.display as DisplayView} room={room} offset={clockOffset} />}
       {snap?.gameId === 'scoreboard' && <ScoreboardDisplay view={snap.display as SbState} room={room} />}
       {status === 'reconnecting' && <div className="status-dot bad">Reconnecting…</div>}
+      {!DEMO && (showBack || !snap) && !leaving && <BackButton tv className={snap ? "in-game" : ""} label="Exit" onBack={() => setLeaving(true)} />}
+      {leaving && (
+        <Modal
+          tv
+          title="Leave the TV screen?"
+          onClose={() => setLeaving(false)}
+          actions={[
+            { label: 'Stay on the game', kind: 'primary', onClick: () => setLeaving(false), testId: 'tv-stay' },
+            { label: 'Leave', kind: 'ghost', testId: 'tv-leave', onClick: () => nav('/display') },
+          ]}
+        >
+          The game keeps going on the host's phone. You can rejoin any time.
+        </Modal>
+      )}
     </Stage>
   );
+}
+
+/**
+ * The TV's Exit button stays hidden during play so it doesn't cover the game.
+ * Any remote button, key or mouse move shows it for a few seconds.
+ */
+function useAutoShow(ms = 4000): boolean {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout> | null = null;
+    const poke = () => {
+      setShow(true);
+      if (t) clearTimeout(t);
+      t = setTimeout(() => setShow(false), ms);
+    };
+    window.addEventListener('keydown', poke);
+    window.addEventListener('mousemove', poke);
+    window.addEventListener('pointerdown', poke);
+    return () => {
+      if (t) clearTimeout(t);
+      window.removeEventListener('keydown', poke);
+      window.removeEventListener('mousemove', poke);
+      window.removeEventListener('pointerdown', poke);
+    };
+  }, [ms]);
+  return show;
 }

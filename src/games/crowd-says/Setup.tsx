@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { createRoom } from '../../engine/hostStore';
+import { BackButton } from '../../ui/BackButton';
 import { dealBoards, usePacks } from './packs';
 import { createGame, DEFAULT_SETTINGS, type Settings } from './rules';
 
@@ -56,8 +57,7 @@ export function CrowdSetup() {
   return (
     <div className="phone">
       <div className="topbar">
-        <h1>CROWD SAYS</h1>
-        <Link to="/" className="chip">← Home</Link>
+        <div className="title-group"><BackButton /><h1>CROWD SAYS</h1></div>
       </div>
 
       <div className="card stack">

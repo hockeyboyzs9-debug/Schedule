@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { BackButton } from '../../ui/BackButton';
 import { buildPrompt } from './prompt';
 import { parsePack, type ParsedPack } from './parsePack';
 import { deleteUserPack, exportPack, saveUserPack, usePacks } from './packs';
@@ -48,8 +48,7 @@ export function BoardsPage() {
   return (
     <div className="phone">
       <div className="topbar">
-        <h1>ADD BOARDS</h1>
-        <Link to="/" className="chip">← Home</Link>
+        <div className="title-group"><BackButton /><h1>ADD BOARDS</h1></div>
       </div>
 
       <div className="card stack">
