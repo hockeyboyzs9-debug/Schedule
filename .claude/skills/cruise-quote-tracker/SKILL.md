@@ -33,9 +33,22 @@ Parse the user's text into a record and append it to `cruise-tracker/quotes.json
   "quoted_on": "2026-12-06",
   "client_ref": "Smith",                 // optional, the agent's label
   "status": "active",                    // active | booked | expired | closed
+  "cabin_assignment": "assigned",        // assigned | guarantee
+  "price_components": {                  // what the agent's total contains
+    "insurance": 116.90, "prepaid_gratuities": 0, "onboard_credit": 0,
+    "addons": {"specialty_dining": 60}, "addons_in_total": true
+  },
+  "cruise_fare_to_compare": 2806.00,     // total minus insurance / gratuities / add-ons in it; this is what the website price is compared to
+  "final_payment_due": "2026-10-16",
   "notes": ""
 }
 ```
+
+The user's intake template (client initials, ship, sail date, cabin code + assigned/guarantee, guests with kids' ages,
+total incl. taxes/fees, insurance, prepaid gratuities, OBC, FCC/add-ons/perks, final payment due) maps onto these fields.
+**Always compare the website's cruise fare (incl. taxes/fees) to `cruise_fare_to_compare`**, never to a total that
+contains insurance or add-ons. If `addons_in_total` is unknown, ask. If `final_payment_due` has passed, tell the user
+that cruise lines generally don't reprice after final payment, and track only if they still want to.
 
 Rules:
 - Ask **one short message** only for missing fields that change the price: ship, sail date, cabin type/category,

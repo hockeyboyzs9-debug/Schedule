@@ -1,3 +1,49 @@
 {
-  "quotes": []
+  "quotes": [
+    {
+      "id": "ncl-bliss-20270213-ia",
+      "line": "ncl",
+      "ship": "Norwegian Bliss",
+      "sail_date": "2027-02-13",
+      "nights": null,
+      "departure_port": null,
+      "itinerary": null,
+      "cabin_type": "Inside",
+      "category_code": "IA",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": 10,
+          "type": "child"
+        }
+      ],
+      "residency": null,
+      "discounts": [],
+      "quoted_price": 2922.9,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 116.9,
+        "prepaid_gratuities": 0,
+        "onboard_credit": 0,
+        "addons": {
+          "specialty_dining": 60,
+          "open_bar": 228,
+          "soda_package": 100
+        },
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": null,
+      "final_payment_due": "2026-10-16",
+      "quoted_on": null,
+      "client_ref": "JS",
+      "status": "active",
+      "notes": "Cabin type inferred from code IA (NCL inside category) - confirm. Final payment date already passed (2026-10-16)."
+    }
+  ]
 }
