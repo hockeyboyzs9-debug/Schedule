@@ -16,7 +16,9 @@ The owner is a travel agent. They type a cruise quote in chat; Claude stores it 
   as a backup only; the "Schedule" cloud environment still allows the NCL/RC hosts.
 - **Repairs:** when a site changes and a navigator breaks, the repair skill **proposes** a fix in `proposals/`;
   the owner approves before the navigator skill is edited.
-- **Quote input:** typed in chat.
+- **Quote input:** typed in chat, or rows from the owner's tracker sheet (CSV) via `scripts/import-csv.cjs`.
+- **Skill learning (2026-12-06):** while checking, Claude adds what it learns about each site (quirks, fixes, troubleshooting)
+  straight into the navigator skills. Repairs after a *site change* still go through propose → approve.
 - **Pace:** a few checks per quote per week, browsing at a human pace. No bulk scraping.
 
 ## Files
@@ -24,10 +26,12 @@ The owner is a travel agent. They type a cruise quote in chat; Claude stores it 
 - `history/<quote-id>.csv` — one row per check.
 - `screenshots/` — proof image per check (`<quote-id>_<YYYY-MM-DD>.png`). Not committed to git (see `.gitignore`); prune ones older than 60 days.
 - `proposals/` — repair drafts waiting for approval.
+- `scripts/import-csv.cjs` — import rows from the owner's sheet (`--rows 0,1`, `--dry-run`).
 - `scripts/ncl-check.cjs` — backup NCL check for a cloud session (`NODE_PATH=$(npm root -g) node cruise-tracker/scripts/ncl-check.cjs <quote-id>`).
 
 **Comparing prices:** the tracker compares the site's **fare + taxes/fees** to the quote's `cruise_fare_to_compare`
-(total paid − insurance − add-ons in the total). NCL's own "Total" also includes Free at Sea perk charges, so it's reported
+(total paid − insurance − add-ons in the total). When a quote's comparable total keeps NCL beverage/dining packages
+(`compare_basis: "fare_plus_taxes_plus_perk_charges"`), those Free at Sea charges are added to the site price first. NCL's own "Total" also includes Free at Sea perk charges, so it's reported
 separately, never compared directly.
 
 ## Skills (in `/.claude/skills/`)
@@ -42,8 +46,10 @@ separately, never compared directly.
 ## Status
 - [x] Skills, data files (2026-12-06).
 - [x] NCL flow, URLs and price data mapped (cloud browser); first price for JS · Bliss · IA: $2,718 vs $2,418 quoted (+$300).
+- [x] Sheet import (2026-12-06): KN · Utopia 4D and JO · Aura BF added. Aura BF checked: $3,977 vs $4,532.10 (−$555.10).
+      KN not checkable from the cloud (RC block page).
 - [ ] First run in the owner's Chrome: confirm the `ncl-navigator` landmarks, mark it verified.
-- [ ] Map Royal Caribbean in Chrome (needs a sample RC quote).
+- [ ] Map Royal Caribbean in Chrome (sample quote ready: `rc-utopia-20270628-4d`, KN).
 - [ ] Repair-skill drill (corrupt one landmark in a copy of a navigator, confirm a correct proposal).
 - [ ] Scheduled checks (e.g. Mon/Wed/Fri) as a scheduled task in the Claude desktop app on the owner's computer
       (computer on, Chrome open).

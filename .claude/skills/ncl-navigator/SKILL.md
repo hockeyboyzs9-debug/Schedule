@@ -10,7 +10,7 @@ the first browser step. Work in a new tab, one quote at a time, at a normal pace
 (e.g. a cloud session), say so and stop. Never guess a price.
 
 **Last verified:** site flow, URLs and price data mapped 2026-12-06 (Norwegian Bliss, Feb 13 2027, IA) with a cloud
-browser. **Not yet walked in the user's Chrome**: on the first Chrome run, confirm each landmark below, fix anything
+browser; Balcony path verified 2026-12-06 (Norwegian Aura, Jul 29 2028, BF, cloud backup script). **Not yet walked in the user's Chrome**: on the first Chrome run, confirm each landmark below, fix anything
 that differs, and set "verified in Chrome: <date>" here.
 
 ## Input
@@ -39,14 +39,27 @@ If a landmark and its fallback both fail: stop, screenshot, return `status: "bro
      underlined; heading "Your Staterooms & Offers"; **How Many Guests?** with −/+ (check it shows N guests);
      **Stateroom Type** tiles ("Inside From $1,319", "Oceanview…", "Balcony…", "Club Balcony Suite…", "The Haven");
      **Stateroom Category** cards. Allow ~10 s: grey placeholders appear first.
-4. **Pick the type and category card.** Click the type tile (Inside / Oceanview / Balcony / …). Cards show title,
+4. **Pick the type and category card.** Click the type tile (Inside / Oceanview / Balcony / …).
+   - The page **always opens on the Inside tile**. Only the selected tile's cards are in the page, so for any non-Inside
+     quote you must click the tile first or there is no "Select" for the right card (broke the Aura BF check once).
+   - Tile labels (2026-12-06): **Studio, Inside, Oceanview, Balcony, Club Balcony Suite, Suite, The Haven**; API type codes
+     STUDIO, INSIDE, OCEANVIEW, BALCONY, MINISUITE, SUITE, HAVEN. Each tile shows the label and "From $X" on two lines.
+   - Tiles are `nds-chip` divs inside a swiper carousel, not buttons: a normal locator click hangs ("waiting for element to
+     be stable") and a JavaScript `.click()` does nothing. A **real mouse click** on the label's centre works. In Chrome,
+     clicking the tile by its screen position works the same way. The row scrolls sideways (‹ › arrows) on narrow windows. Cards show title,
    price "Per Person", "Up to N Guests", **Select**. Which card holds which code (Bliss): **Inside** = IA/IB/IF,
-   **Guarantee Inside** = IX, **Family Inside** = I4, **Solo Inside** = IT. For other ships/types, "More Details" lists the codes.
+   **Guarantee Inside** = IX, **Family Inside** = I4, **Solo Inside** = IT. Aura Balcony tile: **Aft-Facing Balcony** = B1,
+   **Balcony** = BF/BB/BA, **Guarantee Balcony** = BX, **Solo Balcony** = BT, **Family Balcony** = B4. Pattern: the plain card
+   (named like the tile) holds the ordinary codes; "Guarantee …" = X code; "Solo …" = T; "Family …" = 4. For other ships/types,
+   "More Details" lists the codes, and the stateroom page's own `stateroom-types-availability` response maps every card
+   title → `categoryIds` (the steadiest way to find the card).
+   - Card titles can start with the same word ("Aft-Facing Balcony" vs "Balcony"): match the **whole** title.
    - A "Not Available"/"Sold Out" badge on the card for the quote's code → `status: "sold_out"`.
 5. **Select.** Click **Select** on that card. The right-hand box then shows the stateroom, "Free at Sea™ Added",
    **View Guest Breakdown**, "Total $X Per Stateroom — Includes taxes, fees and port expenses".
    - Note: Select picks the *cheapest* code in the card (for "Inside" usually the guarantee **IF**), not necessarily
-     the quote's code.
+     the quote's code. It also assigns an "Our choice" cabin number (e.g. Balcony #9878, Deck 9, Middle); that number
+     won't match the client's cabin and doesn't change the category price.
 6. **Price the exact code.** Either:
    - **UI:** "Choose From Deck Plan" → pick a cabin in the quote's category, then read the box; _UI path not yet verified_; or
    - **In-page request (verified):** with the JavaScript tool, capture the page's own `POST /api/vacation-builder/price-summary`
@@ -59,7 +72,11 @@ If a landmark and its fallback both fail: stop, screenshot, return `status: "bro
      excursion credit). Included but not free: they're in the site's Total.
    - **Gov. Taxes, Fees and Port Expenses.**
    - **Total** = fare + Free at Sea charges + taxes.
-   - Return `fare_plus_taxes` = fare + taxes. **That** is compared with the quote's `cruise_fare_to_compare`.
+   - Return `fare_plus_taxes` = fare + taxes.
+   - Build `compare_price` the same way the quote's comparable total was built (`compare_basis` on the quote):
+     `fare_plus_taxes` (default), or `fare_plus_taxes_plus_perk_charges` = fare + taxes + the Free at Sea charges listed in
+     `perk_charges_in_compare` (e.g. `["beverage","dining"]` → "Unlimited Open Bar" + "Specialty Dining"). Compare
+     `compare_price` with `cruise_fare_to_compare`.
 8. **Screenshot** the box (and breakdown) to `cruise-tracker/screenshots/<quote-id>_<YYYY-MM-DD>.png` if the tools allow
    saving; otherwise describe what it showed in the history notes.
    Do **not** click Continue into guest details, log in, or go near payment.
@@ -72,6 +89,26 @@ The result object in `cruise-quote-tracker` §2.
   kids get a soda package instead of open bar later in booking (perk charges differ, fare doesn't).
 - No residency question for US visitors; prices are USD.
 - Promos rotate with countdown banners; report a new promo even if the price didn't move.
-- Reference result (2026-12-06, Bliss Feb 13 2027, IA, 2 guests): fare $2,178 (was $4,356), taxes $540,
-  Free at Sea $576, Total $3,294.
-- Backup only: `cruise-tracker/scripts/ncl-check.cjs` does steps 1–7 headless in a cloud session (needs the NCL hosts allowed).
+- Reference results (2026-12-06, 2 guests):
+  - Bliss Feb 13 2027, IA: fare $2,178 (was $4,356), taxes $540, Free at Sea $576, Total $3,294.
+  - Aura Jul 29 2028, BF (7-night Miami round trip, itinerary `AURA7MIAPOPSTTTOVNPIMIA`, package `26861893`): fare $2,958
+    (was $5,916), taxes $500, open bar $399 ($199.50/guest), specialty dining $120, Wi-Fi and excursion credit $0, Total $3,977.
+- Open-bar charge differs by ship/length (Bliss 8-night $228/guest, Aura 7-night $199.50/guest): never reuse a number
+  from another sailing.
+- Ship codes: the ship name's last word in capitals worked for BLISS and AURA. New ships may not be in search until
+  they open for sale.
+
+## Troubleshooting (try these before calling `ncl-skill-repair`)
+| What you see | Likely cause | Do this |
+|---|---|---|
+| No "Select" on the card you want | Wrong Stateroom Type tile is selected (page starts on Inside) | Click the quote's type tile (real mouse click), wait ~3 s, look again |
+| Click on a tile hangs / does nothing | Carousel chip, not a button | Mouse click at the label's centre; scroll the tile row with › if it's off-screen |
+| Grey boxes, no prices | Still loading | Wait 10 s; reload once |
+| `stateroom-types-availability` never arrives | Page opened without the site's cookies | Open `/vacations?ships=<CODE>` first, then the deep link |
+| Card shows "Not Available" / "Sold Out" | Category closed for this sailing | Report `sold_out`, not broken |
+| price-summary HTTP 4xx | Hand-built request body | Reuse the body the page itself sent after "Select", change only `pricedCategoryCode` / `stateroomTypeCode` |
+| Sailing date missing | New ship or itinerary not on sale yet, or wrong ship code | Page through all itineraries (offset 12, 24…); then report `sailing_not_found` |
+Only when none of these explains it is it a site change → `ncl-skill-repair`.
+
+## Backup
+- `cruise-tracker/scripts/ncl-check.cjs` does steps 1–7 headless in a cloud session (needs the NCL hosts allowed).

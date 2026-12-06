@@ -21,6 +21,7 @@ const out = (o) => { console.log(JSON.stringify(o, null, 2)); process.exit(0); }
   const raw = path.join(ROOT, 'screenshots', `${id}_${today}.json`);
   const result = { quote_id: id, checked_at: new Date().toISOString(), status: 'broken', currency: 'USD',
     category_code: q.category_code, screenshot: path.relative(path.resolve(ROOT, '..'), shot), broken_step: null, notes: '' };
+  let step = 0; // last step reached, for error reports
   const fail = (step, msg) => { result.broken_step = step; result.notes = msg; out(result); };
 
   const browser = await chromium.launch();
@@ -32,11 +33,13 @@ const out = (o) => { console.log(JSON.stringify(o, null, 2)); process.exit(0); }
   }, [url, body]);
 
   try {
+    step = 1;
     // Step 1: open the ship's search page (also gets the site's bot-check cookies).
     await p.goto(`https://www.ncl.com/vacations?ships=${shipCode}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await p.waitForTimeout(5000);
     if (!/NCL|Norwegian/i.test(await p.title())) return fail(1, 'Search page did not load (title: ' + (await p.title()) + ')');
 
+    step = 2;
     // Step 2: list the ship's itineraries, then find the sailing date in each one's sailings.
     let codes = [];
     for (let off = 0; off < 120; off += 12) {
@@ -59,6 +62,7 @@ const out = (o) => { console.log(JSON.stringify(o, null, 2)); process.exit(0); }
     const pkg = hit.sailing.packageId;
     result.itinerary_code = hit.code; result.package_id = pkg;
 
+    step = 3;
     // Step 3: open the Staterooms & Offers page for that sailing.
     let availability = null, uiPriceBody = null;
     p.on('response', async (r) => { if (r.url().includes('/stateroom-types-availability')) { try { availability = await r.json(); } catch {} } });
@@ -68,6 +72,7 @@ const out = (o) => { console.log(JSON.stringify(o, null, 2)); process.exit(0); }
     await p.waitForTimeout(3000);
     if (!availability) return fail(3, 'stateroom page loaded no availability data');
 
+    step = 4;
     // Step 4: find the cabin card that holds the category, check availability.
     let card = null, typeCode = null;
     for (const t of availability.results[0].result.stateroomTypesPricing)
@@ -80,6 +85,29 @@ const out = (o) => { console.log(JSON.stringify(o, null, 2)); process.exit(0); }
     if (!card) return fail(4, `category ${q.category_code} not listed for this sailing`);
     if (!card.available || card.soldOut) { result.status = 'sold_out'; result.notes = `${q.category_code} (${card.title}) not available`; await p.screenshot({ path: shot }); await browser.close(); return out(result); }
 
+    step = 4;
+    // Step 4b: the page opens on the Inside tab; click the quote's Stateroom Type tile so its cards (and Select buttons) show.
+    // Tile text is "<Label> From $X" (labels seen 2026-12-06: Inside, Oceanview, Balcony, Club Balcony Suite, Suite, The Haven, Studio).
+    const TYPE_LABEL = { STUDIO: 'Studio', INSIDE: 'Inside', OCEANVIEW: 'Oceanview', BALCONY: 'Balcony', MINISUITE: 'Club Balcony Suite', SUITE: 'Suite', HAVEN: 'The Haven' };
+    const label = TYPE_LABEL[typeCode];
+    if (!label) return fail(4, `unknown stateroom type code ${typeCode} — add its tile label to TYPE_LABEL`);
+    // The label and "From $X" are separate text nodes, so match the exact label, then keep the one whose
+    // nearby parent also shows "From $" (a category card can carry the same title, e.g. "Inside").
+    const labels = p.getByText(label, { exact: true });
+    let tile = null;
+    for (let i = 0; i < (await labels.count()); i++) {
+      const isTile = await labels.nth(i).evaluate((e) => { let a = e; for (let k = 0; k < 3 && a; k++, a = a.parentElement) if (/From\s*\$/.test(a.textContent) && a.textContent.length < 60) return true; return false; });
+      if (isTile && (await labels.nth(i).isVisible())) { tile = labels.nth(i); break; }
+    }
+    if (!tile) return fail(4, `no "${label} / From $…" Stateroom Type tile`);
+    // Tiles are "nds-chip" divs in a swiper carousel (not buttons): locator.click() waits forever for the carousel to be
+    // "stable" and a JS .click() does nothing, so do a real mouse click on the label's centre.
+    await tile.scrollIntoViewIfNeeded().catch(() => {});
+    const bb = await tile.boundingBox();
+    await p.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2);
+    await p.waitForTimeout(3000);
+
+    step = 5;
     // Step 5: click "Select" on that card like a person, so the site builds its own price request (with today's default offers).
     const sel = p.getByText('Select', { exact: true });
     let clicked = false;
@@ -92,6 +120,7 @@ const out = (o) => { console.log(JSON.stringify(o, null, 2)); process.exit(0); }
     await p.screenshot({ path: shot });
     if (!uiPriceBody) return fail(5, 'clicking Select did not request a price summary');
 
+    step = 6;
     // Step 6: re-ask the same price summary for the exact category code.
     uiPriceBody.stateroomFilters[0].pricedCategoryCode = q.category_code;
     uiPriceBody.stateroomFilters[0].stateroomTypeCode = typeCode;
@@ -115,8 +144,17 @@ const out = (o) => { console.log(JSON.stringify(o, null, 2)); process.exit(0); }
       promo_text: (g('STATEROOM')?.priceItems || []).filter((i) => !i.strikethrough).map((i) => i.title).join(', '),
       notes: 'Ages are not applied at this step on ncl.com; priced for ' + nGuests + ' guests in ' + q.category_code + '. Screenshot shows the card page.',
     });
+    // Build the number to compare the same way the quote's comparable total was built (quote.compare_basis).
+    const PERK_MATCH = { beverage: /bar|beverage/i, dining: /dining/i, wifi: /wi-?fi/i, excursion: /excursion/i };
+    const want = q.compare_basis === 'fare_plus_taxes_plus_perk_charges' ? q.perk_charges_in_compare || [] : [];
+    const perkAdd = perks.filter((x) => want.some((w) => PERK_MATCH[w]?.test(x.title))).reduce((s, x) => s + (x.total || 0), 0);
+    result.compare_basis = q.compare_basis || 'fare_plus_taxes';
+    result.compare_price = Math.round((fare + taxes + perkAdd) * 100) / 100;
+    result.quote_compare = q.cruise_fare_to_compare;
+    result.change = q.cruise_fare_to_compare != null ? Math.round((result.compare_price - q.cruise_fare_to_compare) * 100) / 100 : null;
   } catch (e) {
-    return fail(result.broken_step || 0, 'error: ' + e.message.split('\n')[0]);
+    await p.screenshot({ path: shot }).catch(() => {});
+    return fail(result.broken_step || step, 'error: ' + e.message.split('\n').slice(0, 6).join(' | '));
   } finally {
     await browser.close().catch(() => {});
   }

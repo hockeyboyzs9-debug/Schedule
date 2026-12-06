@@ -7,7 +7,8 @@ description: Track cruise quotes for a travel agent and re-check their public pr
 
 Project folder: `cruise-tracker/` (read its `CLAUDE.md` first). Checks run in the user's **own Chrome via the Claude in
 Chrome extension** — read `anthropic-skills:chrome-browser` before the first browser step. If the Chrome tools aren't
-available in this session (e.g. a cloud session), say so and stop; never invent or estimate a price.
+available in this session (e.g. a cloud session), say so; NCL can still run with the backup script
+`cruise-tracker/scripts/ncl-check.cjs` (Royal Caribbean blocks cloud browsers). Never invent or estimate a price.
 
 ## 1. Add a quote
 Parse the user's text into a record and append it to `cruise-tracker/quotes.json` → `quotes[]`:
@@ -50,6 +51,24 @@ total incl. taxes/fees, insurance, prepaid gratuities, OBC, FCC/add-ons/perks, f
 contains insurance or add-ons. If `addons_in_total` is unknown, ask. If `final_payment_due` has passed, tell the user
 that cruise lines generally don't reprice after final payment, and track only if they still want to.
 
+### 1b. Import from the owner's tracker sheet (CSV)
+The owner keeps a sheet ("Cruise Tracker") with these columns: `index, Client ID, Cruise line, Ship, Sail date, Category
+code, Cabin description, Assignment, Adults, Children and ages, Currency, Original total, Insurance, Prepaid gratuities,
+Comparable booking total, Final payment due, Original rate and deposit terms, Original onboard credit, Original perks,
+Eligible targeted offers, Checked date (ET), Official source, Quoted cabin, Verified comparable quote, Potential fare
+savings, Quote promotions, Quoted onboard credit, Quote deposit terms, Repricing eligibility, Status, Separate add-ons,
+Intake notes, Reported new full total, Reported full-price difference, Advisor price breakdown`.
+1. Dry run first: `node cruise-tracker/scripts/import-csv.cjs <file.csv> --rows <index,…> --dry-run` (omit `--rows` for all).
+2. Read every "needs review" line to the user (duplicate rows, add-ons unclear, final payment on/after sail date,
+   comparable total missing, sheet value ≠ tracked value). Then run it without `--dry-run`.
+3. The importer never overwrites a quote already tracked (same line + ship + date + category + client): it refreshes the
+   `sheet` snapshot and reports differences. The `sheet` block holds the owner's earlier checks; they are not our history.
+4. `compare_basis`: the sheet's "Comparable booking total" is what we compare to. If its intake notes say it **retains**
+   NCL beverage/dining packages, the importer sets `compare_basis: "fare_plus_taxes_plus_perk_charges"` and
+   `perk_charges_in_compare: ["beverage","dining"]`, so the site price is built the same way.
+A new row with the same columns, pasted in chat, goes through the same script (save it to the scratchpad as CSV with the
+header row first).
+
 Rules:
 - Ask **one short message** only for missing fields that change the price: ship, sail date, cabin type/category,
   number and ages of guests, residency, whether the price is per person or total and with or without taxes.
@@ -68,11 +87,16 @@ For each `active` quote (or the ones the user named):
     "category_code": "4D", "promo_text": "60% off 2nd guest", "screenshot": "cruise-tracker/screenshots/<id>_<date>.png",
     "broken_step": null, "notes": ""}
    ```
-3. Compare `fare_plus_taxes` with the quote's `cruise_fare_to_compare`. Convert to the quote's basis (total vs per person, with/without taxes) before comparing. If the site's basis
+3. Compare `compare_price` (built per the quote's `compare_basis`; equals `fare_plus_taxes` by default) with the quote's
+   `cruise_fare_to_compare`. Convert to the quote's basis (total vs per person, with/without taxes) before comparing. If the site's basis
    can't be matched (e.g. taxes not shown), say so in notes and compare like with like only.
 4. Append a row to `cruise-tracker/history/<id>.csv` (create with header if missing):
    `checked_at,status,price_found,quoted_price,change,change_pct,promo_text,screenshot,notes`
-5. If `status` is `broken`: stop checking that line, call its repair skill (`ncl-skill-repair` /
+5. `blocked` (a bot-block or "ON VACATION" page, captcha, access denied) is **not** `broken`: log it, don't repair,
+   tell the user where it can run instead.
+   Before calling a repair skill, work through the navigator's **Troubleshooting** table; when a fix is found that way,
+   add the lesson to the navigator's "Known quirks"/"Troubleshooting" (the owner asked for this) and mention it in the report.
+6. If `status` is still `broken`: stop checking that line, call its repair skill (`ncl-skill-repair` /
    `royal-caribbean-skill-repair`) with the quote and the navigator's failure report. Continue with the other line.
 
 Pace: one quote at a time, no parallel tabs, a few seconds between pages. Don't re-check a quote more than once a day
@@ -88,6 +112,9 @@ Lead with drops. Plain-language table:
 - `sold_out` → "Category 4D no longer available" (not a price change).
 - `sailing_not_found` → "Sailing not found — check date/ship" (not a price change).
 - `broken` → "Couldn't check — site changed; repair proposal in `cruise-tracker/proposals/…`".
+- `blocked` → "Couldn't check from here — run in Chrome".
+- Also check the quote's own arithmetic (total − insurance − add-ons = comparable) and the advisor's reported numbers
+  in the `sheet` block; point out anything that doesn't add up or differs from the public price.
 - Mention promo changes even when the price didn't move (a new perk can be worth repricing for).
 - Remind: repricing rules and final-payment deadlines are set by the cruise line; the tracker only reports public prices.
 

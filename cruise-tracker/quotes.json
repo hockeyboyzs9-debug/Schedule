@@ -38,7 +38,7 @@
         },
         "addons_in_total": true
       },
-      "cruise_fare_to_compare": 2418.0,
+      "cruise_fare_to_compare": 2418,
       "final_payment_due": "2026-10-16",
       "quoted_on": null,
       "client_ref": "JS",
@@ -47,6 +47,130 @@
       "ship_code": "BLISS",
       "itinerary_code": "BLISS8NYCPCVNPINASNYC",
       "package_id": "23392389"
+    },
+    {
+      "id": "rc-utopia-20270628-4d",
+      "line": "royal-caribbean",
+      "ship": "Utopia of the Seas",
+      "sail_date": "2027-06-28",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Ocean View Balcony",
+      "category_code": "4D",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        }
+      ],
+      "residency": null,
+      "discounts": [],
+      "quoted_price": 2838.96,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 218,
+        "prepaid_gratuities": 0,
+        "onboard_credit": 50,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 2620.96,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-04-14",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "KN",
+      "status": "active",
+      "notes": "",
+      "sheet": {
+        "index": "0",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Location",
+        "quoted_cabin": "6708",
+        "verified_comparable": 2620.96,
+        "potential_savings": 0,
+        "promotions": "60% Off Second Guest; Last Chance Cyber Sale",
+        "quoted_obc": "None shown",
+        "status": "Red; no fare drop",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      }
+    },
+    {
+      "id": "ncl-aura-20280729-bf",
+      "line": "ncl",
+      "ship": "Norwegian Aura",
+      "sail_date": "2028-07-29",
+      "nights": 7,
+      "departure_port": "Miami",
+      "cabin_type": "Balcony",
+      "category_code": "BF",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        }
+      ],
+      "residency": null,
+      "discounts": [],
+      "quoted_price": 5531.42,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 401.32,
+        "prepaid_gratuities": 0,
+        "onboard_credit": null,
+        "perks": "Free at Sea beverage and specialty dining packages included",
+        "addons": {
+          "text": "Vibe Beach Club: 598.00"
+        },
+        "addons_in_total": true
+      },
+      "cruise_fare_to_compare": 4532.1,
+      "compare_basis": "fare_plus_taxes_plus_perk_charges",
+      "perk_charges_in_compare": [
+        "beverage",
+        "dining"
+      ],
+      "final_payment_due": "2028-03-31",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "JO",
+      "status": "active",
+      "notes": "Vibe Beach Club and the Free at Sea beverage and dining packages were included in the stated total. Comparable total excludes Vibe Beach Club and insurance and retains beverage and dining.",
+      "sheet": {
+        "index": "1",
+        "checked": "2026-12-05",
+        "source": "Norwegian Cruise Line Vacation Builder",
+        "quoted_cabin": "9882",
+        "verified_comparable": 3977,
+        "potential_savings": 555.1,
+        "promotions": "50% Off All Cruises; 2-For-1 Deposits; Free at Sea beverage, specialty dining, Wi-Fi and shore excursion credit",
+        "quoted_obc": "100.00 USD",
+        "status": "Yellow; check applied advisor fare first",
+        "advisor_new_total": 4758.1,
+        "advisor_difference": 773.32,
+        "advisor_breakdown": "Screenshot: comparable total 3829.10; travel protection 331.00; Vibe Beach Club 598.00; 100.00 onboard credit and -100.00 reversal offset on the invoice; guest onboard credit availability unconfirmed."
+      },
+      "ship_code": "AURA",
+      "itinerary_code": "AURA7MIAPOPSTTTOVNPIMIA",
+      "package_id": "26861893"
     }
   ]
 }

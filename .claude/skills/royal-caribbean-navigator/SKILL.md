@@ -11,8 +11,22 @@ Read `anthropic-skills:chrome-browser` before the first browser step. Work in a 
 Tip from mapping NCL: the page's own data requests (readable with the JavaScript tool) give exact category prices and
 are steadier than visual layout.
 
-Note (2026-12-06): a cloud browser got only a static "ON VACATION" page from royalcaribbean.com (cloud visitors
-blocked). A normal home browser is expected to work; if Chrome sees that page too, it's real maintenance — retry later.
+Note (2026-12-06, seen twice that day): a cloud browser gets only a static "OOPS... LOOKS LIKE ROYALCARIBBEAN.COM IS ON
+VACATION" page (HTTP 200, title "Royal Caribbean Cruises") — cloud visitors are blocked. Don't retry it from the cloud and
+don't try to get around it: record `status: "blocked"` in history (not `broken`, no repair) and run the check in the owner's
+Chrome. If Chrome sees that page too, it's real maintenance — retry later.
+
+## What the owner's own checks show (from their tracker sheet, 2026-12-05 — not yet walked by Claude)
+These come from the owner's sheet notes. Use them as hints and confirm each on the first Chrome run:
+- Path: the **US booking flow** → **Room Selection** (stateroom type/category) → **Room Location** (pick a cabin
+  number, e.g. 6708) → **Add-ons**. The price for an exact category is read at Room Location.
+- Royal Caribbean prices guests **aged 13+ as adults** in the public quote; enter children's real ages.
+- The exact category may **not be offered for the booked number of guests** — the public flow can show only a guarantee
+  for that type (e.g. "Ocean View Balcony guarantee" instead of 5D). Report that as `sold_out` with a note
+  "exact code not offered for N guests", not as a price.
+- Promos show in the pricing summary: "60% Off Second Guest", "3rd & 4th Guests Sail Free", named sales ("Last Chance
+  Cyber Sale"); onboard credit offers ("$50 OBC") appear separately — record them in `promo_text`.
+- Guarantee categories have X/Y/Q-style codes (e.g. XQ = Ocean View Balcony Quad Guarantee).
 
 ## Input
 A quote record from `cruise-tracker/quotes.json` (`line: "royal-caribbean"`).
