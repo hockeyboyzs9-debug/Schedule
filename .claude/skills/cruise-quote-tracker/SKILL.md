@@ -6,8 +6,9 @@ description: Track cruise quotes for a travel agent and re-check their public pr
 # Cruise quote tracker
 
 Project folder: `cruise-tracker/` (read its `CLAUDE.md` first). Checks run in the user's **own Chrome via the Claude in
-Chrome extension** — read `anthropic-skills:chrome-browser` before the first browser step. If the Chrome tools aren't
-available in this session (e.g. a cloud session), say so; NCL can still run with the backup script
+Chrome extension** — read `anthropic-skills:chrome-browser` before the first browser step. The Claude in Chrome **side
+panel** counts: its `mcp__claude-device__chrome_*` tools work even when the session itself runs in the cloud. If no Chrome
+tools are available, say so; NCL can still run with the backup script
 `cruise-tracker/scripts/ncl-check.cjs` (Royal Caribbean blocks cloud browsers). Never invent or estimate a price.
 
 ## 1. Add a quote
@@ -25,7 +26,7 @@ Parse the user's text into a record and append it to `cruise-tracker/quotes.json
   "cabin_type": "Balcony",               // Inside | Oceanview | Balcony | Suite | Haven/Suite class etc.
   "category_code": "4D",                 // exact code if known; null if the quote was "cheapest balcony"
   "guests": [{"age": 40}, {"age": 38}],
-  "residency": "FL",                     // state/country; affects price
+  "residency": "MA",                     // state/country; affects price. Default MA (owner rule)
   "discounts": [],                       // e.g. "senior", "military", "loyalty:Diamond" — only if the quote used them
   "quoted_price": 4310.00,
   "price_basis": "total",                // "total" | "per_person"
@@ -71,8 +72,11 @@ header row first).
 
 Rules:
 - Ask **one short message** only for missing fields that change the price: ship, sail date, cabin type/category,
-  number and ages of guests, residency, whether the price is per person or total and with or without taxes.
-  Sensible defaults to state (not ask): 2 adults, USD, the user's usual residency once known.
+  number and ages of guests, whether the price is per person or total and with or without taxes.
+  Sensible defaults to state (not ask): 2 adults, USD, **residency Massachusetts (MA)**.
+- **Residency rule (owner, 2026-12-06): always use Massachusetts unless the owner states another state for that quote.**
+  A quote with no residency gets `"MA"`; set it on every site that asks (Royal Caribbean's "State/province of residency").
+  Only an explicit state from the owner overrides it.
 - Echo the stored quote back as one line so the user can spot a mistake.
 - Mark quotes `expired` automatically once `sail_date` has passed.
 
@@ -101,6 +105,20 @@ For each `active` quote (or the ones the user named):
 
 Pace: one quote at a time, no parallel tabs, a few seconds between pages. Don't re-check a quote more than once a day
 unless the user asks.
+
+## 2b. Double-check every quote (owner asked, 2026-12-06)
+Before reporting a price, confirm it is the same trip the client booked:
+- Ship, sail date **and** weekday/length/port match (Royal Caribbean drawer: "Sunday, Mar 7 – Sunday, Mar 14, 2027").
+- Party priced as the cruise line counts it (RC: 13+ = adult; NCL: N guests, ages not asked) and residency set (MA default).
+- Exact category code is on screen (RC Room Location badge / list row; NCL price-summary `pricedCategoryCode`), and the
+  client's cabin number if known. If the code isn't offered, report `sold_out` and give the nearest guarantee as a
+  reference price, clearly labelled — never as the client's price.
+- The breakdown adds up (fare − discounts + taxes = total; NCL fare + taxes + listed perk charges = site Total).
+- Compare with the sheet's last check (`sheet.verified_comparable`): a difference means either a real change or a
+  different party/residency/code — say which.
+- Group quotes by sailing + party size: one walk-through covers every client with that sailing and party (e.g. Legend
+  Nov 13 2-adult balcony = RC, ST, VH, LP). Same cabin + same price for two clients → likely duplicate row; say so.
+- Compare the quote's `final_payment_due` with the "Balance due" a new booking shows; flag a mismatch.
 
 ## 3. Report
 Lead with drops. Plain-language table:

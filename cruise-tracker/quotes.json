@@ -46,15 +46,29 @@
       "notes": "Cabin type inferred from code IA (NCL inside category) - confirm. Final payment date already passed (2026-10-16). Agent confirmed add-ons are in the total; standard public pricing (no discounts). Tracking for reference despite passed final payment.",
       "ship_code": "BLISS",
       "itinerary_code": "BLISS8NYCPCVNPINASNYC",
-      "package_id": "23392389"
+      "package_id": "23392389",
+      "sheet": {
+        "index": "19",
+        "checked": "2026-12-06",
+        "source": "Norwegian Vacation Builder",
+        "quoted_cabin": "14401",
+        "verified_comparable": null,
+        "potential_savings": null,
+        "promotions": "Free at Sea",
+        "quoted_obc": null,
+        "status": "Yellow; exact IA confirmed, age-adjusted total estimated",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      }
     },
     {
       "id": "rc-utopia-20270628-4d",
       "line": "royal-caribbean",
       "ship": "Utopia of the Seas",
       "sail_date": "2027-06-28",
-      "nights": null,
-      "departure_port": null,
+      "nights": 4,
+      "departure_port": "Orlando (Port Canaveral)",
       "cabin_type": "Ocean View Balcony",
       "category_code": "4D",
       "cabin_assignment": "assigned",
@@ -68,7 +82,7 @@
           "type": "adult"
         }
       ],
-      "residency": null,
+      "residency": "MA",
       "discounts": [],
       "quoted_price": 2838.96,
       "price_basis": "total",
@@ -90,7 +104,7 @@
       "quoted_on": null,
       "client_ref": "KN",
       "status": "active",
-      "notes": "",
+      "notes": "Residency MA by owner default (2026-12-06). First Chrome check ran with residency blank; re-check with MA set. Quoted $50 OBC not shown in the public flow.",
       "sheet": {
         "index": "0",
         "checked": "2026-12-05",
@@ -104,6 +118,14 @@
         "advisor_new_total": null,
         "advisor_difference": null,
         "advisor_breakdown": null
+      },
+      "itinerary": "4 Night Perfect Day CocoCay & Bahamas Cruise",
+      "rc_booking": {
+        "groupId": "UT04PCN-4069341576",
+        "packageCode": "UT4BH455",
+        "destinationCode": "BAHAM",
+        "shipCode": "UT",
+        "sailDate": "2027-06-28"
       }
     },
     {
@@ -126,7 +148,7 @@
           "type": "adult"
         }
       ],
-      "residency": null,
+      "residency": "MA",
       "discounts": [],
       "quoted_price": 5531.42,
       "price_basis": "total",
@@ -171,6 +193,1218 @@
       "ship_code": "AURA",
       "itinerary_code": "AURA7MIAPOPSTTTOVNPIMIA",
       "package_id": "26861893"
+    },
+    {
+      "id": "rc-legend-20271113-v4",
+      "line": "royal-caribbean",
+      "ship": "Legend of the Seas",
+      "sail_date": "2027-11-13",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Interior",
+      "category_code": "V4",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 4266.98,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 339,
+        "prepaid_gratuities": 0,
+        "onboard_credit": null,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 3927.98,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-08-15",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "DT",
+      "status": "active",
+      "notes": "No prepaid gratuities reported.",
+      "sheet": {
+        "index": "2",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Location",
+        "quoted_cabin": "4583",
+        "verified_comparable": 4462.98,
+        "potential_savings": 0,
+        "promotions": "Last Chance Cyber Sale; 60% Off Second Guest listed in pricing summary",
+        "quoted_obc": "50.00 USD",
+        "status": "Red; no fare drop",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "LE08FLL-1526021002",
+        "packageCode": "LE08D169",
+        "destinationCode": "CARIB",
+        "shipCode": "LE",
+        "sailDate": "2027-11-13"
+      }
+    },
+    {
+      "id": "rc-legend-20271113-d5",
+      "line": "royal-caribbean",
+      "ship": "Legend of the Seas",
+      "sail_date": "2027-11-13",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Ocean View Balcony",
+      "category_code": "D5",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": 11,
+          "type": "child"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 6570.94,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 527,
+        "prepaid_gratuities": 0,
+        "onboard_credit": null,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 7132.94,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-08-15",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "LD",
+      "status": "active",
+      "notes": "Reported total is after $1089.00 Future Cruise Credit. Baseline adds back the credit and excludes insurance. Packages, add-ons and original onboard credit not specified.",
+      "sheet": {
+        "index": "3",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Location",
+        "quoted_cabin": "7560",
+        "verified_comparable": 7629.94,
+        "potential_savings": 0,
+        "promotions": "3rd & 4th Guests Sail Free; 60% Off Second Guest; Last Chance Cyber Sale",
+        "quoted_obc": "50.00 USD",
+        "status": "Red; no fare drop",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "LE08FLL-1526021002",
+        "packageCode": "LE08D169",
+        "destinationCode": "CARIB",
+        "shipCode": "LE",
+        "sailDate": "2027-11-13"
+      }
+    },
+    {
+      "id": "rc-legend-20271113-cb",
+      "line": "royal-caribbean",
+      "ship": "Legend of the Seas",
+      "sail_date": "2027-11-13",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Connecting Ocean View Balcony",
+      "category_code": "CB",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 8686.96,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 688,
+        "prepaid_gratuities": 0,
+        "onboard_credit": null,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 7998.96,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-08-15",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "LP",
+      "status": "active",
+      "notes": "No prepaid gratuities, FCC, packages or add-ons reported.",
+      "sheet": {
+        "index": "4",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Location",
+        "quoted_cabin": "7292",
+        "verified_comparable": 7932.96,
+        "potential_savings": 66,
+        "promotions": "60% Off Second Guest; Last Chance Cyber Sale",
+        "quoted_obc": "50.00 USD",
+        "status": "Green; $66 lower fare; verify existing perks",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "LE08FLL-1526021002",
+        "packageCode": "LE08D169",
+        "destinationCode": "CARIB",
+        "shipCode": "LE",
+        "sailDate": "2027-11-13"
+      }
+    },
+    {
+      "id": "rc-legend-20271113-fb",
+      "line": "royal-caribbean",
+      "ship": "Legend of the Seas",
+      "sail_date": "2027-11-13",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Family Ocean View Balcony",
+      "category_code": "FB",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": 9,
+          "type": "child"
+        },
+        {
+          "age": 10,
+          "type": "child"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 11412.92,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 956,
+        "prepaid_gratuities": 0,
+        "onboard_credit": 75,
+        "perks": null,
+        "addons": {
+          "text": "BA, unconfirmed"
+        },
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 10456.92,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-08-15",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "JH",
+      "status": "active",
+      "notes": "Insurance-only adjusted booking total is 10456.92. Confirm meaning of BA and whether a charge is included.",
+      "sheet": {
+        "index": "5",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Location",
+        "quoted_cabin": "12698",
+        "verified_comparable": 10847.92,
+        "potential_savings": 0,
+        "promotions": "3rd & 4th Guests Sail Free; 60% Off Second Guest; Last Chance Cyber Sale",
+        "quoted_obc": "50.00 USD",
+        "status": "Red; at least $391 higher",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "LE08FLL-1526021002",
+        "packageCode": "LE08D169",
+        "destinationCode": "CARIB",
+        "shipCode": "LE",
+        "sailDate": "2027-11-13"
+      }
+    },
+    {
+      "id": "rc-legend-20271113-d5-rc",
+      "line": "royal-caribbean",
+      "ship": "Legend of the Seas",
+      "sail_date": "2027-11-13",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Ocean View Balcony",
+      "category_code": "D5",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 7554.94,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 588,
+        "prepaid_gratuities": 0,
+        "onboard_credit": 125,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 6966.94,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-08-15",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "RC",
+      "status": "active",
+      "notes": "",
+      "sheet": {
+        "index": "6",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Location",
+        "quoted_cabin": "7202",
+        "verified_comparable": 7463.96,
+        "potential_savings": 0,
+        "promotions": "60% Off Second Guest; Last Chance Cyber Sale",
+        "quoted_obc": "50.00 USD",
+        "status": "Red; no fare drop",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "LE08FLL-1526021002",
+        "packageCode": "LE08D169",
+        "destinationCode": "CARIB",
+        "shipCode": "LE",
+        "sailDate": "2027-11-13"
+      }
+    },
+    {
+      "id": "rc-legend-20271113-js",
+      "line": "royal-caribbean",
+      "ship": "Legend of the Seas",
+      "sail_date": "2027-11-13",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Junior Suite",
+      "category_code": "JS",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 10306.96,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 838,
+        "prepaid_gratuities": 0,
+        "onboard_credit": 300,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 9468.96,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-08-15",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "WF",
+      "status": "active",
+      "notes": "",
+      "sheet": {
+        "index": "7",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Location",
+        "quoted_cabin": "9136",
+        "verified_comparable": 9229.96,
+        "potential_savings": 239,
+        "promotions": null,
+        "quoted_obc": "50.00 USD",
+        "status": "Yellow; $239 fare reduction with $250 less onboard credit",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "LE08FLL-1526021002",
+        "packageCode": "LE08D169",
+        "destinationCode": "CARIB",
+        "shipCode": "LE",
+        "sailDate": "2027-11-13"
+      }
+    },
+    {
+      "id": "rc-legend-20271113-js-ws",
+      "line": "royal-caribbean",
+      "ship": "Legend of the Seas",
+      "sail_date": "2027-11-13",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Junior Suite",
+      "category_code": "JS",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 10306.96,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 838,
+        "prepaid_gratuities": 0,
+        "onboard_credit": 300,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 9468.96,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-08-15",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "WS",
+      "status": "active",
+      "notes": "",
+      "sheet": {
+        "index": "8",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Location",
+        "quoted_cabin": "9136",
+        "verified_comparable": 9229.96,
+        "potential_savings": 239,
+        "promotions": null,
+        "quoted_obc": "50.00 USD",
+        "status": "Yellow; $239 fare reduction with $250 less onboard credit",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "LE08FLL-1526021002",
+        "packageCode": "LE08D169",
+        "destinationCode": "CARIB",
+        "shipCode": "LE",
+        "sailDate": "2027-11-13"
+      }
+    },
+    {
+      "id": "rc-oasis-20270704-1n",
+      "line": "royal-caribbean",
+      "ship": "Oasis of the Seas",
+      "sail_date": "2027-07-04",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Ocean View",
+      "category_code": "1N",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": 14,
+          "type": "child"
+        },
+        {
+          "age": 17,
+          "type": "child"
+        },
+        {
+          "age": 17,
+          "type": "child"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 4832.76,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 387,
+        "prepaid_gratuities": 0,
+        "onboard_credit": 100,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 4445.76,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-04-05",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "DL",
+      "status": "active",
+      "notes": "No prepaid gratuities, FCC, packages, add-ons, or other perks reported.",
+      "sheet": {
+        "index": "9",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Location",
+        "quoted_cabin": "3180",
+        "verified_comparable": 5972.76,
+        "potential_savings": 0,
+        "promotions": null,
+        "quoted_obc": "None shown",
+        "status": "Red; no fare drop",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "OA07BYE-3974839078",
+        "packageCode": "OA7BH153",
+        "destinationCode": "BAHAM",
+        "shipCode": "OA",
+        "sailDate": "2027-07-04"
+      }
+    },
+    {
+      "id": "rc-oasis-20270704-5d",
+      "line": "royal-caribbean",
+      "ship": "Oasis of the Seas",
+      "sail_date": "2027-07-04",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Ocean View Balcony",
+      "category_code": "5D",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": 7,
+          "type": "child"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 5921.07,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 417,
+        "prepaid_gratuities": 388.5,
+        "onboard_credit": 100,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 5115.57,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-04-05",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "CD",
+      "status": "active",
+      "notes": "Assignment type not supplied. Public booking flow did not list exact 5D for two adults and one child. No FCC, add-ons, or perks reported.",
+      "sheet": {
+        "index": "10",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Selection",
+        "quoted_cabin": null,
+        "verified_comparable": null,
+        "potential_savings": null,
+        "promotions": null,
+        "quoted_obc": null,
+        "status": "Yellow; exact category unavailable in public room options for booked occupancy",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "OA07BYE-3974839078",
+        "packageCode": "OA7BH153",
+        "destinationCode": "BAHAM",
+        "shipCode": "OA",
+        "sailDate": "2027-07-04"
+      }
+    },
+    {
+      "id": "rc-oasis-20270704-5d-ck",
+      "line": "royal-caribbean",
+      "ship": "Oasis of the Seas",
+      "sail_date": "2027-07-04",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Ocean View Balcony",
+      "category_code": "5D",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": 15,
+          "type": "child"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 5921.07,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 417,
+        "prepaid_gratuities": 388.5,
+        "onboard_credit": 100,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 5115.57,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-04-05",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "CK",
+      "status": "active",
+      "notes": "Royal Caribbean counts ages 13+ as adults in its public quote. No exact 5D listed for three guests. No FCC, add-ons, or perks reported.",
+      "sheet": {
+        "index": "11",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Selection",
+        "quoted_cabin": null,
+        "verified_comparable": null,
+        "potential_savings": null,
+        "promotions": null,
+        "quoted_obc": null,
+        "status": "Yellow; exact category unavailable in public room options for booked occupancy",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "OA07BYE-3974839078",
+        "packageCode": "OA7BH153",
+        "destinationCode": "BAHAM",
+        "shipCode": "OA",
+        "sailDate": "2027-07-04"
+      }
+    },
+    {
+      "id": "rc-oasis-20270704-5d-ma",
+      "line": "royal-caribbean",
+      "ship": "Oasis of the Seas",
+      "sail_date": "2027-07-04",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Ocean View Balcony",
+      "category_code": "5D",
+      "cabin_assignment": null,
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": 15,
+          "type": "child"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 5503.07,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 397,
+        "prepaid_gratuities": 388.5,
+        "onboard_credit": 50,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 4717.57,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-04-05",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "MA",
+      "status": "active",
+      "notes": "Same-day public inventory check for the same sailing and guest pricing bands showed an Ocean View Balcony guarantee and no exact 5D. Assignment type unspecified. No FCC, add-ons, or perks reported.",
+      "sheet": {
+        "index": "12",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Selection",
+        "quoted_cabin": null,
+        "verified_comparable": null,
+        "potential_savings": null,
+        "promotions": null,
+        "quoted_obc": null,
+        "status": "Yellow; exact category unavailable in public room options for booked occupancy",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "OA07BYE-3974839078",
+        "packageCode": "OA7BH153",
+        "destinationCode": "BAHAM",
+        "shipCode": "OA",
+        "sailDate": "2027-07-04"
+      }
+    },
+    {
+      "id": "rc-utopia-20270628-4d-jn",
+      "line": "royal-caribbean",
+      "ship": "Utopia of the Seas",
+      "sail_date": "2027-06-28",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Ocean View Balcony",
+      "category_code": "4D",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 2838.96,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 218,
+        "prepaid_gratuities": 0,
+        "onboard_credit": 50,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 2620.96,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-04-14",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "JN",
+      "status": "active",
+      "notes": "",
+      "sheet": {
+        "index": "13",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Location",
+        "quoted_cabin": "6708",
+        "verified_comparable": 2620.96,
+        "potential_savings": 0,
+        "promotions": "60% Off Second Guest; Last Chance Cyber Sale",
+        "quoted_obc": "None shown",
+        "status": "Red; no fare drop",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "UT04PCN-4069341576",
+        "packageCode": "UT4BH455",
+        "destinationCode": "BAHAM",
+        "shipCode": "UT",
+        "sailDate": "2027-06-28"
+      }
+    },
+    {
+      "id": "rc-star-20270307-xq",
+      "line": "royal-caribbean",
+      "ship": "Star of the Seas",
+      "sail_date": "2027-03-07",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Ocean View Balcony Quad Guarantee",
+      "category_code": "XQ",
+      "cabin_assignment": "guarantee",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 5172.12,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 417,
+        "prepaid_gratuities": 0,
+        "onboard_credit": null,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 4755.12,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2026-12-07",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "KS",
+      "status": "active",
+      "notes": "No FCC, add-ons, or perks reported.",
+      "sheet": {
+        "index": "14",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Add-ons",
+        "quoted_cabin": "XQ guarantee",
+        "verified_comparable": 5017.12,
+        "potential_savings": 0,
+        "promotions": "60% Off Second Guest; Last Chance Cyber Sale",
+        "quoted_obc": "None shown",
+        "status": "Red; no fare drop",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "ST07PCN-1055410459",
+        "packageCode": "ST07E490",
+        "destinationCode": "CARIB",
+        "shipCode": "ST",
+        "sailDate": "2027-03-07"
+      }
+    },
+    {
+      "id": "rc-legend-20270815-d4",
+      "line": "royal-caribbean",
+      "ship": "Legend of the Seas",
+      "sail_date": "2027-08-15",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Ocean View Balcony",
+      "category_code": "D4",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 6028.96,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 0,
+        "prepaid_gratuities": 0,
+        "onboard_credit": 125,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 6028.96,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-08-15",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "LS",
+      "status": "active",
+      "notes": "Assigned cabin 14318. Public site showed an Ocean View Balcony guarantee. Confirm final payment date against reservation because supplied date matches sailing day. No FCC, add-ons or perks reported.",
+      "sheet": {
+        "index": "15",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Selection",
+        "quoted_cabin": null,
+        "verified_comparable": null,
+        "potential_savings": null,
+        "promotions": null,
+        "quoted_obc": null,
+        "status": "Yellow; exact category unavailable in public room options for booked occupancy",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "LE07BCN-1230259968",
+        "packageCode": "LE07M871",
+        "destinationCode": "EUROP",
+        "shipCode": "LE",
+        "sailDate": "2027-08-15"
+      }
+    },
+    {
+      "id": "rc-legend-20271113-sf",
+      "line": "royal-caribbean",
+      "ship": "Legend of the Seas",
+      "sail_date": "2027-11-13",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Surfside Family Suite",
+      "category_code": "SF",
+      "cabin_assignment": null,
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": 14,
+          "type": "child"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 8034.94,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 0,
+        "prepaid_gratuities": 0,
+        "onboard_credit": 50,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 8034.94,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-08-15",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "RM",
+      "status": "active",
+      "notes": "Royal Caribbean prices ages 13+ as adults. Original assignment type unspecified. No FCC, add-ons, or perks reported.",
+      "sheet": {
+        "index": "16",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Location",
+        "quoted_cabin": "9693",
+        "verified_comparable": 8034.94,
+        "potential_savings": 0,
+        "promotions": "3rd & 4th Guests Sail Free; 60% Off Second Guest; Last Chance Cyber Sale",
+        "quoted_obc": "50.00 USD",
+        "status": "Red; fare and credit match",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "LE08FLL-1526021002",
+        "packageCode": "LE08D169",
+        "destinationCode": "CARIB",
+        "shipCode": "LE",
+        "sailDate": "2027-11-13"
+      }
+    },
+    {
+      "id": "rc-legend-20271113-d2",
+      "line": "royal-caribbean",
+      "ship": "Legend of the Seas",
+      "sail_date": "2027-11-13",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Ocean View Balcony",
+      "category_code": "D2",
+      "cabin_assignment": null,
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 7592.96,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 588,
+        "prepaid_gratuities": 0,
+        "onboard_credit": 125,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 7004.96,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-08-15",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "VH",
+      "status": "active",
+      "notes": "Assignment type unspecified. Could not access exact D2 public pricing. No prepaid gratuities, FCC, add-ons or perks reported.",
+      "sheet": {
+        "index": "17",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Location",
+        "quoted_cabin": "14190",
+        "verified_comparable": 7505.96,
+        "potential_savings": 0,
+        "promotions": "60% Off Second Guest; Last Chance Cyber Sale",
+        "quoted_obc": "50.00 USD",
+        "status": "Red; no fare drop",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "LE08FLL-1526021002",
+        "packageCode": "LE08D169",
+        "destinationCode": "CARIB",
+        "shipCode": "LE",
+        "sailDate": "2027-11-13"
+      }
+    },
+    {
+      "id": "rc-legend-20271113-d5-st",
+      "line": "royal-caribbean",
+      "ship": "Legend of the Seas",
+      "sail_date": "2027-11-13",
+      "nights": null,
+      "departure_port": null,
+      "cabin_type": "Ocean View Balcony",
+      "category_code": "D5",
+      "cabin_assignment": null,
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 7554.96,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": 588,
+        "prepaid_gratuities": 0,
+        "onboard_credit": 125,
+        "perks": null,
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 6966.96,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": "2027-08-15",
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "ST",
+      "status": "active",
+      "notes": "Assignment type unspecified. No prepaid gratuities, FCC, add-ons or perks reported.",
+      "sheet": {
+        "index": "18",
+        "checked": "2026-12-05",
+        "source": "Royal Caribbean US booking flow, Room Location",
+        "quoted_cabin": "7202",
+        "verified_comparable": 7463.96,
+        "potential_savings": 0,
+        "promotions": "60% Off Second Guest; Last Chance Cyber Sale",
+        "quoted_obc": "50.00 USD",
+        "status": "Red; no fare drop",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": null
+      },
+      "rc_booking": {
+        "groupId": "LE08FLL-1526021002",
+        "packageCode": "LE08D169",
+        "destinationCode": "CARIB",
+        "shipCode": "LE",
+        "sailDate": "2027-11-13"
+      }
+    },
+    {
+      "id": "ncl-bliss-20280219-h5",
+      "line": "ncl",
+      "ship": "Norwegian Bliss",
+      "sail_date": "2028-02-19",
+      "nights": 8,
+      "departure_port": "New York (Manhattan)",
+      "cabin_type": "The Haven 2-Bedroom Family Villa with Large Balcony",
+      "category_code": "H5",
+      "cabin_assignment": "assigned",
+      "guests": [
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": null,
+          "type": "adult"
+        },
+        {
+          "age": 16,
+          "type": "child"
+        },
+        {
+          "age": 17,
+          "type": "child"
+        }
+      ],
+      "residency": "MA",
+      "discounts": [],
+      "quoted_price": 15432,
+      "price_basis": "total",
+      "includes_taxes": true,
+      "currency": "USD",
+      "price_components": {
+        "insurance": null,
+        "prepaid_gratuities": null,
+        "onboard_credit": null,
+        "perks": "Specialty dining service charge 120; open bar service charge 456, both included",
+        "addons": {},
+        "addons_in_total": null
+      },
+      "cruise_fare_to_compare": 14856,
+      "compare_basis": "fare_plus_taxes",
+      "perk_charges_in_compare": [],
+      "final_payment_due": null,
+      "deposit_terms": null,
+      "quoted_on": null,
+      "client_ref": "BP",
+      "status": "active",
+      "notes": "Ends 2028-02-27. Insurance, prepaid gratuities, OBC, FCC and final payment date unconfirmed. Public total $14968 with four beverage and dining charges. Matching invoice package charges yields $14392 estimated. Monitor through 2028-02-18.",
+      "sheet": {
+        "index": "20",
+        "checked": "2026-12-06",
+        "source": "NCL Vacation Builder guest breakdown (fare plus taxes before packages)",
+        "quoted_cabin": "17100",
+        "verified_comparable": 13816,
+        "potential_savings": 1040,
+        "promotions": "50% Off All Cruises; 2-for-1 deposits; Free at Sea",
+        "quoted_obc": null,
+        "status": "Green; fare plus taxes $1040 lower; teen package treatment and eligibility pending",
+        "advisor_new_total": null,
+        "advisor_difference": null,
+        "advisor_breakdown": "Gross fare 27792 less savings 13896 plus taxes 960 = 14856 before included service charges. Guest totals 6727, 6727, 989, 989."
+      },
+      "itinerary_code": "BLISS8NYCPCVNPIBIMNYC",
+      "package_id": "25367202",
+      "ship_code": "BLISS"
     }
   ]
 }

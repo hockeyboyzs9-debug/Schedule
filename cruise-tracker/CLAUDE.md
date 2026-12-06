@@ -19,6 +19,7 @@ The owner is a travel agent. They type a cruise quote in chat; Claude stores it 
 - **Quote input:** typed in chat, or rows from the owner's tracker sheet (CSV) via `scripts/import-csv.cjs`.
 - **Skill learning (2026-12-06):** while checking, Claude adds what it learns about each site (quirks, fixes, troubleshooting)
   straight into the navigator skills. Repairs after a *site change* still go through propose → approve.
+- **Residency (2026-12-06):** always Massachusetts (MA) unless the owner states otherwise for a quote.
 - **Pace:** a few checks per quote per week, browsing at a human pace. No bulk scraping.
 
 ## Files
@@ -50,11 +51,20 @@ separately, never compared directly.
 - [x] NCL flow, URLs and price data mapped (cloud browser); first price for JS · Bliss · IA: $2,718 vs $2,418 quoted (+$300).
 - [x] Sheet import (2026-12-06): KN · Utopia 4D and JO · Aura BF added. Aura BF checked: $3,977 vs $4,532.10 (−$555.10).
       KN not checkable from the cloud (RC block page).
-- [ ] First run in the owner's Chrome: confirm the `ncl-navigator` landmarks, mark it verified.
-- [ ] Map Royal Caribbean in Chrome (sample quote ready: `rc-utopia-20270628-4d`, KN).
+- [x] First run in the owner's Chrome (2026-12-06, from the Claude in Chrome side panel): Bliss IA $2,718 (+$300),
+      Aura BF $3,977 (−$555.10), both unchanged; `ncl-navigator` verified, deck-plan route mapped.
+- [x] Royal Caribbean mapped in Chrome (2026-12-06): Chrome is not blocked. KN · Utopia 4D cabin 6708 = $2,620.96, no change.
+      Checked with residency blank; re-check with Massachusetts (the default since the owner's rule).
+- [x] Full sheet imported (21 quotes, 2026-12-06). Checked in Chrome: KS, KN, JN, LS, BP, DL, CD, CK, MA, RC, ST, VH
+      (+ JS, JO earlier). Still to check (Legend Nov 13): DT V4, LD D5, LP CB, JH FB, WF/WS JS, RM SF.
 - [ ] Repair-skill drill (corrupt one landmark in a copy of a navigator, confirm a correct proposal).
 - [ ] Scheduled checks (e.g. Mon/Wed/Fri) as a scheduled task in the Claude desktop app on the owner's computer
       (computer on, Chrome open).
+
+## Where checks can run
+- **Claude in Chrome side panel** (works, 2026-12-06): the panel's `mcp__claude-device__chrome_*` tools drive the owner's
+  Chrome even from a cloud session; the repo is cloned into the session. The owner approves each new site once.
+- Or a Claude desktop Code session with the Chrome connection (below).
 
 ## Setup on the owner's computer (one time, ~5 min)
 1. Chrome with the **Claude in Chrome** extension, signed in to the same Claude account.
