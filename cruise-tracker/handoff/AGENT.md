@@ -29,27 +29,31 @@ re-checks the **public** price of each booked sailing + exact cabin category on 
 drops, so Luke can ask the line to reprice before final payment. Lines so far: **Norwegian (ncl.com)** and
 **Royal Caribbean (royalcaribbean.com)**.
 
-**How it was tested (Dec 6, 2026, in a cloud session):**
+**What was already done (Dec 6, 2026)** — details in `cruise-tracker/CLAUDE.md` → Status and `cruise-tracker/history/`:
 - Luke's tracker sheet ("Cruise Tracker", 35 columns, one row per booking) was imported with
-  `cruise-tracker/scripts/import-csv.cjs`. Only the first two rows are tracked so far:
-  - **JO · Norwegian Aura · Jul 29 2028 · BF Balcony, 2 adults.** Comparable total $4,532.10 (total − insurance − Vibe Beach
-    Club; keeps the drink + dining packages). Public price found: fare $2,958 + taxes $500 + open bar $399 + dining $120
-    = **$3,977 → $555.10 lower.** The advisor's own screenshot showed $3,829.10, $148 below public — unresolved.
-  - **KN · Utopia of the Seas · Jun 28 2027 · 4D, 2 adults.** Comparable $2,620.96. **Not checked:** royalcaribbean.com
-    shows cloud browsers an "ON VACATION" block page. It needs a normal browser (Luke's Chrome).
-  - JS · Norwegian Bliss · Feb 13 2027 · IA was tracked earlier: $2,718 vs $2,418 (+$300; final payment already passed).
-- The NCL check broke once and was fixed by troubleshooting, and the lesson went into the skill: the stateroom page always
-  opens on "Inside", and the cabin-type tiles only respond to a real mouse click. That is the **learning loop** Luke wants:
-  every check teaches the skills something, so they get better with each new cruise.
-- Rows the importer flagged for Luke (not yet tracked): WF/WS and CD/CK look like duplicate rows; JN is an exact copy of KN
-  (same cabin 6708); LS has final payment = sail date; JS's sheet comparable ($2,806) ≠ the tracked $2,418.
+  `cruise-tracker/scripts/import-csv.cjs`: **21 quotes** (2 NCL ships, 4 RC ships).
+- Checks ran **in Luke's own Chrome** (Claude in Chrome) for 14 of them. Both navigators are verified in Chrome; Royal
+  Caribbean was fully mapped (fast path by URL, ship codes, booking links per sailing). A cloud browser also ran NCL; RC
+  blocks cloud browsers with an "ON VACATION" page but **not** Luke's Chrome.
+- Highlights: **JO · Aura BF $3,977 vs $4,532.10 (−$555.10)**; **BP · Bliss H5 −$1,040**; KN/JN · Utopia 4D unchanged
+  ($2,620.96); several Legend/Oasis quotes are now *higher* than booked; some RC codes (D4, 5D) aren't offered for the
+  booked party any more (logged `sold_out` with the nearest guarantee as a reference only).
+- **Still to check:** Legend Nov 13 2027 — DT V4, LD D5, LP CB, JH FB, WF/WS JS, RM SF.
+- **Open questions for Luke:** JO's advisor figure ($3,829.10) is $148 below the public price; JN is an exact copy of KN
+  (same cabin 6708); WF/WS and CD/CK look like duplicate rows; LS's final payment date = sail date; JS's sheet comparable
+  ($2,806) ≠ the tracked $2,418.
+- Owner rules already set: residency **Massachusetts** unless stated; double-check every price (same ship/date/length,
+  party counted the line's way, exact code on screen, breakdown adds up) — see `cruise-quote-tracker` §2b.
+- The **learning loop** Luke wants is already working: when a check breaks and gets fixed (e.g. NCL's stateroom page
+  always opens on "Inside"; RC needs residency re-entered every time), the lesson goes into the skill, so the skills get
+  better with each new cruise.
 
 **Two ways a check can run on this Mac**
 | | Claude in Chrome (preferred) | Playwright script (backup) |
 |---|---|---|
 | What | Claude drives Luke's real Chrome through the Claude in Chrome extension | `cruise-tracker/scripts/ncl-check.cjs` runs a hidden browser |
-| NCL | Should work (landmarks in `ncl-navigator`, not yet walked in Chrome) | **Tested and working** |
-| Royal Caribbean | Expected to work from a home connection; **never walked yet**: the first RC run maps the site | No RC script yet; RC may block automated browsers even at home |
+| NCL | **Verified** (Dec 6, 2026) | **Tested and working** |
+| Royal Caribbean | **Verified** (Dec 6, 2026; fast path in `royal-caribbean-navigator`) | No RC script; RC blocks automated/cloud browsers |
 | Needs | Chrome + the extension signed in to the same Claude account, connected to Claude Code (`/chrome` in recent versions) | Node 18+, `npm install playwright` and `npx playwright install chromium` in the kit folder |
 
 The skills mention `anthropic-skills:chrome-browser` and "cloud session". If that skill isn't on this Mac, use the
@@ -76,7 +80,8 @@ follow-ups whenever an answer surprises you. Don't move on until you could expla
 - Onboard credit and perks: is a lower price with **less OBC or fewer perks** still a win? Where is his line? (e.g. JO:
   should a lower fare that loses the $100 OBC be flagged green, yellow or red?)
 - Kids and extra guests: RC prices ages 13+ as adults; NCL ignores ages at the price step. Does he usually book 3rd/4th
-  guests, solo travellers, or residency/loyalty/senior/military rates? (Only what his quotes actually use.)
+  guests or solo travellers, or use loyalty/senior/military rates? Residency is Massachusetts by default: still right?
+- When the exact category isn't offered any more (RC D4/5D cases), is the nearest guarantee a useful reference, or skip?
 
 **Round 3 — How checks should run**
 - Chrome (watch it happen, the computer must be on) or the background script for NCL (faster, can't do RC yet)?
@@ -123,9 +128,8 @@ Write a short plan in plain language, then call `ExitPlanMode` so Luke can appro
    undone (recommended).
 3. **Skill edits** his answers require (e.g. the comparison recipe, colour rules, thresholds, report format, the options
    he picked in Round 5), listed per skill file.
-4. **First run**: re-check JO (NCL) and KN (RC), plus anything he names. KN is the first live Royal Caribbean mapping:
-   walk `royal-caribbean-navigator` step by step in Chrome, replace each `UNVERIFIED` with what the page really shows, and
-   set its "Last verified" date.
+4. **First run on this Mac**: re-check JO (NCL) and KN (RC) as test quotes (known prices: $3,977 and $2,620.96 on
+   Dec 6, 2026), then the six Legend Nov 13 quotes still unchecked, plus anything he names.
 5. **What you can't do / risks**, honestly (e.g. RC may block automation; prices on the public site are not always the
    price the line will reprice to; nothing is booked or changed with the cruise line by this tool).
 
