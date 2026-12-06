@@ -1,51 +1,77 @@
 ---
 name: ncl-navigator
-description: How to find one exact Norwegian Cruise Line (ncl.com) sailing and stateroom category in the cloud browser and read its current public price. Use when cruise-quote-tracker checks an NCL quote, or the user asks to look up an NCL cruise price. Runs cruise-tracker/scripts/ncl-check.cjs; returns a structured result or a "broken at step N" report for ncl-skill-repair.
+description: Step-by-step playbook for finding one exact Norwegian Cruise Line (ncl.com) sailing and stateroom category in the user's own Chrome via the Claude in Chrome extension, and reading its current public price. Use when cruise-quote-tracker checks an NCL quote, or the user asks to look up an NCL cruise price. Returns a structured result or a "broken at step N" report for ncl-skill-repair.
 ---
 
-# NCL navigator
+# NCL navigator (Claude in Chrome)
 
-**Last verified live:** 2026-12-06 (cloud browser, Playwright Chromium; Norwegian Bliss, Feb 13 2027, category IA).
+**Runs in:** the user's Chrome through the Claude in Chrome extension. Read `anthropic-skills:chrome-browser` before
+the first browser step. Work in a new tab, one quote at a time, at a normal pace. If the Chrome tools aren't available
+(e.g. a cloud session), say so and stop. Never guess a price.
 
-## How to run
-```bash
-NODE_PATH=$(npm root -g) node cruise-tracker/scripts/ncl-check.cjs <quote-id>
-```
-Prints one JSON result and saves `cruise-tracker/screenshots/<id>_<date>.png` (the stateroom page) and `…json`
-(the exact price request + response, as proof). The cloud environment must allow `www.ncl.com`, `ncl.com`, `cdn.ncl.com`.
+**Last verified:** site flow, URLs and price data mapped 2026-12-06 (Norwegian Bliss, Feb 13 2027, IA) with a cloud
+browser. **Not yet walked in the user's Chrome**: on the first Chrome run, confirm each landmark below, fix anything
+that differs, and set "verified in Chrome: <date>" here.
 
-## What the script does (the site's own flow, as a visitor)
-| Step | Page / data | Landmark | If it fails |
-|---|---|---|---|
-| 1 | `https://www.ncl.com/vacations?ships=<SHIP>` | title contains "NCL"/"Norwegian"; site sets its bot-check cookies here | broken 1 |
-| 2 | Search feed `/api/v2/vacations/search?ships=<SHIP>&…&limit=12&offset=N` → itinerary codes; then `/api/vacation-builder/v2/itinerary/<code>/sailings?numberOfGuests=N` → the sailing whose `sailStartDate` = quote date | sailing found | `sailing_not_found` |
-| 3 | `https://www.ncl.com/vacation-builder/planning/stateroom?itineraryCode=<code>&packageId=<pkg>&guests=N&gateway=NONE` ("Your Staterooms & Offers", tab **Staterooms & Offers**) | text "Stateroom Category"; page loads `stateroom-types-availability` | broken 3 |
-| 4 | Availability data: find the room card whose `categoryIds` include the quote's code (e.g. card **"Inside"** = IA/IB/IF; "Guarantee Inside" = IX; "Family Inside" = I4) | category listed; `isAvailable` | not listed → broken 4; unavailable → `sold_out` |
-| 5 | Click **Select** on that card (card text starts with the title then "$… Per Person") | site sends `price-summary` with today's default offers (fare codes) | broken 5 |
-| 6 | Re-send that same `price-summary` with `pricedCategoryCode` = quote's code | price groups returned | broken 6 |
+## Input
+A quote from `cruise-tracker/quotes.json` (`line: "ncl"`). Useful saved fields: `ship_code`, `itinerary_code`,
+`package_id` (once known, step 1–2 can be skipped with the deep link in step 3).
 
-Ship code = last word of the ship name in capitals (Norwegian **Bliss** → `BLISS`). If a ship doesn't match, set
-`ship_code` on the quote (codes appear in itinerary codes, e.g. `BLISS8NYC…`).
+## Steps
+If a landmark and its fallback both fail: stop, screenshot, return `status: "broken"`, `broken_step`, expected vs seen.
 
-## Reading the price (important)
-`price-summary` groups:
-- **STATEROOM** — the cruise fare after the auto-applied promo (e.g. "50% Off All Cruises"); a struck-through "was" fare.
-- **FREE-AT-SEA** — *charges* for the bundled perks (open bar $228/guest, specialty dining $60/guest for 7–8 nights,
-  Wi-Fi, excursion credit). They're "included" but not free: they add to the site's total.
-- **TAXES-AND-FEES** — gov. taxes, fees and port expenses.
-- **TOTALS** — grand total = fare + Free at Sea charges + taxes (what the right-hand box shows as "Total … Per Stateroom").
+1. **Ship's cruises.** Open `https://www.ncl.com/vacations?ships=<SHIP_CODE>` (Norwegian Bliss → `BLISS`: the ship
+   name's last word in capitals). Close cookie/sign-up popups.
+   - Landmark: page title "Norwegian Bliss Cruise Itineraries | NCL", a list of itinerary cards.
+   - Fallback: Find a Cruise → filter Ship.
+2. **Find the sailing.** Each card links to `/vacation-builder?itineraryCode=<CODE>`. Open the card matching the
+   quote's length and departure port; in **Sail Dates** check the quote's date exists.
+   - Faster (in-page, read-only): run in the page with the JavaScript tool
+     `fetch('/api/vacation-builder/v2/itinerary/<CODE>/sailings?numberOfGuests=2').then(r=>r.json())` and find
+     `results[].sailing.sailStartDate` = quote date; it also gives `packageId`. The ship's itinerary codes come from
+     `/api/v2/vacations/search?ships=<SHIP_CODE>&filterConfig=search-filters-configuration&limit=12&offset=0`
+     (page with offset 12, 24…).
+   - Not found on any itinerary → `status: "sailing_not_found"`.
+   - Save `itinerary_code` and `package_id` on the quote.
+3. **Staterooms page (deep link).**
+   `https://www.ncl.com/vacation-builder/planning/stateroom?itineraryCode=<CODE>&packageId=<PKG>&guests=<N>&gateway=NONE`
+   - Landmarks: header shows the itinerary title and date ("Sat, Feb 13 – Feb 21, 2027"); tab **Staterooms & Offers**
+     underlined; heading "Your Staterooms & Offers"; **How Many Guests?** with −/+ (check it shows N guests);
+     **Stateroom Type** tiles ("Inside From $1,319", "Oceanview…", "Balcony…", "Club Balcony Suite…", "The Haven");
+     **Stateroom Category** cards. Allow ~10 s: grey placeholders appear first.
+4. **Pick the type and category card.** Click the type tile (Inside / Oceanview / Balcony / …). Cards show title,
+   price "Per Person", "Up to N Guests", **Select**. Which card holds which code (Bliss): **Inside** = IA/IB/IF,
+   **Guarantee Inside** = IX, **Family Inside** = I4, **Solo Inside** = IT. For other ships/types, "More Details" lists the codes.
+   - A "Not Available"/"Sold Out" badge on the card for the quote's code → `status: "sold_out"`.
+5. **Select.** Click **Select** on that card. The right-hand box then shows the stateroom, "Free at Sea™ Added",
+   **View Guest Breakdown**, "Total $X Per Stateroom — Includes taxes, fees and port expenses".
+   - Note: Select picks the *cheapest* code in the card (for "Inside" usually the guarantee **IF**), not necessarily
+     the quote's code.
+6. **Price the exact code.** Either:
+   - **UI:** "Choose From Deck Plan" → pick a cabin in the quote's category, then read the box; _UI path not yet verified_; or
+   - **In-page request (verified):** with the JavaScript tool, capture the page's own `POST /api/vacation-builder/price-summary`
+     body (or rebuild it): `{"packageId":"<PKG>","stateroomFilters":[{"id":"0","mainCabin":true,"numberOfGuests":N,
+     "stateroomTypeCode":"INSIDE","pricedCategoryCode":"<CODE>","fareCodes":[<same as the page used, e.g. "ALL4CHO">],
+     "guests":[],"vouchers":[]}],"userFareCodes":[]}` and POST it from the page.
+7. **Read the price** (from the box + View Guest Breakdown, or the price-summary response):
+   - **Stateroom** = cruise fare after the auto promo (e.g. "50% Off All Cruises"), with a struck-through "was" fare.
+   - **Free at Sea™** = *charges* for bundled perks (open bar $228/guest, specialty dining $60/guest on 7–8 nights, Wi-Fi,
+     excursion credit). Included but not free: they're in the site's Total.
+   - **Gov. Taxes, Fees and Port Expenses.**
+   - **Total** = fare + Free at Sea charges + taxes.
+   - Return `fare_plus_taxes` = fare + taxes. **That** is compared with the quote's `cruise_fare_to_compare`.
+8. **Screenshot** the box (and breakdown) to `cruise-tracker/screenshots/<quote-id>_<YYYY-MM-DD>.png` if the tools allow
+   saving; otherwise describe what it showed in the history notes.
+   Do **not** click Continue into guest details, log in, or go near payment.
 
-**Compare `fare_plus_taxes` (fare + taxes) to the quote's `cruise_fare_to_compare`.** Perk charges are reported
-separately because the booking's own add-ons (bar, soda, dining) were taken out of `cruise_fare_to_compare`.
+## Output
+The result object in `cruise-quote-tracker` §2.
 
 ## Known quirks
-- Guest **ages are not used** at this step (the API ignores them). Prices are for N guests in the category; NCL charges
-  the 2nd guest the same fare whether adult or child. Kids get a soda package instead of the open bar later in booking,
-  so perk charges for a child differ — the fare doesn't.
-- No state/residency question for US visitors; the storefront is USD/US from the site's default.
-- Clicking **Select** on a card chooses the cheapest code in it (for "Inside" the site often picks the guarantee, IF/GTY)
-  — that's why step 6 re-prices the exact code.
-- The page needs ~10 s to fill in (grey placeholders first). Tracking/fraud scripts (Adobe, mPulse, Forter) are blocked
-  by the sandbox; the site works without them.
-- Promos rotate (countdown banners). Report a new promo even if the price didn't move.
-- Don't continue past the price summary, log in, or enter guest details.
+- Ages aren't asked at this step; prices are for N guests. NCL charges the 2nd guest the same fare whether adult or child;
+  kids get a soda package instead of open bar later in booking (perk charges differ, fare doesn't).
+- No residency question for US visitors; prices are USD.
+- Promos rotate with countdown banners; report a new promo even if the price didn't move.
+- Reference result (2026-12-06, Bliss Feb 13 2027, IA, 2 guests): fare $2,178 (was $4,356), taxes $540,
+  Free at Sea $576, Total $3,294.
+- Backup only: `cruise-tracker/scripts/ncl-check.cjs` does steps 1–7 headless in a cloud session (needs the NCL hosts allowed).

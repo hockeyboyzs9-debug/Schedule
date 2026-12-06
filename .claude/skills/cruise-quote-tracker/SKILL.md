@@ -5,9 +5,9 @@ description: Track cruise quotes for a travel agent and re-check their public pr
 
 # Cruise quote tracker
 
-Project folder: `cruise-tracker/` (read its `CLAUDE.md` first). Checks run in the **cloud browser** (Playwright
-Chromium in the cloud session) through each line's check script. If a site can't be reached or blocks the browser,
-report that; never invent or estimate a price.
+Project folder: `cruise-tracker/` (read its `CLAUDE.md` first). Checks run in the user's **own Chrome via the Claude in
+Chrome extension** — read `anthropic-skills:chrome-browser` before the first browser step. If the Chrome tools aren't
+available in this session (e.g. a cloud session), say so and stop; never invent or estimate a price.
 
 ## 1. Add a quote
 Parse the user's text into a record and append it to `cruise-tracker/quotes.json` → `quotes[]`:
@@ -59,8 +59,7 @@ Rules:
 
 ## 2. Run checks
 For each `active` quote (or the ones the user named):
-1. Follow the line's navigator (`ncl-navigator` → `node cruise-tracker/scripts/ncl-check.cjs <id>`;
-   `royal-caribbean-navigator` — currently blocked, see that skill).
+1. Follow the line's navigator in Chrome: `ncl-navigator` or `royal-caribbean-navigator`, with the quote record.
 2. The navigator returns a **result**:
    ```json
    {"status": "ok|sold_out|sailing_not_found|broken",

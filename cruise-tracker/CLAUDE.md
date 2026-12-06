@@ -10,14 +10,10 @@ The owner is a travel agent. They type a cruise quote in chat; Claude stores it 
 ## Owner decisions (2026-12-06)
 - **Lines:** Norwegian (ncl.com) and Royal Caribbean (royalcaribbean.com) first. Agent portals (CruisingPower,
   Norwegian Central) are out of scope for now.
-- **Where checks run (changed 2026-12-06):** the **cloud browser** — Playwright Chromium in this repo's cloud session
-  ("Schedule" environment). Allowed hosts added: `www.ncl.com`, `ncl.com`, `cdn.ncl.com`, `www.royalcaribbean.com`,
-  `royalcaribbean.com`, `media.royalcaribbean.com`. (First plan was the owner's Chrome extension; replaced at owner's request.)
-  - **NCL: works** (verified 2026-12-06, `scripts/ncl-check.cjs`).
-  - **Royal Caribbean: blocked** — every page shows a static "ON VACATION" page from Akamai to the cloud browser.
-    Retest on another day. If it stays blocked, fallbacks: (a) the owner's Chrome with Claude in Chrome for RC only,
-    (b) a paid scraping service with residential IPs (e.g. Apify; monthly cost, needs an account),
-    (c) the owner checks RC by hand from a link the tracker builds.
+- **Where checks run:** the owner's own **Chrome via the Claude in Chrome extension**, from a Claude session on their
+  computer. (Briefly switched to a cloud browser on 2026-12-06: NCL worked there, Royal Caribbean blocked it with an
+  "ON VACATION" page. Owner chose to go back to Chrome the same day.) The cloud script `scripts/ncl-check.cjs` is kept
+  as a backup only; the "Schedule" cloud environment still allows the NCL/RC hosts.
 - **Repairs:** when a site changes and a navigator breaks, the repair skill **proposes** a fix in `proposals/`;
   the owner approves before the navigator skill is edited.
 - **Quote input:** typed in chat.
@@ -28,7 +24,7 @@ The owner is a travel agent. They type a cruise quote in chat; Claude stores it 
 - `history/<quote-id>.csv` — one row per check.
 - `screenshots/` — proof image per check (`<quote-id>_<YYYY-MM-DD>.png`). Not committed to git (see `.gitignore`); prune ones older than 60 days.
 - `proposals/` — repair drafts waiting for approval.
-- `scripts/ncl-check.cjs` — the NCL check (`NODE_PATH=$(npm root -g) node cruise-tracker/scripts/ncl-check.cjs <quote-id>`).
+- `scripts/ncl-check.cjs` — backup NCL check for a cloud session (`NODE_PATH=$(npm root -g) node cruise-tracker/scripts/ncl-check.cjs <quote-id>`).
 
 **Comparing prices:** the tracker compares the site's **fare + taxes/fees** to the quote's `cruise_fare_to_compare`
 (total paid − insurance − add-ons in the total). NCL's own "Total" also includes Free at Sea perk charges, so it's reported
@@ -45,7 +41,15 @@ separately, never compared directly.
 
 ## Status
 - [x] Skills, data files (2026-12-06).
-- [x] NCL mapped live in the cloud browser and first check run (JS · Bliss · IA: $2,718 vs $2,418 quoted → +$300).
-- [ ] Royal Caribbean: blocked from the cloud — retest, then map, or pick a fallback.
-- [ ] Repair-skill drill (break one step in a copy of `ncl-check.cjs`, confirm a correct proposal).
-- [ ] Scheduled checks (cloud scheduled task, e.g. Mon/Wed/Fri) — only once the owner asks for the schedule.
+- [x] NCL flow, URLs and price data mapped (cloud browser); first price for JS · Bliss · IA: $2,718 vs $2,418 quoted (+$300).
+- [ ] First run in the owner's Chrome: confirm the `ncl-navigator` landmarks, mark it verified.
+- [ ] Map Royal Caribbean in Chrome (needs a sample RC quote).
+- [ ] Repair-skill drill (corrupt one landmark in a copy of a navigator, confirm a correct proposal).
+- [ ] Scheduled checks (e.g. Mon/Wed/Fri) as a scheduled task in the Claude desktop app on the owner's computer
+      (computer on, Chrome open).
+
+## Setup on the owner's computer (one time, ~5 min)
+1. Chrome with the **Claude in Chrome** extension, signed in to the same Claude account.
+2. Claude desktop app → **Code** → open the `Schedule` repo, branch `claude/affectionate-lovelace-kk8cb5`; make sure the
+   Chrome connection is on for that session. (A cloud session can't drive the owner's Chrome.)
+3. Say: "check my cruise quotes" or "map the Royal Caribbean site with this quote: …".

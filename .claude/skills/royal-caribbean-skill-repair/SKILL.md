@@ -6,7 +6,7 @@ description: Diagnose and propose a fix when the Royal Caribbean price check bre
 # Royal Caribbean skill repair
 
 The user chose **propose → approve**: never edit `.claude/skills/royal-caribbean-navigator/SKILL.md` until they say yes.
-Runs in the **cloud browser** (Playwright Chromium, preinstalled; `NODE_PATH=$(npm root -g)`). The check itself is `cruise-tracker/scripts/royal-caribbean-check.cjs (once it exists)`; a fix usually means editing that script **and** the navigator skill together. Put exploration scripts in the session scratchpad, not the repo.
+Runs in the user's Chrome via Claude in Chrome (read `anthropic-skills:chrome-browser` first).
 
 ## Input
 The quote that failed and the navigator's failure report (`broken_step`, expected, seen, screenshot).
@@ -15,7 +15,7 @@ The quote that failed and the navigator's failure report (`broken_step`, expecte
 1. **Rule out a one-off.** Reload once and retry the failed step. Also check: popup covering the page, site
    maintenance notice, wrong country/currency, logged-out prompt, slow load. If the retry works, report
    "transient — no change needed" and stop.
-2. **Re-walk the flow step by step** with throwaway Playwright scripts (screenshot each page; log the site's `/api/` data calls — that's how the NCL flow was mapped) from step 1 of `royal-caribbean-navigator` with the failed quote, at a human pace.
+2. **Re-walk the flow by hand** in Chrome (screenshot each page; the page's own `/api/` data calls, readable with the JavaScript tool, are often the steadiest landmark) from step 1 of `royal-caribbean-navigator` with the failed quote, at a human pace.
    At every step, screenshot to `cruise-tracker/proposals/<date>-royal-caribbean-stepN.png` and note the visible text and
    position of what you used. Find exactly what moved, was renamed, was added (new step/popup) or removed.
 3. **Draft the fix** in `cruise-tracker/proposals/royal-caribbean-<YYYY-MM-DD>.md`:
@@ -32,8 +32,6 @@ The quote that failed and the navigator's failure report (`broken_step`, expecte
 
 ## Don'ts
 - No logging in, no entering guest/payment details, no bypassing captchas or bot checks. If a block page appears
-  (e.g. royalcaribbean.com's "ON VACATION" page, or HTTP 403), that's not a layout change: report it, and suggest a
-  retest later or the fallback options in `cruise-tracker/CLAUDE.md`.
-- A request refused by the sandbox proxy (`ERR_TUNNEL_CONNECTION_FAILED` on a host the page needs) means a host must be
-  added to the cloud environment's allowed hosts — propose it with the environment tools; don't work around it.
+  (captcha, "access denied", or an "ON VACATION" page), that's not a layout change: report it, and ask the user to
+  solve it in their browser, then retry.
 - Don't change the quote records to make a check "pass".
