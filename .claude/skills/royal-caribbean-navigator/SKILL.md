@@ -76,6 +76,9 @@ If a landmark and its fallback both fail: stop, screenshot, return `status: "bro
    - Find the quote's code (and the client's cabin, if `sheet.quoted_cabin` is set) and click its **Select**.
    - Category = location: Utopia deck 6 Ocean View Balcony = **4D** Fwd/Aft ($1,311 pp), **2D** Mid ($1,380 pp).
      Legend Nov 13 Ocean View Balcony: D5 $3,732 pp (decks 7–14), D2 $3,753 pp (deck 14 Mid, e.g. 14190).
+   - Class → code on Legend (2026-12-06): Interior = V4 (deck 4) · Ocean View Balcony = D2/D5 · Connecting Ocean View
+     Balcony = CB · Family Ocean View Balcony = FB (appears only for 4 guests) · Spacious Infinite OV Balcony = I1 ·
+     Junior Suite = JS · Surfside Family Suite = SF. Every cabin in one code had the same price.
    - Other decks: click **Select a deck** → a dialog lists "Deck N (Only X left) Starting from $Y" → click the deck. Each
      deck's list starts short: click **View all cabins** again after switching. The deck plan also has one button per
      cabin named "Cabin NNNN" — clicking it selects that cabin directly (fastest way to the client's cabin).
@@ -101,6 +104,9 @@ on the quote as `rc_room_url` and try it first next time (fall back to steps 1�
 - The Add-ons page shows "Balance due <date>" for a new booking: that's the line's final-payment date for this sailing
   (Star Mar 7 2027: Dec 11 2026; Legend Aug 15 2027: May 17 2027; Oasis Jul 4 2027: Apr 5 2027). Use it to sanity-check
   a quote's `final_payment_due`.
+- With 4 guests a note ("up to 4 guests per room…") pushes the "Apply a promo code and exclusive rates" link down;
+  find it again before clicking. Clicks by element reference sometimes fail on Party Size; clicking by screen position works.
+- Kids 0-12 in guest 3/4 slots get "3rd & 4th Guests Sail Free": they add taxes only (Legend: +$165.98 each).
 - "$50 USD in onboard credits" appears in the Summary on some sailings (Legend Nov 13 2027).
 - Cards in the search list carry badges like "Last Minute Cruise Deals", "**10% Off Resident Rate**", "Early Booking
   Bonus": resident rates exist, so `residency` can change the price. Default Massachusetts unless the owner states another.
