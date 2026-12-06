@@ -15,3 +15,4 @@
 | **Generation credits** | Image/voice/sound generation spends the user's credits. | Ask first, with a count; generate one sample before a batch. |
 | **"Make it look like ___"** | Without a reference, visual taste is a guess. | Ask for 1–3 reference screenshots, or show 2–3 quick theme options as screenshots first. |
 | **Testing on real devices** | Can't run a real iPhone or Fire TV here. | Playwright at iPhone 390×844 (WebKit) and 1920×1080 (Chromium); give the user a 5-minute on-device test list. |
+| **Cruise sites** (cruise-tracker) | The cloud sandbox gets a proxy 403 for ncl.com / royalcaribbean.com, and cruise sites tend to block cloud servers as bots. | ✅ Decided: price checks run in the user's own Chrome via Claude in Chrome. Alternatives: allow the hosts and try the cloud; a paid scraping service (e.g. Apify). |

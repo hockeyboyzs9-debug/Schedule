@@ -12,6 +12,8 @@ A studio for making **many kinds of games** played in public: bar/restaurant gam
 
 **Separate project:** `franchise-rescue/` is a personal hockey GM sim with its own `CLAUDE.md` and decisions; the party-game rules below don't apply there.
 
+**Separate project:** `cruise-tracker/` is a cruise price tracker for the user's travel-agent work (skills `cruise-quote-tracker`, `ncl-navigator`, `royal-caribbean-navigator` and their `*-skill-repair` skills), with its own `CLAUDE.md`; the party-game rules don't apply there.
+
 See `docs/architecture.md` for the engine and module layout, and `docs/venue-setup.md` for the checklist for the night.
 
 ## Standing rules
