@@ -26,6 +26,8 @@ The owner is a travel agent. They type a cruise quote in chat; Claude stores it 
 - `history/<quote-id>.csv` — one row per check.
 - `screenshots/` — proof image per check (`<quote-id>_<YYYY-MM-DD>.png`). Not committed to git (see `.gitignore`); prune ones older than 60 days.
 - `proposals/` — repair drafts waiting for approval.
+- `handoff/AGENT.md` — brief for setting this up on another computer (Luke's MacBook): plan mode first, interview, then setup.
+  `bash cruise-tracker/scripts/make-kit.sh cruise-tracker/handoff/cruise-tracker-kit.zip` builds the zip to send (rebuild after any skill change).
 - `scripts/import-csv.cjs` — import rows from the owner's sheet (`--rows 0,1`, `--dry-run`).
 - `scripts/ncl-check.cjs` — backup NCL check for a cloud session (`NODE_PATH=$(npm root -g) node cruise-tracker/scripts/ncl-check.cjs <quote-id>`).
 
