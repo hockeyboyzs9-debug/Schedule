@@ -23,41 +23,33 @@ the cruise line. You decide what to do with each result.
 
 ## Part 2 — Install the skills (one time)
 
-1. Open Claude Code (desktop **Code** tab: start a new session in any folder, e.g. your home folder; or Terminal: `claude`).
-2. **Attach both files** to your first message (drag them into the message box), or leave them in Downloads.
+1. Start a **new** Claude Code session.
+2. Upload both files from your **Downloads** folder (drag them into the message box).
 3. Copy everything in the grey box below, paste it as your message, and send.
-4. Claude asks permission before unzipping and copying files: approve those.
+4. Claude asks permission to create the folder and copy files: approve those.
 5. When Claude says it's done, **start a new session in the `Cruise-Tracker` folder** (Part 3). The skills only load in
-   a session opened in that folder.
+   a session opened in that folder. The Chrome connection, git (for undoing skill changes) and anything else are set up
+   during the Part 3 interview, after you approve the plan.
 
 ### The setup prompt
 
 ```text
-Hi Claude. I'm Luke, a travel agent. I've attached (or saved in ~/Downloads) two files: cruise-tracker-kit.zip and
-AGENT.md. They install a Cruise Price Tracker: skills that re-check my clients' booked cruise prices on ncl.com and
-royalcaribbean.com in my own Chrome (Claude in Chrome extension). Please install it:
+Please install my Cruise Price Tracker. I uploaded two files from my Downloads folder: cruise-tracker-kit.zip and AGENT.md.
 
-1. Find both files (use the paths of my attachments if there are any, otherwise ~/Downloads). Don't open any cruise
-   websites yet.
-2. Unzip cruise-tracker-kit.zip and put the contents of its cruise-tracker-kit folder in ~/Cruise-Tracker (create it).
-   If ~/Cruise-Tracker already exists, don't overwrite it: tell me what's different and ask first.
-3. Compare my uploaded AGENT.md with ~/Cruise-Tracker/AGENT.md. If they differ, keep the newer one and tell me.
-4. Check the install. These must exist in ~/Cruise-Tracker:
-   AGENT.md, LUKE-START-HERE.md, CLAUDE.md, cruise-tracker/CLAUDE.md, cruise-tracker/quotes.json, the history folder,
-   cruise-tracker/scripts/import-csv.cjs and ncl-check.cjs, and 5 skills in .claude/skills/ (cruise-quote-tracker,
-   ncl-navigator, royal-caribbean-navigator, ncl-skill-repair, royal-caribbean-skill-repair), each with a SKILL.md.
-   Tell me how many quotes are in quotes.json.
-5. Run `cd ~/Cruise-Tracker && git init && git add -A && git commit -m "Install cruise tracker kit"` so every future
-   skill change can be undone. If git isn't installed, macOS will offer the Command Line Tools: tell me to accept.
-6. Check whether this session has Claude in Chrome tools. Tell me yes/no. If no, explain in plain words how to turn the
-   Chrome connection on (claude --chrome or /chrome in Terminal; the Chrome toggle in the desktop app).
-7. Optional backup for Norwegian checks without Chrome: ask me first. If I say yes, run `npm install playwright` and
-   `npx playwright install chromium` in ~/Cruise-Tracker. If Node isn't installed, say so and skip it.
-8. Finish with a short summary: what's installed where, what's missing, and the exact steps for my next session:
-   open a NEW Claude Code session in ~/Cruise-Tracker with Chrome connected, switch to plan mode, and say
-   "Read AGENT.md and start the handoff."
-Don't start the AGENT.md interview in this session: the skills only load in a session opened in ~/Cruise-Tracker.
+Do only this:
+1. Create a new folder: ~/Cruise-Tracker
+   If that folder already exists, stop and ask me what to do.
+2. Unzip cruise-tracker-kit.zip and copy everything inside its "cruise-tracker-kit" folder into ~/Cruise-Tracker.
+3. Show me the list of files now in ~/Cruise-Tracker.
+4. Tell me the next step.
+
+Rules:
+- Don't change, move or delete any other file or folder on my Mac. Leave the files in Downloads as they are.
+- Don't install anything, don't open any websites, and don't edit any of the files you copied.
+- If something doesn't work, stop and tell me in plain words. Don't try workarounds.
 ```
+
+When it's done, close this session and go to Part 3.
 
 ## Part 3 — First real session: the interview (~20–30 minutes)
 
