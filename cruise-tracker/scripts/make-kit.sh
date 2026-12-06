@@ -7,6 +7,7 @@ OUT="$(cd "$(dirname "$OUT")" && pwd)/$(basename "$OUT")"
 TMP="$(mktemp -d)"; KIT="$TMP/cruise-tracker-kit"
 mkdir -p "$KIT/.claude/skills"
 cp cruise-tracker/handoff/AGENT.md "$KIT/AGENT.md"
+cp cruise-tracker/handoff/LUKE-START-HERE.md "$KIT/LUKE-START-HERE.md"
 for s in cruise-quote-tracker ncl-navigator royal-caribbean-navigator ncl-skill-repair royal-caribbean-skill-repair; do
   cp -R ".claude/skills/$s" "$KIT/.claude/skills/"
 done
@@ -15,7 +16,7 @@ rm -rf "$KIT/cruise-tracker/handoff"
 find "$KIT/cruise-tracker/screenshots" -type f ! -name .gitkeep -delete
 cat > "$KIT/CLAUDE.md" <<'EOF'
 # Cruise Price Tracker
-Start with `AGENT.md` (handoff brief: plan mode first, interview the owner, then set up).
+Luke: read `LUKE-START-HERE.md`. Claude: start with `AGENT.md` (handoff brief: plan mode first, interview the owner, then set up).
 Project rules, owner decisions and status: `cruise-tracker/CLAUDE.md`. Skills: `.claude/skills/`.
 EOF
 rm -f "$OUT"; (cd "$TMP" && zip -qr "$OUT" cruise-tracker-kit)

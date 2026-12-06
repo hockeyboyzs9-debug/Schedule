@@ -1,12 +1,8 @@
 # AGENT.md — Cruise Price Tracker handoff (for Claude Code on Luke's MacBook)
 
 > **Claude: read this whole file before doing anything else.** It is your brief for this project.
-> **Luke:** open Terminal in the kit folder and start Claude Code in plan mode, then paste the line below:
-> ```bash
-> claude --permission-mode plan
-> ```
-> `Read AGENT.md and start the handoff.`
-> (Already in Claude Code? Press **Shift+Tab** until the footer says "plan mode", then paste the same line.)
+> **Luke:** follow `LUKE-START-HERE.md` (in the zip). Short version: install once with the setup prompt, then start each
+> session in the `~/Cruise-Tracker` folder with Chrome connected, and say `Read AGENT.md and start the handoff.`
 
 ---
 
@@ -17,8 +13,10 @@
    `.claude/skills/` (`cruise-quote-tracker`, `ncl-navigator`, `royal-caribbean-navigator`, `ncl-skill-repair`,
    `royal-caribbean-skill-repair`), `cruise-tracker/quotes.json`, `cruise-tracker/history/`. Check what this Mac has:
    `node -v`, whether Playwright is installed, and whether **Claude in Chrome** tools (`mcp__claude-in-chrome__*`) are
-   available in this session. If the skill files are missing, stop and tell Luke to unzip the full kit
-   (`cruise-tracker-kit.zip`) and start Claude Code from inside that folder.
+   available in this session. Use `mcp__claude-in-chrome__*` or whatever Chrome tools this session has (the side panel's are
+   called `mcp__claude-device__chrome_*`). If the skill files are missing, the kit isn't installed yet: follow the install
+   steps in `LUKE-START-HERE.md` → "The setup prompt" (unzip to `~/Cruise-Tracker`), then tell Luke to start a new session
+   in that folder.
 3. **Greet Luke in 3–4 plain sentences:** what the tracker does, what was already tested (§1), and that you'll ask
    questions in a few short rounds so you both agree on how it should work before anything runs.
 4. **Grill him** (§2). Then write the plan (§3).
@@ -163,6 +161,7 @@ For each new quote Luke adds (sheet row or typed):
 ## 6. Files in the kit
 ```
 AGENT.md                       this file
+LUKE-START-HERE.md             Luke's guide: setup prompt, daily use, troubleshooting
 CLAUDE.md                      short project note (points here)
 .claude/skills/                cruise-quote-tracker, ncl-navigator, royal-caribbean-navigator,
                                ncl-skill-repair, royal-caribbean-skill-repair
