@@ -5,9 +5,9 @@
       "line": "ncl",
       "ship": "Norwegian Bliss",
       "sail_date": "2027-02-13",
-      "nights": null,
-      "departure_port": null,
-      "itinerary": null,
+      "nights": 8,
+      "departure_port": "New York (Manhattan)",
+      "itinerary": "8-day Bahamas round-trip New York: Great Stirrup Cay, Orlando (Port Canaveral) & Nassau",
       "cabin_type": "Inside",
       "category_code": "IA",
       "cabin_assignment": "assigned",
@@ -43,7 +43,10 @@
       "quoted_on": null,
       "client_ref": "JS",
       "status": "active",
-      "notes": "Cabin type inferred from code IA (NCL inside category) - confirm. Final payment date already passed (2026-10-16). Agent confirmed add-ons are in the total; standard public pricing (no discounts). Tracking for reference despite passed final payment."
+      "notes": "Cabin type inferred from code IA (NCL inside category) - confirm. Final payment date already passed (2026-10-16). Agent confirmed add-ons are in the total; standard public pricing (no discounts). Tracking for reference despite passed final payment.",
+      "ship_code": "BLISS",
+      "itinerary_code": "BLISS8NYCPCVNPINASNYC",
+      "package_id": "23392389"
     }
   ]
 }

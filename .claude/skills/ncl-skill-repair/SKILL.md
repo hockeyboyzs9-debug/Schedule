@@ -6,7 +6,7 @@ description: Diagnose and propose a fix when the NCL (Norwegian) price check bre
 # NCL (Norwegian) skill repair
 
 The user chose **propose → approve**: never edit `.claude/skills/ncl-navigator/SKILL.md` until they say yes.
-Runs in the user's Chrome via Claude in Chrome (read `anthropic-skills:chrome-browser` first).
+Runs in the **cloud browser** (Playwright Chromium, preinstalled; `NODE_PATH=$(npm root -g)`). The check itself is `cruise-tracker/scripts/ncl-check.cjs`; a fix usually means editing that script **and** the navigator skill together. Put exploration scripts in the session scratchpad, not the repo.
 
 ## Input
 The quote that failed and the navigator's failure report (`broken_step`, expected, seen, screenshot).
@@ -15,7 +15,7 @@ The quote that failed and the navigator's failure report (`broken_step`, expecte
 1. **Rule out a one-off.** Reload once and retry the failed step. Also check: popup covering the page, site
    maintenance notice, wrong country/currency, logged-out prompt, slow load. If the retry works, report
    "transient — no change needed" and stop.
-2. **Re-walk the flow by hand** from step 1 of `ncl-navigator` with the failed quote, at a human pace.
+2. **Re-walk the flow step by step** with throwaway Playwright scripts (screenshot each page; log the site's `/api/` data calls — that's how the NCL flow was mapped) from step 1 of `ncl-navigator` with the failed quote, at a human pace.
    At every step, screenshot to `cruise-tracker/proposals/<date>-ncl-stepN.png` and note the visible text and
    position of what you used. Find exactly what moved, was renamed, was added (new step/popup) or removed.
 3. **Draft the fix** in `cruise-tracker/proposals/ncl-<YYYY-MM-DD>.md`:
@@ -31,6 +31,9 @@ The quote that failed and the navigator's failure report (`broken_step`, expecte
    **On rejection or "not now":** leave the navigator unchanged; that line's checks keep reporting "couldn't check".
 
 ## Don'ts
-- No logging in, no entering guest/payment details, no bypassing captchas or bot checks. If a captcha or block page
-  appears, report it: the user may need to solve it in their browser.
+- No logging in, no entering guest/payment details, no bypassing captchas or bot checks. If a block page appears
+  (e.g. royalcaribbean.com's "ON VACATION" page, or HTTP 403), that's not a layout change: report it, and suggest a
+  retest later or the fallback options in `cruise-tracker/CLAUDE.md`.
+- A request refused by the sandbox proxy (`ERR_TUNNEL_CONNECTION_FAILED` on a host the page needs) means a host must be
+  added to the cloud environment's allowed hosts — propose it with the environment tools; don't work around it.
 - Don't change the quote records to make a check "pass".

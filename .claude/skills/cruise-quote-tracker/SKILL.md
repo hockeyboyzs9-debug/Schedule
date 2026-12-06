@@ -5,9 +5,9 @@ description: Track cruise quotes for a travel agent and re-check their public pr
 
 # Cruise quote tracker
 
-Project folder: `cruise-tracker/` (read its `CLAUDE.md` first). Checks run in the user's **own Chrome via Claude in
-Chrome** — read the `anthropic-skills:chrome-browser` skill before the first browser step. If Claude in Chrome isn't
-available in this session (e.g. a cloud session), say so and stop; never invent or estimate a price.
+Project folder: `cruise-tracker/` (read its `CLAUDE.md` first). Checks run in the **cloud browser** (Playwright
+Chromium in the cloud session) through each line's check script. If a site can't be reached or blocks the browser,
+report that; never invent or estimate a price.
 
 ## 1. Add a quote
 Parse the user's text into a record and append it to `cruise-tracker/quotes.json` → `quotes[]`:
@@ -59,15 +59,17 @@ Rules:
 
 ## 2. Run checks
 For each `active` quote (or the ones the user named):
-1. Call the line's navigator: `ncl-navigator` or `royal-caribbean-navigator`, passing the quote record.
+1. Follow the line's navigator (`ncl-navigator` → `node cruise-tracker/scripts/ncl-check.cjs <id>`;
+   `royal-caribbean-navigator` — currently blocked, see that skill).
 2. The navigator returns a **result**:
    ```json
    {"status": "ok|sold_out|sailing_not_found|broken",
-    "price_total": 4199.00, "price_per_person": 2099.50, "includes_taxes": true, "currency": "USD",
+    "fare_plus_taxes": 2718, "fare": 2178, "taxes_and_fees": 540, "perks_charges": 576, "site_grand_total": 3294,
+    "price_per_person": 1359, "includes_taxes": true, "currency": "USD",
     "category_code": "4D", "promo_text": "60% off 2nd guest", "screenshot": "cruise-tracker/screenshots/<id>_<date>.png",
     "broken_step": null, "notes": ""}
    ```
-3. Convert to the quote's basis (total vs per person, with/without taxes) before comparing. If the site's basis
+3. Compare `fare_plus_taxes` with the quote's `cruise_fare_to_compare`. Convert to the quote's basis (total vs per person, with/without taxes) before comparing. If the site's basis
    can't be matched (e.g. taxes not shown), say so in notes and compare like with like only.
 4. Append a row to `cruise-tracker/history/<id>.csv` (create with header if missing):
    `checked_at,status,price_found,quoted_price,change,change_pct,promo_text,screenshot,notes`

@@ -1,16 +1,20 @@
 ---
 name: royal-caribbean-navigator
-description: Step-by-step playbook for finding one exact Royal Caribbean (royalcaribbean.com) sailing and stateroom category in the user's Chrome (Claude in Chrome) and reading its current public price. Use when cruise-quote-tracker checks a Royal Caribbean quote, or the user asks to look up a Royal Caribbean cruise price. Returns a structured result or a "broken at step N" report for royal-caribbean-skill-repair.
+description: Step-by-step playbook for finding one exact Royal Caribbean (royalcaribbean.com) sailing and stateroom category in the cloud browser and reading its current public price. Use when cruise-quote-tracker checks a Royal Caribbean quote, or the user asks to look up a Royal Caribbean cruise price. Returns a structured result or a "broken at step N" report for royal-caribbean-skill-repair.
 ---
 
 # Royal Caribbean navigator
 
-**Last verified live:** _never — UNVERIFIED._ The landmarks below are a starting outline. On the first live session,
-walk the flow with a real sailing in the user's Chrome and replace every `UNVERIFIED` line with what is actually on
-the page (visible text, role, position), then set the date above. Until then, report every result as
-"unverified mapping" and ask the user to confirm the price on screen.
+**Status 2026-12-06: BLOCKED from the cloud browser.** Every royalcaribbean.com page (home, /cruises, ship pages)
+returns HTTP 200 with a static "OOPS... LOOKS LIKE ROYALCARIBBEAN.COM IS ON VACATION" page served by Akamai
+(`server: AkamaiNetStorage`). Most likely the site refuses cloud/datacenter visitors (it could also be real
+maintenance). Retest before mapping; if it stays blocked, see the fallback options in `cruise-tracker/CLAUDE.md`.
 
-Read `anthropic-skills:chrome-browser` before the first browser step. Work in a new tab, one quote at a time.
+**Last verified live:** _never — UNVERIFIED._ Once the site loads, map it the way `ncl-navigator` was mapped (throwaway
+Playwright scripts, screenshot each page, log the site's own data calls), write
+`cruise-tracker/scripts/royal-caribbean-check.cjs` returning the same result shape as `ncl-check.cjs`, and replace the
+`UNVERIFIED` outline below.
+
 
 ## Input
 A quote record from `cruise-tracker/quotes.json` (`line: "royal-caribbean"`).
