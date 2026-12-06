@@ -10,8 +10,9 @@ the first browser step. Work in a new tab, one quote at a time, at a normal pace
 (e.g. a cloud session), say so and stop. Never guess a price.
 
 **Last verified:** site flow, URLs and price data mapped 2026-12-06 (Norwegian Bliss, Feb 13 2027, IA) with a cloud
-browser; Balcony path verified 2026-12-06 (Norwegian Aura, Jul 29 2028, BF, cloud backup script). **Not yet walked in the user's Chrome**: on the first Chrome run, confirm each landmark below, fix anything
-that differs, and set "verified in Chrome: <date>" here.
+browser; Balcony path verified 2026-12-06 (Norwegian Aura, Jul 29 2028, BF, cloud backup script).
+**Verified in Chrome: 2026-12-06** (Bliss IA and Aura BF, both matching the cloud prices to the dollar). Landmarks below
+held; Chrome-specific differences are marked "Chrome:".
 
 ## Input
 A quote from `cruise-tracker/quotes.json` (`line: "ncl"`). Useful saved fields: `ship_code`, `itinerary_code`,
@@ -21,7 +22,8 @@ A quote from `cruise-tracker/quotes.json` (`line: "ncl"`). Useful saved fields: 
 If a landmark and its fallback both fail: stop, screenshot, return `status: "broken"`, `broken_step`, expected vs seen.
 
 1. **Ship's cruises.** Open `https://www.ncl.com/vacations?ships=<SHIP_CODE>` (Norwegian Bliss → `BLISS`: the ship
-   name's last word in capitals). Close cookie/sign-up popups.
+   name's last word in capitals). Close cookie/sign-up popups. Chrome: a OneTrust cookie bar at the bottom ("Accept" /
+   "More Options" / ×) — close it with **×**, don't accept.
    - Landmark: page title "Norwegian Bliss Cruise Itineraries | NCL", a list of itinerary cards.
    - Fallback: Find a Cruise → filter Ship.
 2. **Find the sailing.** Each card links to `/vacation-builder?itineraryCode=<CODE>`. Open the card matching the
@@ -58,14 +60,25 @@ If a landmark and its fallback both fail: stop, screenshot, return `status: "bro
 5. **Select.** Click **Select** on that card. The right-hand box then shows the stateroom, "Free at Sea™ Added",
    **View Guest Breakdown**, "Total $X Per Stateroom — Includes taxes, fees and port expenses".
    - Note: Select picks the *cheapest* code in the card (for "Inside" usually the guarantee **IF**), not necessarily
-     the quote's code. It also assigns an "Our choice" cabin number (e.g. Balcony #9878, Deck 9, Middle); that number
+     the quote's code. Chrome (2026-12-06): Select on **Inside** gave "Inside Guarantee" (IF, no cabin number, Total
+     $3,214); Select on **Balcony** gave "Balcony #9882 — Our choice, Middle, Deck 9" and priced **BF**. It also assigns an "Our choice" cabin number (e.g. Balcony #9878, Deck 9, Middle); that number
      won't match the client's cabin and doesn't change the category price.
 6. **Price the exact code.** Either:
-   - **UI:** "Choose From Deck Plan" → pick a cabin in the quote's category, then read the box; _UI path not yet verified_; or
+   - **UI (verified in Chrome 2026-12-06):** "Choose From Deck Plan" opens "Choose your stateroom": **1. Location**
+     (Aft / Mid-Ship / Forward radios, each "+ $X Per Stateroom" over the guarantee), **2. Deck** dropdown, **3. Stateroom**
+     list ("Inside, Stateroom #14401, + $80") beside a deck map, footer "Total $X" + **Select Stateroom**. The location
+     *is* the category: Bliss Inside **Mid-Ship = IA** (+$80 = IA−IF), **Forward = IB** (+$20). Pick the location whose
+     surcharge equals (code fare − guarantee fare), click a cabin, read the footer Total (Bliss IA, cabin 14401 = $3,294;
+     the page's price-summary request showed `pricedCategoryCode: "IA"`). Close with × — don't Select Stateroom/Continue; or
    - **In-page request (verified):** with the JavaScript tool, capture the page's own `POST /api/vacation-builder/price-summary`
      body (or rebuild it): `{"packageId":"<PKG>","stateroomFilters":[{"id":"0","mainCabin":true,"numberOfGuests":N,
      "stateroomTypeCode":"INSIDE","pricedCategoryCode":"<CODE>","fareCodes":[<same as the page used, e.g. "ALL4CHO">],
      "guests":[],"vouchers":[]}],"userFareCodes":[]}` and POST it from the page.
+     Chrome: install a small fetch/XHR listener (JavaScript tool) *before* clicking Select to capture the page's own body,
+     then re-POST it with the original fetch and only `pricedCategoryCode` changed. Pricing several codes in one go
+     (IA/IB/IF) is a cheap way to see the whole card. `guests` can't hold ages: any entry needs guest details
+     (`reservationOwner` …) → HTTP 400 INVALID_PAYLOAD. Leave it `[]`.
+     The response's `TOTALS` group `price` is a meaningless sum; read its "Total" item.
 7. **Read the price** (from the box + View Guest Breakdown, or the price-summary response):
    - **Stateroom** = cruise fare after the auto promo (e.g. "50% Off All Cruises"), with a struck-through "was" fare.
    - **Free at Sea™** = *charges* for bundled perks (open bar $228/guest, specialty dining $60/guest on 7–8 nights, Wi-Fi,
@@ -77,6 +90,9 @@ If a landmark and its fallback both fail: stop, screenshot, return `status: "bro
      `fare_plus_taxes` (default), or `fare_plus_taxes_plus_perk_charges` = fare + taxes + the Free at Sea charges listed in
      `perk_charges_in_compare` (e.g. `["beverage","dining"]` → "Unlimited Open Bar" + "Specialty Dining"). Compare
      `compare_price` with `cruise_fare_to_compare`.
+   - **View Guest Breakdown** (link above the Total) shows per guest: Stateroom (with was-price and promo), Free at Sea
+     lines labelled "Package Gratuities", More Offers (e.g. "2-For-1 Deposits", "$100USD Onboard Credit" = Included),
+     Subtotal, taxes per guest, Total. Good for the screenshot.
 8. **Screenshot** the box (and breakdown) to `cruise-tracker/screenshots/<quote-id>_<YYYY-MM-DD>.png` if the tools allow
    saving; otherwise describe what it showed in the history notes.
    Do **not** click Continue into guest details, log in, or go near payment.
@@ -87,6 +103,13 @@ The result object in `cruise-quote-tracker` §2.
 ## Known quirks
 - Ages aren't asked at this step; prices are for N guests. NCL charges the 2nd guest the same fare whether adult or child;
   kids get a soda package instead of open bar later in booking (perk charges differ, fare doesn't).
+- Free at Sea charges (from the Inside card's More Details, 2026-12-06): open bar gratuity $32/guest/day (2–5 nights),
+  $28.50/guest/day (6+ nights); guests 1–2 **under 21** get juice + soda at **$12.50/day** instead; guests 3+ under 21 get
+  no drink package. Specialty dining is per guest on the reservation (under-13s eat free from the kids' menu). So a
+  family quote's perk charges differ from the site's adult-only number (Bliss: adult open bar $228 + child soda $100).
+  Free at Sea has a **Remove Offer** link: perks are optional and change the Total.
+- Cards can carry **"Not Available"** or **"Sold Out"** badges (seen on Aura Solo/Family Inside): both mean `sold_out`.
+- Chrome: tiles respond to a normal click (the cloud browser needed a mouse-position click).
 - No residency question for US visitors; prices are USD.
 - Promos rotate with countdown banners; report a new promo even if the price didn't move.
 - Reference results (2026-12-06, 2 guests):

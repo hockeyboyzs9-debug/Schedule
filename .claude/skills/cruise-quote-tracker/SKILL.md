@@ -6,8 +6,9 @@ description: Track cruise quotes for a travel agent and re-check their public pr
 # Cruise quote tracker
 
 Project folder: `cruise-tracker/` (read its `CLAUDE.md` first). Checks run in the user's **own Chrome via the Claude in
-Chrome extension** — read `anthropic-skills:chrome-browser` before the first browser step. If the Chrome tools aren't
-available in this session (e.g. a cloud session), say so; NCL can still run with the backup script
+Chrome extension** — read `anthropic-skills:chrome-browser` before the first browser step. The Claude in Chrome **side
+panel** counts: its `mcp__claude-device__chrome_*` tools work even when the session itself runs in the cloud. If no Chrome
+tools are available, say so; NCL can still run with the backup script
 `cruise-tracker/scripts/ncl-check.cjs` (Royal Caribbean blocks cloud browsers). Never invent or estimate a price.
 
 ## 1. Add a quote

@@ -53,8 +53,8 @@
       "line": "royal-caribbean",
       "ship": "Utopia of the Seas",
       "sail_date": "2027-06-28",
-      "nights": null,
-      "departure_port": null,
+      "nights": 4,
+      "departure_port": "Orlando (Port Canaveral)",
       "cabin_type": "Ocean View Balcony",
       "category_code": "4D",
       "cabin_assignment": "assigned",
@@ -90,7 +90,7 @@
       "quoted_on": null,
       "client_ref": "KN",
       "status": "active",
-      "notes": "",
+      "notes": "Residency not recorded: RC offers state resident rates (a '10% Off Resident Rate' badge showed on Utopia sailings); confirm KN's state. Quoted $50 OBC not shown in the public flow.",
       "sheet": {
         "index": "0",
         "checked": "2026-12-05",
@@ -104,7 +104,8 @@
         "advisor_new_total": null,
         "advisor_difference": null,
         "advisor_breakdown": null
-      }
+      },
+      "itinerary": "4 Night Perfect Day CocoCay & Bahamas Cruise"
     },
     {
       "id": "ncl-aura-20280729-bf",
