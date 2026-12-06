@@ -108,6 +108,17 @@ The result object in `cruise-quote-tracker` §2.
   no drink package. Specialty dining is per guest on the reservation (under-13s eat free from the kids' menu). So a
   family quote's perk charges differ from the site's adult-only number (Bliss: adult open bar $228 + child soda $100).
   Free at Sea has a **Remove Offer** link: perks are optional and change the Total.
+- A **survey popup** ("Welcome! … complete a short survey", Yes/No, emplifi) can appear after a few clicks and swallow
+  the next click: click **NO**, then redo the click.
+- The JavaScript tool sometimes fails on the stateroom page after Select (seen on the Haven), and a page-loaded fetch
+  hook may miss the request. Then POST price-summary yourself with the body pattern in step 6 (`stateroomTypeCode`:
+  INSIDE/OCEANVIEW/BALCONY/MINISUITE/SUITE/HAVEN) — it doesn't need the page's own body.
+- Haven (Bliss Feb 19 2028, 4 guests): card "The Haven 2-Bedroom Family Villa with Large Balcony" = **H5**, "… Villa with
+  Balcony" = **H6**. Select auto-picked villa #17104; deck plan showed one location (Forward, Deck 17), 8 villas, all +$0.
+  The client's own cabin shows greyed (taken by them).
+- The 3rd/4th guest fare is a small "guest 3/4" price (Bliss Haven: $229 each vs $6,199 for guests 1–2).
+- Finding a sailing for any date: list the ship's itineraries with `/api/v2/vacations/search?ships=<SHIP>&…` (response
+  key `itineraries[].code`, `total`), then query each itinerary's `/sailings?numberOfGuests=N` for the date. One JS call.
 - Cards can carry **"Not Available"** or **"Sold Out"** badges (seen on Aura Solo/Family Inside): both mean `sold_out`.
 - Chrome: tiles respond to a normal click (the cloud browser needed a mouse-position click).
 - No residency question for US visitors; prices are USD.

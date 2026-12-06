@@ -53,6 +53,8 @@ separately, never compared directly.
       Aura BF $3,977 (−$555.10), both unchanged; `ncl-navigator` verified, deck-plan route mapped.
 - [x] Royal Caribbean mapped in Chrome (2026-12-06): Chrome is not blocked. KN · Utopia 4D cabin 6708 = $2,620.96, no change.
       Checked with residency blank; re-check with Massachusetts (the default since the owner's rule).
+- [x] Full sheet imported (21 quotes, 2026-12-06). Checked in Chrome: KS, KN, JN, LS, BP, DL, CD, CK, MA, RC, ST, VH
+      (+ JS, JO earlier). Still to check (Legend Nov 13): DT V4, LD D5, LP CB, JH FB, WF/WS JS, RM SF.
 - [ ] Repair-skill drill (corrupt one landmark in a copy of a navigator, confirm a correct proposal).
 - [ ] Scheduled checks (e.g. Mon/Wed/Fri) as a scheduled task in the Claude desktop app on the owner's computer
       (computer on, Chrome open).

@@ -106,6 +106,20 @@ For each `active` quote (or the ones the user named):
 Pace: one quote at a time, no parallel tabs, a few seconds between pages. Don't re-check a quote more than once a day
 unless the user asks.
 
+## 2b. Double-check every quote (owner asked, 2026-12-06)
+Before reporting a price, confirm it is the same trip the client booked:
+- Ship, sail date **and** weekday/length/port match (Royal Caribbean drawer: "Sunday, Mar 7 – Sunday, Mar 14, 2027").
+- Party priced as the cruise line counts it (RC: 13+ = adult; NCL: N guests, ages not asked) and residency set (MA default).
+- Exact category code is on screen (RC Room Location badge / list row; NCL price-summary `pricedCategoryCode`), and the
+  client's cabin number if known. If the code isn't offered, report `sold_out` and give the nearest guarantee as a
+  reference price, clearly labelled — never as the client's price.
+- The breakdown adds up (fare − discounts + taxes = total; NCL fare + taxes + listed perk charges = site Total).
+- Compare with the sheet's last check (`sheet.verified_comparable`): a difference means either a real change or a
+  different party/residency/code — say which.
+- Group quotes by sailing + party size: one walk-through covers every client with that sailing and party (e.g. Legend
+  Nov 13 2-adult balcony = RC, ST, VH, LP). Same cabin + same price for two clients → likely duplicate row; say so.
+- Compare the quote's `final_payment_due` with the "Balance due" a new booking shows; flag a mismatch.
+
 ## 3. Report
 Lead with drops. Plain-language table:
 
