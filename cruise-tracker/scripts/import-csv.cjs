@@ -95,7 +95,7 @@ function toQuote(r) {
       category_code: cat,
       cabin_assignment: /guarantee/i.test(r['Assignment']) ? 'guarantee' : /assigned/i.test(r['Assignment']) ? 'assigned' : null,
       guests: [...Array.from({ length: adults }, () => ({ age: null, type: 'adult' })), ...kids],
-      residency: null,
+      residency: 'MA', // owner rule: Massachusetts unless stated otherwise
       discounts: [],
       quoted_price: total,
       price_basis: 'total',

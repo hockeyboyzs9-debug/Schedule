@@ -37,8 +37,9 @@ If a landmark and its fallback both fail: stop, screenshot, return `status: "bro
    (steps: Party Size → Room Selection → Add ons → Review → Guest Info → Pay). Nothing is held or reserved here.
 6. **Party Size.** "Room 1 Configuration": **Adults (Age 13+)** and **Children (Age 0-12)** with −/+. Match the quote
    (kids 13+ count as adults). **Apply a promo code and exclusive rates** opens a panel with: Crown & Anchor/email verify,
-   promo code, **State/province of residency** dropdown, **Seniors (55+)**, **Police & EMT**, **Military**. Set residency
-   / discounts **only** if the quote used them; otherwise leave blank and close (×). Click **Continue to Room Selection**.
+   promo code, **State/province of residency** dropdown, **Seniors (55+)**, **Police & EMT**, **Military**. Always set
+   **State/province of residency = the quote's `residency`, which defaults to Massachusetts** (owner rule: MA unless they
+   say otherwise). Tick senior/police/military **only** if the quote used them. Close (×). Click **Continue to Room Selection**.
 7. **Room Selection.** Tabs Interior / Ocean View / Balcony / Suite with "From $X". Under the tab, "N options available":
    guarantee cards first ("Royal chooses your … Balcony"), then named classes, each with "$X USD /person*" and
    "$Y Total/Room" and a **Select** (a radio; find it as "Select your <class>, Starting from …").
@@ -68,12 +69,12 @@ on the quote as `rc_room_url` and try it first next time (fall back to steps 1�
 
 ## Known quirks
 - Cards in the search list carry badges like "Last Minute Cruise Deals", "**10% Off Resident Rate**", "Early Booking
-  Bonus": resident rates exist, so a quote's `residency` can change the price. Ask for it if the quote used one.
+  Bonus": resident rates exist, so `residency` can change the price. Default Massachusetts unless the owner states another.
 - Prices on every step "include taxes and fees". The search list and date chips show the cheapest room per person.
 - Onboard-credit offers from a quote (e.g. "$50 OBC") weren't shown in the public flow up to Room Location.
 - The page fetch/XHR listener trick used on NCL is lost when the booking flow loads a new page; reading the visible
   Summary/list text was enough here.
-- Reference (2026-12-06, 2 adults, no residency): Utopia Jun 28 2027 4-night, 4D cabin 6708 Aft: fare $3,722, discounts
+- Reference (2026-12-06, 2 adults, residency left blank, before the MA rule): Utopia Jun 28 2027 4-night, 4D cabin 6708 Aft: fare $3,722, discounts
   −$1,317, taxes $215.96, total $2,620.96 ($1,311 pp). Cheapest balcony guarantee total $2,064.96.
 
 ## Troubleshooting (try before `royal-caribbean-skill-repair`)

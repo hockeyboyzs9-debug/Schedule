@@ -68,7 +68,7 @@
           "type": "adult"
         }
       ],
-      "residency": null,
+      "residency": "MA",
       "discounts": [],
       "quoted_price": 2838.96,
       "price_basis": "total",
@@ -90,7 +90,7 @@
       "quoted_on": null,
       "client_ref": "KN",
       "status": "active",
-      "notes": "Residency not recorded: RC offers state resident rates (a '10% Off Resident Rate' badge showed on Utopia sailings); confirm KN's state. Quoted $50 OBC not shown in the public flow.",
+      "notes": "Residency MA by owner default (2026-12-06). First Chrome check ran with residency blank; re-check with MA set. Quoted $50 OBC not shown in the public flow.",
       "sheet": {
         "index": "0",
         "checked": "2026-12-05",
@@ -127,7 +127,7 @@
           "type": "adult"
         }
       ],
-      "residency": null,
+      "residency": "MA",
       "discounts": [],
       "quoted_price": 5531.42,
       "price_basis": "total",

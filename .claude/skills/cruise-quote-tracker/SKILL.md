@@ -26,7 +26,7 @@ Parse the user's text into a record and append it to `cruise-tracker/quotes.json
   "cabin_type": "Balcony",               // Inside | Oceanview | Balcony | Suite | Haven/Suite class etc.
   "category_code": "4D",                 // exact code if known; null if the quote was "cheapest balcony"
   "guests": [{"age": 40}, {"age": 38}],
-  "residency": "FL",                     // state/country; affects price
+  "residency": "MA",                     // state/country; affects price. Default MA (owner rule)
   "discounts": [],                       // e.g. "senior", "military", "loyalty:Diamond" — only if the quote used them
   "quoted_price": 4310.00,
   "price_basis": "total",                // "total" | "per_person"
@@ -72,8 +72,11 @@ header row first).
 
 Rules:
 - Ask **one short message** only for missing fields that change the price: ship, sail date, cabin type/category,
-  number and ages of guests, residency, whether the price is per person or total and with or without taxes.
-  Sensible defaults to state (not ask): 2 adults, USD, the user's usual residency once known.
+  number and ages of guests, whether the price is per person or total and with or without taxes.
+  Sensible defaults to state (not ask): 2 adults, USD, **residency Massachusetts (MA)**.
+- **Residency rule (owner, 2026-12-06): always use Massachusetts unless the owner states another state for that quote.**
+  A quote with no residency gets `"MA"`; set it on every site that asks (Royal Caribbean's "State/province of residency").
+  Only an explicit state from the owner overrides it.
 - Echo the stored quote back as one line so the user can spot a mistake.
 - Mark quotes `expired` automatically once `sail_date` has passed.
 

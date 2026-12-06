@@ -19,6 +19,7 @@ The owner is a travel agent. They type a cruise quote in chat; Claude stores it 
 - **Quote input:** typed in chat, or rows from the owner's tracker sheet (CSV) via `scripts/import-csv.cjs`.
 - **Skill learning (2026-12-06):** while checking, Claude adds what it learns about each site (quirks, fixes, troubleshooting)
   straight into the navigator skills. Repairs after a *site change* still go through propose → approve.
+- **Residency (2026-12-06):** always Massachusetts (MA) unless the owner states otherwise for a quote.
 - **Pace:** a few checks per quote per week, browsing at a human pace. No bulk scraping.
 
 ## Files
@@ -51,7 +52,7 @@ separately, never compared directly.
 - [x] First run in the owner's Chrome (2026-12-06, from the Claude in Chrome side panel): Bliss IA $2,718 (+$300),
       Aura BF $3,977 (−$555.10), both unchanged; `ncl-navigator` verified, deck-plan route mapped.
 - [x] Royal Caribbean mapped in Chrome (2026-12-06): Chrome is not blocked. KN · Utopia 4D cabin 6708 = $2,620.96, no change.
-      KN's residency is unknown and RC offers resident rates: ask the owner.
+      Checked with residency blank; re-check with Massachusetts (the default since the owner's rule).
 - [ ] Repair-skill drill (corrupt one landmark in a copy of a navigator, confirm a correct proposal).
 - [ ] Scheduled checks (e.g. Mon/Wed/Fri) as a scheduled task in the Claude desktop app on the owner's computer
       (computer on, Chrome open).
