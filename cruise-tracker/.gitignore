@@ -1,3 +1,4 @@
 screenshots/*
 !screenshots/.gitkeep
 handoff/*.zip
+claude-project/*.zip

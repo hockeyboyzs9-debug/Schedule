@@ -36,7 +36,7 @@ drops, so Luke can ask the line to reprice before final payment. Lines so far: *
 - Highlights: **JO · Aura BF $3,977 vs $4,532.10 (−$555.10)**; **BP · Bliss H5 −$1,040**; KN/JN · Utopia 4D unchanged
   ($2,620.96); several Legend/Oasis quotes are now *higher* than booked; some RC codes (D4, 5D) aren't offered for the
   booked party any more (logged `sold_out` with the nearest guarantee as a reference only).
-- **Still to check:** Legend Nov 13 2027 — DT V4, LD D5, LP CB, JH FB, WF/WS JS, RM SF.
+- **All 21 quotes were checked on Dec 6, 2026** (latest result per quote: last row of each `cruise-tracker/history/*.csv`).
 - **Open questions for Luke:** JO's advisor figure ($3,829.10) is $148 below the public price; JN is an exact copy of KN
   (same cabin 6708); WF/WS and CD/CK look like duplicate rows; LS's final payment date = sail date; JS's sheet comparable
   ($2,806) ≠ the tracked $2,418.
@@ -127,7 +127,7 @@ Write a short plan in plain language, then call `ExitPlanMode` so Luke can appro
 3. **Skill edits** his answers require (e.g. the comparison recipe, colour rules, thresholds, report format, the options
    he picked in Round 5), listed per skill file.
 4. **First run on this Mac**: re-check JO (NCL) and KN (RC) as test quotes (known prices: $3,977 and $2,620.96 on
-   Dec 6, 2026), then the six Legend Nov 13 quotes still unchecked, plus anything he names.
+   Dec 6, 2026), then anything he names.
 5. **What you can't do / risks**, honestly (e.g. RC may block automation; prices on the public site are not always the
    price the line will reprice to; nothing is booked or changed with the cruise line by this tool).
 
